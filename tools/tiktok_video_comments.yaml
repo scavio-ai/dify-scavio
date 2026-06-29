@@ -1,0 +1,40 @@
+identity:
+  name: tiktok_video_comments
+  author: scavio
+  label:
+    en_US: "TikTok Video Comments"
+description:
+  human:
+    en_US: "List comments on a TikTok video."
+  llm: "List comments on a TikTok video."
+parameters:
+  - name: video_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video Id"
+    human_description:
+      en_US: "TikTok video id."
+    llm_description: "TikTok video id."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of comments to return."
+    llm_description: "Number of comments to return."
+extra:
+  python:
+    source: tools/tiktok_video_comments.py

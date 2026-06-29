@@ -1,0 +1,58 @@
+identity:
+  name: walmart_product
+  author: scavio
+  label:
+    en_US: "Walmart Product"
+description:
+  human:
+    en_US: "Fetch full Walmart product details by product id."
+  llm: "Fetch full Walmart product details by product id."
+parameters:
+  - name: product_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Product Id"
+    human_description:
+      en_US: "Walmart product id."
+    llm_description: "Walmart product id."
+  - name: domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "Walmart domain."
+    llm_description: "Walmart domain."
+  - name: device
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Device"
+    human_description:
+      en_US: "Device profile: desktop or mobile."
+    llm_description: "Device profile: desktop or mobile."
+  - name: delivery_zip
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Delivery Zip"
+    human_description:
+      en_US: "Delivery ZIP/postal code."
+    llm_description: "Delivery ZIP/postal code."
+  - name: store_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Store Id"
+    human_description:
+      en_US: "Restrict to a store id."
+    llm_description: "Restrict to a store id."
+extra:
+  python:
+    source: tools/walmart_product.py

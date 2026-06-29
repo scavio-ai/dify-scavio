@@ -1,0 +1,57 @@
+identity:
+  author: scavio
+  name: scavio
+  label:
+    en_US: Scavio
+  description:
+    en_US: "Real-time search across Google, YouTube, Amazon, Walmart, Reddit, TikTok, and Instagram."
+  icon: icon.svg
+  tags:
+    - search
+credentials_for_provider:
+  scavio_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Scavio API Key
+    placeholder:
+      en_US: Enter your Scavio API key
+    help:
+      en_US: Get your key at dashboard.scavio.dev
+    url: https://dashboard.scavio.dev
+tools:
+  - tools/google_search.yaml
+  - tools/amazon_search.yaml
+  - tools/amazon_product.yaml
+  - tools/walmart_search.yaml
+  - tools/walmart_product.yaml
+  - tools/youtube_search.yaml
+  - tools/youtube_metadata.yaml
+  - tools/reddit_search.yaml
+  - tools/reddit_post.yaml
+  - tools/tiktok_profile.yaml
+  - tools/tiktok_user_posts.yaml
+  - tools/tiktok_video.yaml
+  - tools/tiktok_video_comments.yaml
+  - tools/tiktok_comment_replies.yaml
+  - tools/tiktok_search_videos.yaml
+  - tools/tiktok_search_users.yaml
+  - tools/tiktok_hashtag.yaml
+  - tools/tiktok_hashtag_videos.yaml
+  - tools/tiktok_user_followers.yaml
+  - tools/tiktok_user_followings.yaml
+  - tools/instagram_profile.yaml
+  - tools/instagram_user_posts.yaml
+  - tools/instagram_user_reels.yaml
+  - tools/instagram_user_tagged.yaml
+  - tools/instagram_user_stories.yaml
+  - tools/instagram_post.yaml
+  - tools/instagram_post_comments.yaml
+  - tools/instagram_comment_replies.yaml
+  - tools/instagram_search_users.yaml
+  - tools/instagram_search_hashtags.yaml
+  - tools/instagram_user_followers.yaml
+  - tools/instagram_user_followings.yaml
+extra:
+  python:
+    source: provider/scavio.py

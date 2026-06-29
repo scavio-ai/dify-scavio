@@ -1,0 +1,22 @@
+identity:
+  name: tiktok_video
+  author: scavio
+  label:
+    en_US: "TikTok Video"
+description:
+  human:
+    en_US: "Fetch a TikTok video by id."
+  llm: "Fetch a TikTok video by id."
+parameters:
+  - name: video_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video Id"
+    human_description:
+      en_US: "TikTok video id."
+    llm_description: "TikTok video id."
+extra:
+  python:
+    source: tools/tiktok_video.py

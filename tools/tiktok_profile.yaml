@@ -1,0 +1,31 @@
+identity:
+  name: tiktok_profile
+  author: scavio
+  label:
+    en_US: "TikTok Profile"
+description:
+  human:
+    en_US: "Fetch a TikTok user profile by username or secUid."
+  llm: "Fetch a TikTok user profile by username or secUid."
+parameters:
+  - name: username
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Username"
+    human_description:
+      en_US: "TikTok username (without @). Provide this or sec_user_id."
+    llm_description: "TikTok username (without @). Provide this or sec_user_id."
+  - name: sec_user_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sec User Id"
+    human_description:
+      en_US: "TikTok secUid. Provide this or username."
+    llm_description: "TikTok secUid. Provide this or username."
+extra:
+  python:
+    source: tools/tiktok_profile.py

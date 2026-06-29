@@ -1,0 +1,49 @@
+identity:
+  name: instagram_user_followers
+  author: scavio
+  label:
+    en_US: "Instagram User Followers"
+description:
+  human:
+    en_US: "List an Instagram user's followers."
+  llm: "List an Instagram user's followers."
+parameters:
+  - name: username
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Username"
+    human_description:
+      en_US: "Instagram username. Provide this or user_id."
+    llm_description: "Instagram username. Provide this or user_id."
+  - name: user_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "User Id"
+    human_description:
+      en_US: "Instagram user id. Provide this or username."
+    llm_description: "Instagram user id. Provide this or username."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of followers to return."
+    llm_description: "Number of followers to return."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+extra:
+  python:
+    source: tools/instagram_user_followers.py

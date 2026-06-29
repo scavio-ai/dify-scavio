@@ -1,0 +1,40 @@
+identity:
+  name: instagram_comment_replies
+  author: scavio
+  label:
+    en_US: "Instagram Comment Replies"
+description:
+  human:
+    en_US: "List replies to an Instagram post comment."
+  llm: "List replies to an Instagram post comment."
+parameters:
+  - name: media_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Media Id"
+    human_description:
+      en_US: "Post media id."
+    llm_description: "Post media id."
+  - name: comment_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Comment Id"
+    human_description:
+      en_US: "Parent comment id."
+    llm_description: "Parent comment id."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+extra:
+  python:
+    source: tools/instagram_comment_replies.py

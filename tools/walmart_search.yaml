@@ -1,0 +1,112 @@
+identity:
+  name: walmart_search
+  author: scavio
+  label:
+    en_US: "Walmart Search"
+description:
+  human:
+    en_US: "Search Walmart for products matching a query."
+  llm: "Search Walmart for products matching a query."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The product search query."
+    llm_description: "The product search query."
+  - name: domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "Walmart domain."
+    llm_description: "Walmart domain."
+  - name: device
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Device"
+    human_description:
+      en_US: "Device profile: desktop or mobile."
+    llm_description: "Device profile: desktop or mobile."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Sort order for results."
+    llm_description: "Sort order for results."
+  - name: start_page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Start Page"
+    human_description:
+      en_US: "First page to return."
+    llm_description: "First page to return."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price filter."
+    llm_description: "Minimum price filter."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price filter."
+    llm_description: "Maximum price filter."
+  - name: fulfillment_speed
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Fulfillment Speed"
+    human_description:
+      en_US: "Fulfillment speed filter."
+    llm_description: "Fulfillment speed filter."
+  - name: fulfillment_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Fulfillment Type"
+    human_description:
+      en_US: "Fulfillment type filter."
+    llm_description: "Fulfillment type filter."
+  - name: delivery_zip
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Delivery Zip"
+    human_description:
+      en_US: "Delivery ZIP/postal code."
+    llm_description: "Delivery ZIP/postal code."
+  - name: store_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Store Id"
+    human_description:
+      en_US: "Restrict to a store id."
+    llm_description: "Restrict to a store id."
+extra:
+  python:
+    source: tools/walmart_search.py

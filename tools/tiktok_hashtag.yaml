@@ -1,0 +1,31 @@
+identity:
+  name: tiktok_hashtag
+  author: scavio
+  label:
+    en_US: "TikTok Hashtag"
+description:
+  human:
+    en_US: "Fetch a TikTok hashtag by name or id."
+  llm: "Fetch a TikTok hashtag by name or id."
+parameters:
+  - name: hashtag_name
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Hashtag Name"
+    human_description:
+      en_US: "Hashtag name (without #). Provide this or hashtag_id."
+    llm_description: "Hashtag name (without #). Provide this or hashtag_id."
+  - name: hashtag_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Hashtag Id"
+    human_description:
+      en_US: "Hashtag id. Provide this or hashtag_name."
+    llm_description: "Hashtag id. Provide this or hashtag_name."
+extra:
+  python:
+    source: tools/tiktok_hashtag.py

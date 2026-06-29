@@ -1,0 +1,94 @@
+identity:
+  name: youtube_search
+  author: scavio
+  label:
+    en_US: "YouTube Search"
+description:
+  human:
+    en_US: "Search YouTube for videos, channels, or playlists."
+  llm: "Search YouTube for videos, channels, or playlists."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The video search query."
+    llm_description: "The video search query."
+  - name: upload_date
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Upload Date"
+    human_description:
+      en_US: "Upload date filter: today, week, month."
+    llm_description: "Upload date filter: today, week, month."
+  - name: type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Type"
+    human_description:
+      en_US: "Result type: video, channel, playlist."
+    llm_description: "Result type: video, channel, playlist."
+  - name: duration
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Duration"
+    human_description:
+      en_US: "Duration filter: short or long."
+    llm_description: "Duration filter: short or long."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Sort order for results."
+    llm_description: "Sort order for results."
+  - name: hd
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Hd"
+    human_description:
+      en_US: "Restrict to HD videos when true."
+    llm_description: "Restrict to HD videos when true."
+  - name: subtitles
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Subtitles"
+    human_description:
+      en_US: "Restrict to videos with subtitles when true."
+    llm_description: "Restrict to videos with subtitles when true."
+  - name: creative_commons
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Creative Commons"
+    human_description:
+      en_US: "Restrict to Creative Commons videos when true."
+    llm_description: "Restrict to Creative Commons videos when true."
+  - name: live
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Live"
+    human_description:
+      en_US: "Restrict to live videos when true."
+    llm_description: "Restrict to live videos when true."
+extra:
+  python:
+    source: tools/youtube_search.py

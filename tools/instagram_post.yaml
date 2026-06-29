@@ -1,0 +1,40 @@
+identity:
+  name: instagram_post
+  author: scavio
+  label:
+    en_US: "Instagram Post"
+description:
+  human:
+    en_US: "Fetch an Instagram post by URL, media id, or shortcode."
+  llm: "Fetch an Instagram post by URL, media id, or shortcode."
+parameters:
+  - name: url
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Post URL. Provide one of url, media_id, or shortcode."
+    llm_description: "Post URL. Provide one of url, media_id, or shortcode."
+  - name: media_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Media Id"
+    human_description:
+      en_US: "Post media id."
+    llm_description: "Post media id."
+  - name: shortcode
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Shortcode"
+    human_description:
+      en_US: "Post shortcode."
+    llm_description: "Post shortcode."
+extra:
+  python:
+    source: tools/instagram_post.py

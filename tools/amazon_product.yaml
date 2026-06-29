@@ -1,0 +1,85 @@
+identity:
+  name: amazon_product
+  author: scavio
+  label:
+    en_US: "Amazon Product"
+description:
+  human:
+    en_US: "Fetch full Amazon product details by ASIN."
+  llm: "Fetch full Amazon product details by ASIN."
+parameters:
+  - name: asin
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Asin"
+    human_description:
+      en_US: "Amazon Standard Identification Number (ASIN)."
+    llm_description: "Amazon Standard Identification Number (ASIN)."
+  - name: domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "Amazon domain, e.g. amazon.com."
+    llm_description: "Amazon domain, e.g. amazon.com."
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Two-letter country code."
+    llm_description: "Two-letter country code."
+  - name: language
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "Two-letter language code."
+    llm_description: "Two-letter language code."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "Currency code, e.g. USD."
+    llm_description: "Currency code, e.g. USD."
+  - name: device
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Device"
+    human_description:
+      en_US: "Device profile: desktop or mobile."
+    llm_description: "Device profile: desktop or mobile."
+  - name: zip_code
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Zip Code"
+    human_description:
+      en_US: "Delivery ZIP/postal code."
+    llm_description: "Delivery ZIP/postal code."
+  - name: autoselect_variant
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Autoselect Variant"
+    human_description:
+      en_US: "Auto-select the best product variant when true."
+    llm_description: "Auto-select the best product variant when true."
+extra:
+  python:
+    source: tools/amazon_product.py

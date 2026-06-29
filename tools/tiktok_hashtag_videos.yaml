@@ -1,0 +1,40 @@
+identity:
+  name: tiktok_hashtag_videos
+  author: scavio
+  label:
+    en_US: "TikTok Hashtag Videos"
+description:
+  human:
+    en_US: "List videos for a TikTok hashtag by id."
+  llm: "List videos for a TikTok hashtag by id."
+parameters:
+  - name: hashtag_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Hashtag Id"
+    human_description:
+      en_US: "Hashtag id."
+    llm_description: "Hashtag id."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of videos to return."
+    llm_description: "Number of videos to return."
+extra:
+  python:
+    source: tools/tiktok_hashtag_videos.py

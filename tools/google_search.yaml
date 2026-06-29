@@ -1,0 +1,85 @@
+identity:
+  name: google_search
+  author: scavio
+  label:
+    en_US: "Google Search"
+description:
+  human:
+    en_US: "Search Google for real-time web results (organic, knowledge graph, news, and more)."
+  llm: "Search Google for real-time web results (organic, knowledge graph, news, and more)."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The search query."
+    llm_description: "The search query."
+  - name: country_code
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country Code"
+    human_description:
+      en_US: "Two-letter country code, e.g. us."
+    llm_description: "Two-letter country code, e.g. us."
+  - name: language
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "Two-letter language code, e.g. en."
+    llm_description: "Two-letter language code, e.g. en."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Result page number (1-based)."
+    llm_description: "Result page number (1-based)."
+  - name: search_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Search Type"
+    human_description:
+      en_US: "Search vertical: search, news, or images."
+    llm_description: "Search vertical: search, news, or images."
+  - name: device
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Device"
+    human_description:
+      en_US: "Device profile: desktop or mobile."
+    llm_description: "Device profile: desktop or mobile."
+  - name: nfpr
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Nfpr"
+    human_description:
+      en_US: "Disable query auto-correction when true."
+    llm_description: "Disable query auto-correction when true."
+  - name: light_request
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Light Request"
+    human_description:
+      en_US: "Cheaper, lighter response (1 credit instead of 2) when true."
+    llm_description: "Cheaper, lighter response (1 credit instead of 2) when true."
+extra:
+  python:
+    source: tools/google_search.py

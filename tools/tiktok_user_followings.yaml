@@ -1,0 +1,49 @@
+identity:
+  name: tiktok_user_followings
+  author: scavio
+  label:
+    en_US: "TikTok User Followings"
+description:
+  human:
+    en_US: "List the accounts a TikTok user follows, by secUid."
+  llm: "List the accounts a TikTok user follows, by secUid."
+parameters:
+  - name: sec_user_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Sec User Id"
+    human_description:
+      en_US: "TikTok secUid of the user."
+    llm_description: "TikTok secUid of the user."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of followings to return."
+    llm_description: "Number of followings to return."
+  - name: page_token
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Page Token"
+    human_description:
+      en_US: "Pagination token."
+    llm_description: "Pagination token."
+  - name: min_time
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Time"
+    human_description:
+      en_US: "Minimum timestamp filter."
+    llm_description: "Minimum timestamp filter."
+extra:
+  python:
+    source: tools/tiktok_user_followings.py

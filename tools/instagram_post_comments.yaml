@@ -1,0 +1,49 @@
+identity:
+  name: instagram_post_comments
+  author: scavio
+  label:
+    en_US: "Instagram Post Comments"
+description:
+  human:
+    en_US: "List comments on an Instagram post by shortcode or URL."
+  llm: "List comments on an Instagram post by shortcode or URL."
+parameters:
+  - name: shortcode
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Shortcode"
+    human_description:
+      en_US: "Post shortcode. Provide this or url."
+    llm_description: "Post shortcode. Provide this or url."
+  - name: url
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Post URL. Provide this or shortcode."
+    llm_description: "Post URL. Provide this or shortcode."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+  - name: sort_order
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort Order"
+    human_description:
+      en_US: "Comment sort order."
+    llm_description: "Comment sort order."
+extra:
+  python:
+    source: tools/instagram_post_comments.py

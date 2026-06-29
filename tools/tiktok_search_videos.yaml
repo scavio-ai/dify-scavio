@@ -1,0 +1,58 @@
+identity:
+  name: tiktok_search_videos
+  author: scavio
+  label:
+    en_US: "TikTok Search Videos"
+description:
+  human:
+    en_US: "Search TikTok videos by keyword."
+  llm: "Search TikTok videos by keyword."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+    human_description:
+      en_US: "Search keyword."
+    llm_description: "Search keyword."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of videos to return."
+    llm_description: "Number of videos to return."
+  - name: sort_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort Type"
+    human_description:
+      en_US: "Sort order for results."
+    llm_description: "Sort order for results."
+  - name: publish_time
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Publish Time"
+    human_description:
+      en_US: "Publish-time filter."
+    llm_description: "Publish-time filter."
+extra:
+  python:
+    source: tools/tiktok_search_videos.py

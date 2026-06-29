@@ -1,0 +1,22 @@
+identity:
+  name: reddit_post
+  author: scavio
+  label:
+    en_US: "Reddit Post"
+description:
+  human:
+    en_US: "Fetch a Reddit post and its comment thread by URL."
+  llm: "Fetch a Reddit post and its comment thread by URL."
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Full URL of the Reddit post."
+    llm_description: "Full URL of the Reddit post."
+extra:
+  python:
+    source: tools/reddit_post.py

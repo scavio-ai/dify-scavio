@@ -1,0 +1,49 @@
+identity:
+  name: tiktok_comment_replies
+  author: scavio
+  label:
+    en_US: "TikTok Comment Replies"
+description:
+  human:
+    en_US: "List replies to a TikTok video comment."
+  llm: "List replies to a TikTok video comment."
+parameters:
+  - name: video_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video Id"
+    human_description:
+      en_US: "TikTok video id."
+    llm_description: "TikTok video id."
+  - name: comment_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Comment Id"
+    human_description:
+      en_US: "Parent comment id."
+    llm_description: "Parent comment id."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of replies to return."
+    llm_description: "Number of replies to return."
+extra:
+  python:
+    source: tools/tiktok_comment_replies.py

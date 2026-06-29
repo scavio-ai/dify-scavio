@@ -1,0 +1,30 @@
+version: 0.1.0
+type: plugin
+author: scavio
+name: scavio
+created_at: "2026-06-29T09:07:17Z"
+label:
+  en_US: Scavio
+description:
+  en_US: Real-time search across Google, YouTube, Amazon, Walmart, Reddit, TikTok, and Instagram. One API key for structured web, shopping, video, and social data.
+icon: icon.svg
+tags:
+  - search
+resource:
+  memory: 1048576
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/scavio.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+privacy: PRIVACY.md

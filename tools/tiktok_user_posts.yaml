@@ -1,0 +1,49 @@
+identity:
+  name: tiktok_user_posts
+  author: scavio
+  label:
+    en_US: "TikTok User Posts"
+description:
+  human:
+    en_US: "List a TikTok user's posts by secUid."
+  llm: "List a TikTok user's posts by secUid."
+parameters:
+  - name: sec_user_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Sec User Id"
+    human_description:
+      en_US: "TikTok secUid of the user."
+    llm_description: "TikTok secUid of the user."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of posts to return."
+    llm_description: "Number of posts to return."
+  - name: sort_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort Type"
+    human_description:
+      en_US: "Sort order for posts."
+    llm_description: "Sort order for posts."
+extra:
+  python:
+    source: tools/tiktok_user_posts.py

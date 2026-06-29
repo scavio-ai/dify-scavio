@@ -1,0 +1,40 @@
+identity:
+  name: tiktok_search_users
+  author: scavio
+  label:
+    en_US: "TikTok Search Users"
+description:
+  human:
+    en_US: "Search TikTok users by keyword."
+  llm: "Search TikTok users by keyword."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+    human_description:
+      en_US: "Search keyword."
+    llm_description: "Search keyword."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Number of users to return."
+    llm_description: "Number of users to return."
+extra:
+  python:
+    source: tools/tiktok_search_users.py

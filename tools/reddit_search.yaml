@@ -1,0 +1,49 @@
+identity:
+  name: reddit_search
+  author: scavio
+  label:
+    en_US: "Reddit Search"
+description:
+  human:
+    en_US: "Search Reddit posts, subreddits, or users."
+  llm: "Search Reddit posts, subreddits, or users."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The Reddit search query."
+    llm_description: "The Reddit search query."
+  - name: type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Type"
+    human_description:
+      en_US: "Search type: posts, subreddits, users."
+    llm_description: "Search type: posts, subreddits, users."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Sort order: relevance, new, top."
+    llm_description: "Sort order: relevance, new, top."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor."
+    llm_description: "Pagination cursor."
+extra:
+  python:
+    source: tools/reddit_search.py
