@@ -26,7 +26,12 @@ tools:
   - tools/walmart_search.yaml
   - tools/walmart_product.yaml
   - tools/youtube_search.yaml
+  - tools/youtube_video.yaml
   - tools/youtube_metadata.yaml
+  - tools/youtube_comments.yaml
+  - tools/youtube_channel.yaml
+  - tools/youtube_transcript.yaml
+  - tools/youtube_streams.yaml
   - tools/reddit_search.yaml
   - tools/reddit_post.yaml
   - tools/tiktok_profile.yaml

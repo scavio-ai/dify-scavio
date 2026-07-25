@@ -1,0 +1,31 @@
+identity:
+  name: youtube_comments
+  author: scavio
+  label:
+    en_US: "YouTube Comments"
+description:
+  human:
+    en_US: "List the top-level comments on a YouTube video."
+  llm: "List the top-level comments on a YouTube video."
+parameters:
+  - name: video_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video Id"
+    human_description:
+      en_US: "YouTube video id or full watch URL."
+    llm_description: "YouTube video id or full watch URL."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/youtube_comments.py

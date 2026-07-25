@@ -1,0 +1,22 @@
+identity:
+  name: youtube_channel
+  author: scavio
+  label:
+    en_US: "YouTube Channel"
+description:
+  human:
+    en_US: "Fetch details for a YouTube channel by id, @handle, or URL."
+  llm: "Fetch details for a YouTube channel by id, @handle, or URL."
+parameters:
+  - name: channel_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Channel Id"
+    human_description:
+      en_US: "YouTube channel id, @handle, or channel URL."
+    llm_description: "YouTube channel id, @handle, or channel URL."
+extra:
+  python:
+    source: tools/youtube_channel.py

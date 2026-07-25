@@ -1,0 +1,22 @@
+identity:
+  name: youtube_video
+  author: scavio
+  label:
+    en_US: "YouTube Video"
+description:
+  human:
+    en_US: "Fetch full metadata for a YouTube video by id or watch URL."
+  llm: "Fetch full metadata for a YouTube video by id or watch URL."
+parameters:
+  - name: video_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video Id"
+    human_description:
+      en_US: "YouTube video id or full watch URL."
+    llm_description: "YouTube video id or full watch URL."
+extra:
+  python:
+    source: tools/youtube_video.py

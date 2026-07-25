@@ -89,6 +89,15 @@ parameters:
     human_description:
       en_US: "Restrict to live videos when true."
     llm_description: "Restrict to live videos when true."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
 extra:
   python:
     source: tools/youtube_search.py
