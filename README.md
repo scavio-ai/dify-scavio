@@ -26,7 +26,7 @@ Each tool returns structured JSON you can use in downstream nodes. The main quer
 
 ## Credits
 
-Most calls cost 1 credit. Reddit and Instagram cost 2 credits, and Google costs 2 unless `light_request` is on (1 credit). See [scavio.dev/docs](https://scavio.dev/docs).
+Most calls cost 1 credit. Instagram costs 8-10 credits per call (except user posts, which costs 2), and Google costs 2 unless `light_request` is on (1 credit). See [scavio.dev/docs](https://scavio.dev/docs).
 
 ## Privacy
 
