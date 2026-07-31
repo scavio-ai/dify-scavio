@@ -1,0 +1,31 @@
+identity:
+  name: amazon_offers
+  author: scavio
+  label:
+    en_US: "Amazon Offers"
+description:
+  human:
+    en_US: "List every seller offer for an Amazon ASIN: price, seller, condition, shipping, and which offer holds the buy box."
+  llm: "List every seller offer for an Amazon ASIN. price excludes shipping_price and the buy-box winner is not always the cheapest. Page 1 only. An ASIN sold only by Amazon returns an empty offers list plus a note - that is a normal answer."
+parameters:
+  - name: asin
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Asin"
+    human_description:
+      en_US: "Amazon Standard Identification Number (ASIN)."
+    llm_description: "Amazon Standard Identification Number (ASIN)."
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Marketplace"
+    human_description:
+      en_US: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), ca, de, fr, es, it, jp, in, au, br, mx, nl, pl, se, sg, ae, sa, eg, cn, be, tr."
+    llm_description: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), de, fr, jp and so on. An unknown code falls back to us."
+extra:
+  python:
+    source: tools/amazon_offers.py

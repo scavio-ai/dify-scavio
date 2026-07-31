@@ -2,7 +2,15 @@
 
 Real-time search for your Dify apps and agents. [Scavio](https://scavio.dev) is a single search API over Google, YouTube, Amazon, Walmart, Reddit, TikTok, and Instagram — structured web, shopping, video, and social data with one API key.
 
-This plugin adds 32 Scavio tools you can drop into Chatflow, Workflow, or Agent nodes.
+This plugin adds 38 Scavio tools you can drop into Chatflow, Workflow, or Agent nodes.
+
+> **Amazon changed (breaking).** The upstream provider moved in 2026-07:
+> `domain` is replaced by `country`, a two-letter marketplace code (`us`, `gb`
+> -- the UK is `gb`, not `uk` -- `de`, `jp`, ...), and `sort_by`, `pages`,
+> `category_id`, `merchant_id`, `language`, `currency`, `device`, `zip_code`
+> and `autoselect_variant` are gone. The marketplace ignores all of them
+> (`sort_by` returns the identical unordered set for every value), so they are
+> removed rather than kept as silent no-ops. Rank and filter results yourself.
 
 ## Setup
 
@@ -15,7 +23,7 @@ This plugin adds 32 Scavio tools you can drop into Chatflow, Workflow, or Agent 
 | Provider | Tools |
 |----------|-------|
 | Google | Google Search |
-| Amazon | Amazon Search, Amazon Product |
+| Amazon | Amazon Search, Amazon Product, Amazon Offers |
 | Walmart | Walmart Search, Walmart Product |
 | YouTube | YouTube Search, YouTube Metadata |
 | Reddit | Reddit Search, Reddit Post |

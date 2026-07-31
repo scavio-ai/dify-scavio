@@ -23,6 +23,7 @@ tools:
   - tools/google_search.yaml
   - tools/amazon_search.yaml
   - tools/amazon_product.yaml
+  - tools/amazon_offers.yaml
   - tools/walmart_search.yaml
   - tools/walmart_product.yaml
   - tools/youtube_search.yaml

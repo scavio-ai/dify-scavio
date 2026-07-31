@@ -5,8 +5,8 @@ identity:
     en_US: "Amazon Search"
 description:
   human:
-    en_US: "Search Amazon for products matching a query."
-  llm: "Search Amazon for products matching a query."
+    en_US: "Search Amazon for products matching a query. Results are unsorted and cannot be filtered by category, merchant or price."
+  llm: "Search Amazon for products matching a query. Results are unsorted and cannot be filtered by category, merchant or price - rank them yourself."
 parameters:
   - name: query
     type: string
@@ -17,114 +17,24 @@ parameters:
     human_description:
       en_US: "The product search query."
     llm_description: "The product search query."
-  - name: domain
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Domain"
-    human_description:
-      en_US: "Amazon domain, e.g. amazon.com."
-    llm_description: "Amazon domain, e.g. amazon.com."
   - name: country
     type: string
     required: false
     form: form
     label:
-      en_US: "Country"
+      en_US: "Marketplace"
     human_description:
-      en_US: "Two-letter country code."
-    llm_description: "Two-letter country code."
-  - name: language
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Language"
-    human_description:
-      en_US: "Two-letter language code."
-    llm_description: "Two-letter language code."
-  - name: currency
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Currency"
-    human_description:
-      en_US: "Currency code, e.g. USD."
-    llm_description: "Currency code, e.g. USD."
-  - name: device
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Device"
-    human_description:
-      en_US: "Device profile: desktop or mobile."
-    llm_description: "Device profile: desktop or mobile."
-  - name: sort_by
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Sort By"
-    human_description:
-      en_US: "Sort order for results."
-    llm_description: "Sort order for results."
-  - name: start_page
+      en_US: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), ca, de, fr, es, it, jp, in, au, br, mx, nl, pl, se, sg, ae, sa, eg, cn, be, tr."
+    llm_description: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), de, fr, jp and so on. An unknown code falls back to us."
+  - name: page
     type: number
     required: false
     form: form
     label:
-      en_US: "Start Page"
+      en_US: "Page"
     human_description:
-      en_US: "First page to return."
-    llm_description: "First page to return."
-  - name: pages
-    type: number
-    required: false
-    form: form
-    label:
-      en_US: "Pages"
-    human_description:
-      en_US: "Number of pages to return."
-    llm_description: "Number of pages to return."
-  - name: category_id
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Category Id"
-    human_description:
-      en_US: "Restrict to an Amazon category id."
-    llm_description: "Restrict to an Amazon category id."
-  - name: merchant_id
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Merchant Id"
-    human_description:
-      en_US: "Restrict to a merchant id."
-    llm_description: "Restrict to a merchant id."
-  - name: zip_code
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Zip Code"
-    human_description:
-      en_US: "Delivery ZIP/postal code."
-    llm_description: "Delivery ZIP/postal code."
-  - name: autoselect_variant
-    type: boolean
-    required: false
-    form: form
-    label:
-      en_US: "Autoselect Variant"
-    human_description:
-      en_US: "Auto-select the best product variant when true."
-    llm_description: "Auto-select the best product variant when true."
+      en_US: "Result page, 1-based. One page per call, 1 credit each."
+    llm_description: "Result page, 1-based. One page per call, 1 credit each."
 extra:
   python:
     source: tools/amazon_search.py
