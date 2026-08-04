@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Search TikTok videos by keyword."
-  llm: "Search TikTok videos by keyword."
+  llm: "Search TikTok videos by keyword. 1 credit."
 parameters:
   - name: keyword
     type: string
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination offset, sent as a string."
+    llm_description: "Pagination offset, sent as a string."
   - name: count
     type: number
     required: false
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Count"
     human_description:
-      en_US: "Number of videos to return."
-    llm_description: "Number of videos to return."
+      en_US: "Videos per page, 1 to 30. Defaults to 20."
+    llm_description: "Videos per page, 1 to 30. Defaults to 20."
   - name: sort_type
     type: string
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Sort Type"
     human_description:
-      en_US: "Sort order for results."
-    llm_description: "Sort order for results."
+      en_US: "0 for relevance, 1 for most likes."
+    llm_description: "0 for relevance, 1 for most likes."
   - name: publish_time
     type: string
     required: false
@@ -51,8 +51,8 @@ parameters:
     label:
       en_US: "Publish Time"
     human_description:
-      en_US: "Publish-time filter."
-    llm_description: "Publish-time filter."
+      en_US: "Publish window: 0 all time, 1 day, 7 week, 30 month, 90 three months, 180 six months."
+    llm_description: "Publish window: 0 all time, 1 day, 7 week, 30 month, 90 three months, 180 six months."
 extra:
   python:
     source: tools/tiktok_search_videos.py

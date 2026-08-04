@@ -1,0 +1,13 @@
+identity:
+  name: reddit_trending
+  author: scavio
+  label:
+    en_US: "Reddit Trending"
+description:
+  human:
+    en_US: "List the search terms trending on Reddit right now."
+  llm: "List the search terms trending on Reddit right now. Takes no parameters. 1 credit."
+parameters: []
+extra:
+  python:
+    source: tools/reddit_trending.py

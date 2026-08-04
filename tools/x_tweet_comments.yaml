@@ -1,0 +1,40 @@
+identity:
+  name: x_tweet_comments
+  author: scavio
+  label:
+    en_US: "X Tweet Comments"
+description:
+  human:
+    en_US: "List the replies to a tweet."
+  llm: "List replies to a tweet on X. rank is lowercase: top for ranked replies, latest for chronological. 1 credit."
+parameters:
+  - name: tweet_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Tweet Id"
+    human_description:
+      en_US: "Numeric tweet id, as a string."
+    llm_description: "Numeric tweet id, as a string."
+  - name: rank
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Rank"
+    human_description:
+      en_US: "top for ranked replies, latest for chronological. Lowercase. Defaults to top."
+    llm_description: "top for ranked replies, latest for chronological. Lowercase. Defaults to top."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/x_tweet_comments.py

@@ -1,0 +1,40 @@
+identity:
+  name: reddit_post_comments
+  author: scavio
+  label:
+    en_US: "Reddit Post Comments"
+description:
+  human:
+    en_US: "List the comments on a Reddit post."
+  llm: "List the top-level comments on a Reddit post. Each comment carries a reply_cursor for reddit_comment_replies. 1 credit."
+parameters:
+  - name: post_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Post Id"
+    human_description:
+      en_US: "Post fullname such as t3_1v6ngaf, the bare id, or the post URL."
+    llm_description: "Post fullname such as t3_1v6ngaf, the bare id, or the post URL."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Sort order: HOT, NEW, TOP, BEST, or CONTROVERSIAL. Defaults to TOP."
+    llm_description: "Sort order: HOT, NEW, TOP, BEST, or CONTROVERSIAL. Defaults to TOP."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/reddit_post_comments.py

@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Fetch the transcript or timed subtitles for a YouTube video."
-  llm: "Fetch the transcript or timed subtitles for a YouTube video."
+  llm: "Fetch the full transcript of a YouTube video as one string, plain text or timed SRT. Costs 8 credits, the most expensive YouTube call."
 parameters:
   - name: video_id
     type: string
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Language"
     human_description:
-      en_US: "Caption language code (default en)."
-    llm_description: "Caption language code (default en)."
+      en_US: "Caption language code. Defaults to en."
+    llm_description: "Caption language code. Defaults to en."
   - name: format
     type: string
     required: false
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Format"
     human_description:
-      en_US: "text for plain transcript, srt for timed subtitles."
-    llm_description: "text for plain transcript, srt for timed subtitles."
+      en_US: "text for a plain transcript, srt for timed subtitles."
+    llm_description: "text for a plain transcript, srt for timed subtitles."
 extra:
   python:
     source: tools/youtube_transcript.py

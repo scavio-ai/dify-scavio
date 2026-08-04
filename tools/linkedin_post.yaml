@@ -1,0 +1,31 @@
+identity:
+  name: linkedin_post
+  author: scavio
+  label:
+    en_US: "LinkedIn Post"
+description:
+  human:
+    en_US: "Fetch a LinkedIn post with its author, media, and top comments."
+  llm: "Fetch a single LinkedIn post: text, media, hashtags, reaction and comment counts, and a few top comments. 1 credit."
+parameters:
+  - name: post_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Post Id"
+    human_description:
+      en_US: "Post id or activity urn, e.g. 7488618410256523265. Provide this or url."
+    llm_description: "Post id or activity urn, e.g. 7488618410256523265. Provide this or url."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Full LinkedIn post URL. Provide this or post_id."
+    llm_description: "Full LinkedIn post URL. Provide this or post_id."
+extra:
+  python:
+    source: tools/linkedin_post.py

@@ -1,0 +1,40 @@
+identity:
+  name: tiktok_shop_shop_products
+  author: scavio
+  label:
+    en_US: "TikTok Shop Shop Products"
+description:
+  human:
+    en_US: "List the products sold by a TikTok Shop seller."
+  llm: "List the products sold by a TikTok Shop seller, with exact prices. For the full shop profile call tiktok_shop_product instead. 1 credit."
+parameters:
+  - name: shop_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Shop Id"
+    human_description:
+      en_US: "TikTok Shop seller id."
+    llm_description: "TikTok Shop seller id."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Opaque cursor from a previous next_cursor."
+    llm_description: "Opaque cursor from a previous next_cursor."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region"
+    human_description:
+      en_US: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+    llm_description: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+extra:
+  python:
+    source: tools/tiktok_shop_shop_products.py

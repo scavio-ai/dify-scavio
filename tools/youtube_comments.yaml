@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "List the top-level comments on a YouTube video."
-  llm: "List the top-level comments on a YouTube video."
+  llm: "List the top-level comments on a YouTube video. Each comment carries a reply_cursor you pass to youtube_comment_replies. 1 credit."
 parameters:
   - name: video_id
     type: string

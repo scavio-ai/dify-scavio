@@ -1,0 +1,31 @@
+identity:
+  name: youtube_related
+  author: scavio
+  label:
+    en_US: "YouTube Related Videos"
+description:
+  human:
+    en_US: "List videos related to a given YouTube video."
+  llm: "List videos YouTube considers related to a given video. Returns results and total_count only, with no next_cursor. 1 credit."
+parameters:
+  - name: video_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video Id"
+    human_description:
+      en_US: "YouTube video id or full watch URL."
+    llm_description: "YouTube video id or full watch URL."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/youtube_related.py

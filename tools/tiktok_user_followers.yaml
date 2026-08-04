@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "List a TikTok user's followers by secUid."
-  llm: "List a TikTok user's followers by secUid."
+  llm: "List a TikTok user followers. Pages with page_token and min_time, not a cursor. 1 credit."
 parameters:
   - name: sec_user_id
     type: string
@@ -15,8 +15,8 @@ parameters:
     label:
       en_US: "Sec User Id"
     human_description:
-      en_US: "TikTok secUid of the user."
-    llm_description: "TikTok secUid of the user."
+      en_US: "TikTok secUid of the user, from tiktok_profile."
+    llm_description: "TikTok secUid of the user, from tiktok_profile."
   - name: count
     type: number
     required: false
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Count"
     human_description:
-      en_US: "Number of followers to return."
-    llm_description: "Number of followers to return."
+      en_US: "Followers per page, 1 to 20. Defaults to 20."
+    llm_description: "Followers per page, 1 to 20. Defaults to 20."
   - name: page_token
     type: string
     required: false
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Page Token"
     human_description:
-      en_US: "Pagination token."
-    llm_description: "Pagination token."
+      en_US: "Pagination token from a previous response."
+    llm_description: "Pagination token from a previous response."
   - name: min_time
     type: number
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Min Time"
     human_description:
-      en_US: "Minimum timestamp filter."
-    llm_description: "Minimum timestamp filter."
+      en_US: "Pagination timestamp from a previous response."
+    llm_description: "Pagination timestamp from a previous response."
 extra:
   python:
     source: tools/tiktok_user_followers.py

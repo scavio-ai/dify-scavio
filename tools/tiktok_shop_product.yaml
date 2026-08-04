@@ -1,0 +1,31 @@
+identity:
+  name: tiktok_shop_product
+  author: scavio
+  label:
+    en_US: "TikTok Shop Product"
+description:
+  human:
+    en_US: "Fetch a TikTok Shop product with variants, shipping, shop, and top reviews."
+  llm: "Fetch full TikTok Shop product details. Prices on this endpoint are masked upstream and come back as null - use tiktok_shop_search or tiktok_shop_shop_products for exact prices. 1 credit, billed on the not-found answer too."
+parameters:
+  - name: product_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Product Id"
+    human_description:
+      en_US: "Numeric TikTok Shop product id."
+    llm_description: "Numeric TikTok Shop product id."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region"
+    human_description:
+      en_US: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+    llm_description: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+extra:
+  python:
+    source: tools/tiktok_shop_product.py

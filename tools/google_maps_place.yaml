@@ -1,0 +1,31 @@
+identity:
+  name: google_maps_place
+  author: scavio
+  label:
+    en_US: "Google Maps Place"
+description:
+  human:
+    en_US: "Fetch full details for one Google Maps place."
+  llm: "Fetch full details for a single Google Maps place. Provide place_id or data_cid, both taken from a google_maps_search result. 1 credit."
+parameters:
+  - name: place_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Place Id"
+    human_description:
+      en_US: "Google place id, e.g. ChIJN1t_tDeuEmsRUsoyG83frY4. Provide this or data_cid."
+    llm_description: "Google place id, e.g. ChIJN1t_tDeuEmsRUsoyG83frY4. Provide this or data_cid."
+  - name: data_cid
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Data CID"
+    human_description:
+      en_US: "Numeric Google CID, e.g. 6324466594394968992. Provide this or place_id."
+    llm_description: "Numeric Google CID, e.g. 6324466594394968992. Provide this or place_id."
+extra:
+  python:
+    source: tools/google_maps_place.py

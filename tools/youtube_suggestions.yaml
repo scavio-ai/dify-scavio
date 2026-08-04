@@ -1,0 +1,40 @@
+identity:
+  name: youtube_suggestions
+  author: scavio
+  label:
+    en_US: "YouTube Search Suggestions"
+description:
+  human:
+    en_US: "Get YouTube autocomplete suggestions for a query."
+  llm: "Get YouTube autocomplete suggestions for a query. Useful for keyword expansion before a full search. 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The partial query to autocomplete."
+    llm_description: "The partial query to autocomplete."
+  - name: language
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "Language code, e.g. en."
+    llm_description: "Language code, e.g. en."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region"
+    human_description:
+      en_US: "Region code, e.g. US."
+    llm_description: "Region code, e.g. US."
+extra:
+  python:
+    source: tools/youtube_suggestions.py

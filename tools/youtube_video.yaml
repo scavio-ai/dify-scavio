@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Fetch full metadata for a YouTube video by id or watch URL."
-  llm: "Fetch full metadata for a YouTube video by id or watch URL."
+  llm: "Fetch full metadata for a YouTube video: title, channel, description, view count, keywords, chapters, and available captions. 1 credit."
 parameters:
   - name: video_id
     type: string

@@ -1,0 +1,67 @@
+identity:
+  name: google_hotels_detail
+  author: scavio
+  label:
+    en_US: "Google Hotels Detail"
+description:
+  human:
+    en_US: "Fetch one Google Hotels property with its booking sources."
+  llm: "Fetch a single Google Hotels property and the sites booking it. The detail_token comes from google_hotels, and both dates must be sent again. 1 credit."
+parameters:
+  - name: detail_token
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Detail Token"
+    human_description:
+      en_US: "detail_token from a property returned by google_hotels."
+    llm_description: "detail_token from a property returned by google_hotels."
+  - name: check_in_date
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Check-in Date"
+    human_description:
+      en_US: "Check-in date as YYYY-MM-DD. Must be re-sent with the token."
+    llm_description: "Check-in date as YYYY-MM-DD. Must be re-sent with the token."
+  - name: check_out_date
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Check-out Date"
+    human_description:
+      en_US: "Check-out date as YYYY-MM-DD."
+    llm_description: "Check-out date as YYYY-MM-DD."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "Three-letter currency code, e.g. USD."
+    llm_description: "Three-letter currency code, e.g. USD."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+extra:
+  python:
+    source: tools/google_hotels_detail.py

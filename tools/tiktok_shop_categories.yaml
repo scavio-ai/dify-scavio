@@ -1,0 +1,13 @@
+identity:
+  name: tiktok_shop_categories
+  author: scavio
+  label:
+    en_US: "TikTok Shop Categories"
+description:
+  human:
+    en_US: "Fetch the TikTok Shop category tree."
+  llm: "Fetch the full TikTok Shop category tree: 28 top-level categories, 240 nodes, two levels. Category ids are the same in every region and names are always English. Takes no parameters. 1 credit."
+parameters: []
+extra:
+  python:
+    source: tools/tiktok_shop_categories.py

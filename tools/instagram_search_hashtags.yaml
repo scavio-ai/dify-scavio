@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Search Instagram hashtags by keyword."
-  llm: "Search Instagram hashtags by keyword."
+  llm: "Search Instagram hashtags by keyword. Costs 10 credits."
 parameters:
   - name: keyword
     type: string
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Rank token from a previous response."
+    llm_description: "Rank token from a previous response."
 extra:
   python:
     source: tools/instagram_search_hashtags.py

@@ -6,21 +6,21 @@ identity:
 description:
   human:
     en_US: "Fetch a TikTok user profile by username or secUid."
-  llm: "Fetch a TikTok user profile by username or secUid."
+  llm: "Fetch a TikTok user profile. Call this first to obtain the sec_user_id that the TikTok user endpoints require. 1 credit."
 parameters:
   - name: username
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Username"
     human_description:
-      en_US: "TikTok username (without @). Provide this or sec_user_id."
-    llm_description: "TikTok username (without @). Provide this or sec_user_id."
+      en_US: "TikTok username without the @. Provide this or sec_user_id."
+    llm_description: "TikTok username without the @. Provide this or sec_user_id."
   - name: sec_user_id
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Sec User Id"
     human_description:

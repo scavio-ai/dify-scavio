@@ -1,0 +1,31 @@
+identity:
+  name: linkedin_company
+  author: scavio
+  label:
+    en_US: "LinkedIn Company"
+description:
+  human:
+    en_US: "Fetch a LinkedIn company page: size, industries, locations, and featured employees."
+  llm: "Fetch a LinkedIn company profile. featured_employees is a 4 to 6 person sample and is the documented substitute for the retired employee directory. 1 credit."
+parameters:
+  - name: company
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Company universal name or slug, e.g. microsoft. Provide this or url."
+    llm_description: "Company universal name or slug, e.g. microsoft. Provide this or url."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Full LinkedIn company URL. Provide this or company."
+    llm_description: "Full LinkedIn company URL. Provide this or company."
+extra:
+  python:
+    source: tools/linkedin_company.py

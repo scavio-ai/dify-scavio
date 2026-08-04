@@ -1,0 +1,31 @@
+identity:
+  name: youtube_channel_search
+  author: scavio
+  label:
+    en_US: "YouTube Channel Search"
+description:
+  human:
+    en_US: "Search YouTube for channels by name."
+  llm: "Search YouTube for channels by name. Returns channel ids, handles, and subscriber counts. 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The channel search query."
+    llm_description: "The channel search query."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/youtube_channel_search.py

@@ -1,0 +1,31 @@
+identity:
+  name: tiktok_shop_search
+  author: scavio
+  label:
+    en_US: "TikTok Shop Search"
+description:
+  human:
+    en_US: "Search TikTok Shop products by keyword."
+  llm: "Search TikTok Shop for products. US catalog only - there is no region parameter here. Returns exact prices. 1 credit."
+parameters:
+  - name: search
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search"
+    human_description:
+      en_US: "The product keyword to search for."
+    llm_description: "The product keyword to search for."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Opaque cursor from a previous next_cursor."
+    llm_description: "Opaque cursor from a previous next_cursor."
+extra:
+  python:
+    source: tools/tiktok_shop_search.py

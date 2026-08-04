@@ -1,0 +1,40 @@
+identity:
+  name: x_search
+  author: scavio
+  label:
+    en_US: "X Search"
+description:
+  human:
+    en_US: "Search X (formerly Twitter) for tweets and people."
+  llm: "Search X (formerly Twitter). Returns a timeline of tweets with author, engagement counts, and media. 1 credit."
+parameters:
+  - name: search
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search"
+    human_description:
+      en_US: "The search query."
+    llm_description: "The search query."
+  - name: search_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Search Type"
+    human_description:
+      en_US: "Result category: Top, Latest, People, Photos, or Videos. Capitalized. Defaults to Top."
+    llm_description: "Result category: Top, Latest, People, Photos, or Videos. Capitalized. Defaults to Top."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/x_search.py

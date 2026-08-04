@@ -4,10 +4,11 @@ identity:
   label:
     en_US: Scavio
   description:
-    en_US: "Real-time search across Google, YouTube, Amazon, Walmart, Reddit, TikTok, and Instagram."
+    en_US: "Real-time search across Google, YouTube, Amazon, Walmart, Reddit, TikTok, TikTok Shop, Instagram, X, and LinkedIn."
   icon: icon.svg
   tags:
     - search
+    - social
 credentials_for_provider:
   scavio_api_key:
     type: secret-input
@@ -21,20 +22,51 @@ credentials_for_provider:
     url: https://dashboard.scavio.dev
 tools:
   - tools/google_search.yaml
+  - tools/google_ai_mode.yaml
+  - tools/google_maps_search.yaml
+  - tools/google_maps_place.yaml
+  - tools/google_maps_reviews.yaml
+  - tools/google_shopping.yaml
+  - tools/google_shopping_product.yaml
+  - tools/google_shopping_stores.yaml
+  - tools/google_flights.yaml
+  - tools/google_hotels.yaml
+  - tools/google_hotels_detail.yaml
+  - tools/google_news.yaml
+  - tools/google_trends.yaml
+  - tools/google_trending.yaml
+  - tools/youtube_search.yaml
+  - tools/youtube_shorts.yaml
+  - tools/youtube_suggestions.yaml
+  - tools/youtube_video.yaml
+  - tools/youtube_comments.yaml
+  - tools/youtube_comment_replies.yaml
+  - tools/youtube_transcript.yaml
+  - tools/youtube_related.yaml
+  - tools/youtube_channel_search.yaml
+  - tools/youtube_channel.yaml
+  - tools/youtube_channel_videos.yaml
+  - tools/youtube_channel_shorts.yaml
+  - tools/youtube_channel_community.yaml
+  - tools/youtube_channel_resolve.yaml
+  - tools/youtube_streams.yaml
   - tools/amazon_search.yaml
   - tools/amazon_product.yaml
   - tools/amazon_offers.yaml
   - tools/walmart_search.yaml
   - tools/walmart_product.yaml
-  - tools/youtube_search.yaml
-  - tools/youtube_video.yaml
-  - tools/youtube_metadata.yaml
-  - tools/youtube_comments.yaml
-  - tools/youtube_channel.yaml
-  - tools/youtube_transcript.yaml
-  - tools/youtube_streams.yaml
   - tools/reddit_search.yaml
+  - tools/reddit_search_suggestions.yaml
   - tools/reddit_post.yaml
+  - tools/reddit_post_comments.yaml
+  - tools/reddit_comment_replies.yaml
+  - tools/reddit_subreddit.yaml
+  - tools/reddit_subreddit_posts.yaml
+  - tools/reddit_user.yaml
+  - tools/reddit_user_posts.yaml
+  - tools/reddit_user_comments.yaml
+  - tools/reddit_popular.yaml
+  - tools/reddit_trending.yaml
   - tools/tiktok_profile.yaml
   - tools/tiktok_user_posts.yaml
   - tools/tiktok_video.yaml
@@ -46,6 +78,14 @@ tools:
   - tools/tiktok_hashtag_videos.yaml
   - tools/tiktok_user_followers.yaml
   - tools/tiktok_user_followings.yaml
+  - tools/tiktok_shop_search.yaml
+  - tools/tiktok_shop_search_suggestions.yaml
+  - tools/tiktok_shop_product.yaml
+  - tools/tiktok_shop_product_reviews.yaml
+  - tools/tiktok_shop_categories.yaml
+  - tools/tiktok_shop_category_products.yaml
+  - tools/tiktok_shop_shop_products.yaml
+  - tools/tiktok_shop_resolve.yaml
   - tools/instagram_profile.yaml
   - tools/instagram_user_posts.yaml
   - tools/instagram_user_reels.yaml
@@ -58,6 +98,26 @@ tools:
   - tools/instagram_search_hashtags.yaml
   - tools/instagram_user_followers.yaml
   - tools/instagram_user_followings.yaml
+  - tools/x_search.yaml
+  - tools/x_tweet.yaml
+  - tools/x_tweet_comments.yaml
+  - tools/x_tweet_retweeters.yaml
+  - tools/x_user.yaml
+  - tools/x_user_tweets.yaml
+  - tools/x_user_replies.yaml
+  - tools/x_user_media.yaml
+  - tools/x_user_followers.yaml
+  - tools/x_user_followings.yaml
+  - tools/x_trending.yaml
+  - tools/linkedin_person.yaml
+  - tools/linkedin_person_about.yaml
+  - tools/linkedin_person_posts.yaml
+  - tools/linkedin_company.yaml
+  - tools/linkedin_company_posts.yaml
+  - tools/linkedin_search_jobs.yaml
+  - tools/linkedin_job.yaml
+  - tools/linkedin_post.yaml
+  - tools/linkedin_post_comments.yaml
 extra:
   python:
     source: provider/scavio.py

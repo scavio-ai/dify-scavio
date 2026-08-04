@@ -1,0 +1,31 @@
+identity:
+  name: linkedin_job
+  author: scavio
+  label:
+    en_US: "LinkedIn Job"
+description:
+  human:
+    en_US: "Fetch a LinkedIn job listing with its full description and company block."
+  llm: "Fetch a full LinkedIn job listing. Costs 30 credits, the most expensive Scavio endpoint. Roughly one in five ids from linkedin_search_jobs has no detail record and returns an unbilled not-found."
+parameters:
+  - name: job_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Job Id"
+    human_description:
+      en_US: "LinkedIn job id, e.g. 4415427228. Provide this or url."
+    llm_description: "LinkedIn job id, e.g. 4415427228. Provide this or url."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Full LinkedIn job URL. Provide this or job_id."
+    llm_description: "Full LinkedIn job URL. Provide this or job_id."
+extra:
+  python:
+    source: tools/linkedin_job.py

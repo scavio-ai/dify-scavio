@@ -1,0 +1,22 @@
+identity:
+  name: x_tweet
+  author: scavio
+  label:
+    en_US: "X Tweet"
+description:
+  human:
+    en_US: "Fetch a single tweet with its engagement counts and media."
+  llm: "Fetch a single tweet on X by id, including reply context, quoted and retweeted tweets. 1 credit."
+parameters:
+  - name: tweet_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Tweet Id"
+    human_description:
+      en_US: "Numeric tweet id, as a string."
+    llm_description: "Numeric tweet id, as a string."
+extra:
+  python:
+    source: tools/x_tweet.py

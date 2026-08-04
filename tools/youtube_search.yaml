@@ -5,8 +5,8 @@ identity:
     en_US: "YouTube Search"
 description:
   human:
-    en_US: "Search YouTube for videos, channels, or playlists."
-  llm: "Search YouTube for videos, channels, or playlists."
+    en_US: "Search YouTube for videos, channels, and playlists."
+  llm: "Search YouTube for videos, channels, and playlists. Costs 2 credits."
 parameters:
   - name: query
     type: string
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Upload Date"
     human_description:
-      en_US: "Upload date filter: today, week, month."
-    llm_description: "Upload date filter: today, week, month."
+      en_US: "Upload date filter: last_hour, today, this_week, this_month, or this_year."
+    llm_description: "Upload date filter: last_hour, today, this_week, this_month, or this_year."
   - name: type
     type: string
     required: false
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Type"
     human_description:
-      en_US: "Result type: video, channel, playlist."
-    llm_description: "Result type: video, channel, playlist."
+      en_US: "Result type: video, channel, playlist, or movie."
+    llm_description: "Result type: video, channel, playlist, or movie."
   - name: duration
     type: string
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Duration"
     human_description:
-      en_US: "Duration filter: short or long."
-    llm_description: "Duration filter: short or long."
+      en_US: "Duration filter: short under 4 minutes, medium 4 to 20 minutes, or long over 20 minutes."
+    llm_description: "Duration filter: short under 4 minutes, medium 4 to 20 minutes, or long over 20 minutes."
   - name: sort_by
     type: string
     required: false
@@ -51,17 +51,35 @@ parameters:
     label:
       en_US: "Sort By"
     human_description:
-      en_US: "Sort order for results."
-    llm_description: "Sort order for results."
+      en_US: "Sort order: relevance, date, view_count, or rating."
+    llm_description: "Sort order: relevance, date, view_count, or rating."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
   - name: hd
     type: boolean
     required: false
     form: form
     label:
-      en_US: "Hd"
+      en_US: "HD"
     human_description:
       en_US: "Restrict to HD videos when true."
     llm_description: "Restrict to HD videos when true."
+  - name: four_k
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "4K"
+    human_description:
+      en_US: "Restrict to 4K videos when true."
+    llm_description: "Restrict to 4K videos when true."
   - name: subtitles
     type: boolean
     required: false
@@ -89,15 +107,42 @@ parameters:
     human_description:
       en_US: "Restrict to live videos when true."
     llm_description: "Restrict to live videos when true."
-  - name: cursor
-    type: string
+  - name: hdr
+    type: boolean
     required: false
     form: form
     label:
-      en_US: "Cursor"
+      en_US: "HDR"
     human_description:
-      en_US: "Pagination cursor from a previous response."
-    llm_description: "Pagination cursor from a previous response."
+      en_US: "Restrict to HDR videos when true."
+    llm_description: "Restrict to HDR videos when true."
+  - name: vr180
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "VR180"
+    human_description:
+      en_US: "Restrict to VR180 videos when true."
+    llm_description: "Restrict to VR180 videos when true."
+  - name: video_360
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "360 Video"
+    human_description:
+      en_US: "Restrict to 360-degree videos when true."
+    llm_description: "Restrict to 360-degree videos when true."
+  - name: video_3d
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "3D Video"
+    human_description:
+      en_US: "Restrict to 3D videos when true."
+    llm_description: "Restrict to 3D videos when true."
 extra:
   python:
     source: tools/youtube_search.py

@@ -1,0 +1,31 @@
+identity:
+  name: linkedin_person
+  author: scavio
+  label:
+    en_US: "LinkedIn Person"
+description:
+  human:
+    en_US: "Fetch a LinkedIn profile: headline, about, experience, education, and follower counts."
+  llm: "Fetch a full LinkedIn profile by public identifier or URL. Contact details are not available. 1 credit."
+parameters:
+  - name: username
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Username"
+    human_description:
+      en_US: "Public profile identifier, e.g. williamhgates. Provide this or url."
+    llm_description: "Public profile identifier, e.g. williamhgates. Provide this or url."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Full LinkedIn profile URL. Provide this or username."
+    llm_description: "Full LinkedIn profile URL. Provide this or username."
+extra:
+  python:
+    source: tools/linkedin_person.py

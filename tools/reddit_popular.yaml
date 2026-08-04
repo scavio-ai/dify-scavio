@@ -1,0 +1,22 @@
+identity:
+  name: reddit_popular
+  author: scavio
+  label:
+    en_US: "Reddit Popular"
+description:
+  human:
+    en_US: "List the posts on the Reddit popular feed."
+  llm: "List posts from the Reddit r/popular feed. Send no arguments for page 1. 1 credit."
+parameters:
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/reddit_popular.py

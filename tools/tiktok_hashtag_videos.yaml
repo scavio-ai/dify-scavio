@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "List videos for a TikTok hashtag by id."
-  llm: "List videos for a TikTok hashtag by id."
+  llm: "List videos for a TikTok hashtag. Takes hashtag_id, not the hashtag name - get the id from tiktok_hashtag. 1 credit."
 parameters:
   - name: hashtag_id
     type: string
@@ -15,8 +15,8 @@ parameters:
     label:
       en_US: "Hashtag Id"
     human_description:
-      en_US: "Hashtag id."
-    llm_description: "Hashtag id."
+      en_US: "Hashtag id from tiktok_hashtag."
+    llm_description: "Hashtag id from tiktok_hashtag."
   - name: cursor
     type: string
     required: false
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination offset, sent as a string."
+    llm_description: "Pagination offset, sent as a string."
   - name: count
     type: number
     required: false
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Count"
     human_description:
-      en_US: "Number of videos to return."
-    llm_description: "Number of videos to return."
+      en_US: "Videos per page, 1 to 30. Defaults to 20."
+    llm_description: "Videos per page, 1 to 30. Defaults to 20."
 extra:
   python:
     source: tools/tiktok_hashtag_videos.py

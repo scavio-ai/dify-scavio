@@ -1,0 +1,31 @@
+identity:
+  name: tiktok_shop_search_suggestions
+  author: scavio
+  label:
+    en_US: "TikTok Shop Search Suggestions"
+description:
+  human:
+    en_US: "Get TikTok Shop search autocomplete suggestions."
+  llm: "Get TikTok Shop search suggestions for a keyword. Bare strings only, with no volume or CPC. 1 credit."
+parameters:
+  - name: search
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search"
+    human_description:
+      en_US: "The partial keyword to autocomplete."
+    llm_description: "The partial keyword to autocomplete."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region"
+    human_description:
+      en_US: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+    llm_description: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+extra:
+  python:
+    source: tools/tiktok_shop_search_suggestions.py

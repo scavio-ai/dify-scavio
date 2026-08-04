@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Get playable and downloadable stream formats for a YouTube video."
-  llm: "Get playable and downloadable stream formats for a YouTube video."
+  llm: "Get direct playable and downloadable stream URLs for a YouTube video. The URLs are time-limited - expires_in_seconds is the TTL. Costs 3 credits."
 parameters:
   - name: video_id
     type: string

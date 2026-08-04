@@ -1,0 +1,166 @@
+identity:
+  name: google_flights
+  author: scavio
+  label:
+    en_US: "Google Flights"
+description:
+  human:
+    en_US: "Search Google Flights for itineraries and prices between two airports."
+  llm: "Search Google Flights. Returns best_flights and other_flights with prices, durations, and legs. 1 credit."
+parameters:
+  - name: departure_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Departure"
+    human_description:
+      en_US: "Origin IATA code, e.g. JFK. Comma-separated codes are allowed."
+    llm_description: "Origin IATA code, e.g. JFK. Comma-separated codes are allowed."
+  - name: arrival_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Arrival"
+    human_description:
+      en_US: "Destination IATA code, e.g. LHR."
+    llm_description: "Destination IATA code, e.g. LHR."
+  - name: outbound_date
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Outbound Date"
+    human_description:
+      en_US: "Departure date as YYYY-MM-DD."
+    llm_description: "Departure date as YYYY-MM-DD."
+  - name: return_date
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Return Date"
+    human_description:
+      en_US: "Return date as YYYY-MM-DD. Required when type is 1."
+    llm_description: "Return date as YYYY-MM-DD. Required when type is 1."
+  - name: type
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Trip Type"
+    human_description:
+      en_US: "1 round trip, 2 one way, 3 multi-city."
+    llm_description: "1 round trip, 2 one way, 3 multi-city."
+  - name: adults
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Adults"
+    human_description:
+      en_US: "Number of adults, 1 to 9."
+    llm_description: "Number of adults, 1 to 9."
+  - name: children
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Children"
+    human_description:
+      en_US: "Number of children, 0 to 9."
+    llm_description: "Number of children, 0 to 9."
+  - name: infants_in_seat
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Infants In Seat"
+    human_description:
+      en_US: "Number of infants in their own seat, 0 to 4."
+    llm_description: "Number of infants in their own seat, 0 to 4."
+  - name: infants_on_lap
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Infants On Lap"
+    human_description:
+      en_US: "Number of lap infants, 0 to 4."
+    llm_description: "Number of lap infants, 0 to 4."
+  - name: travel_class
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Travel Class"
+    human_description:
+      en_US: "1 economy, 2 premium economy, 3 business, 4 first."
+    llm_description: "1 economy, 2 premium economy, 3 business, 4 first."
+  - name: stops
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Stops"
+    human_description:
+      en_US: "0 any, 1 nonstop only, 2 one stop or fewer, 3 two stops or fewer."
+    llm_description: "0 any, 1 nonstop only, 2 one stop or fewer, 3 two stops or fewer."
+  - name: sort_by
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "1 top, 2 price, 3 departure, 4 arrival, 5 duration, 6 emissions."
+    llm_description: "1 top, 2 price, 3 departure, 4 arrival, 5 duration, 6 emissions."
+  - name: include_airlines
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Include Airlines"
+    human_description:
+      en_US: "Comma-separated airline codes to include."
+    llm_description: "Comma-separated airline codes to include."
+  - name: exclude_airlines
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Exclude Airlines"
+    human_description:
+      en_US: "Comma-separated airline codes to exclude."
+    llm_description: "Comma-separated airline codes to exclude."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "Three-letter currency code, e.g. USD."
+    llm_description: "Three-letter currency code, e.g. USD."
+extra:
+  python:
+    source: tools/google_flights.py

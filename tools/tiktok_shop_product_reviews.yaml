@@ -1,0 +1,85 @@
+identity:
+  name: tiktok_shop_product_reviews
+  author: scavio
+  label:
+    en_US: "TikTok Shop Product Reviews"
+description:
+  human:
+    en_US: "List the reviews for a TikTok Shop product."
+  llm: "List reviews for a TikTok Shop product, up to 200 per call. total_reviews drifts between calls - page with has_more instead of computing a page count. 1 credit."
+parameters:
+  - name: product_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Product Id"
+    human_description:
+      en_US: "Numeric TikTok Shop product id."
+    llm_description: "Numeric TikTok Shop product id."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "1-based page number, 1 to 500."
+    llm_description: "1-based page number, 1 to 500."
+  - name: page_size
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page Size"
+    human_description:
+      en_US: "Reviews per page, 1 to 200. Defaults to 20."
+    llm_description: "Reviews per page, 1 to 200. Defaults to 20."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "relevant for text-complete reviews, recent for fresher ones. Defaults to relevant."
+    llm_description: "relevant for text-complete reviews, recent for fresher ones. Defaults to relevant."
+  - name: rating
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Rating"
+    human_description:
+      en_US: "Only reviews with this star rating, 1 to 5."
+    llm_description: "Only reviews with this star rating, 1 to 5."
+  - name: has_media
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Has Media"
+    human_description:
+      en_US: "Only reviews with a photo or video."
+    llm_description: "Only reviews with a photo or video."
+  - name: verified_only
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Verified Only"
+    human_description:
+      en_US: "Only verified purchases. has_media wins when both are set."
+    llm_description: "Only verified purchases. has_media wins when both are set."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region"
+    human_description:
+      en_US: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+    llm_description: "Marketplace region: US, GB, SG, MY, PH, TH, VN, or ID. Defaults to US."
+extra:
+  python:
+    source: tools/tiktok_shop_product_reviews.py

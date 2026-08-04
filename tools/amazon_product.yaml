@@ -6,14 +6,14 @@ identity:
 description:
   human:
     en_US: "Fetch full Amazon product details by ASIN."
-  llm: "Fetch full Amazon product details by ASIN. price is the buy-box price only - use amazon_offers for competing sellers."
+  llm: "Fetch full Amazon product details by ASIN. price is the buy-box price only - use amazon_offers for competing sellers. 1 credit."
 parameters:
   - name: asin
     type: string
     required: true
     form: llm
     label:
-      en_US: "Asin"
+      en_US: "ASIN"
     human_description:
       en_US: "Amazon Standard Identification Number (ASIN)."
     llm_description: "Amazon Standard Identification Number (ASIN)."
@@ -24,7 +24,7 @@ parameters:
     label:
       en_US: "Marketplace"
     human_description:
-      en_US: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), ca, de, fr, es, it, jp, in, au, br, mx, nl, pl, se, sg, ae, sa, eg, cn, be, tr."
+      en_US: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), de, fr, jp and so on. An unknown code falls back to us."
     llm_description: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), de, fr, jp and so on. An unknown code falls back to us."
 extra:
   python:

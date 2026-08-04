@@ -1,0 +1,31 @@
+identity:
+  name: x_user_media
+  author: scavio
+  label:
+    en_US: "X User Media"
+description:
+  human:
+    en_US: "List the media tweets posted by an X account."
+  llm: "List the photo and video tweets posted by an X account. 1 credit."
+parameters:
+  - name: screen_name
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Screen Name"
+    human_description:
+      en_US: "X handle without the @, e.g. elonmusk."
+    llm_description: "X handle without the @, e.g. elonmusk."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/x_user_media.py

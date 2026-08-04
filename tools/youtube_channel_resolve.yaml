@@ -1,0 +1,22 @@
+identity:
+  name: youtube_channel_resolve
+  author: scavio
+  label:
+    en_US: "YouTube Channel Resolve"
+description:
+  human:
+    en_US: "Resolve a YouTube @handle or URL to its channel id."
+  llm: "Resolve a YouTube @handle, bare channel name, or URL to a UC channel id. 1 credit."
+parameters:
+  - name: channel
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Channel"
+    human_description:
+      en_US: "A channel @handle, bare name, or URL to resolve, e.g. @MrBeast."
+    llm_description: "A channel @handle, bare name, or URL to resolve, e.g. @MrBeast."
+extra:
+  python:
+    source: tools/youtube_channel_resolve.py

@@ -1,0 +1,40 @@
+identity:
+  name: linkedin_search_jobs
+  author: scavio
+  label:
+    en_US: "LinkedIn Job Search"
+description:
+  human:
+    en_US: "Search LinkedIn job listings by keyword and location."
+  llm: "Search LinkedIn jobs. 25 per page. The upstream rotates its result set, so pages overlap - dedupe by job id. Use this with a company name to replace the retired per-company jobs endpoint. Costs 10 credits."
+parameters:
+  - name: search
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search"
+    human_description:
+      en_US: "Job search keywords, e.g. software engineer."
+    llm_description: "Job search keywords, e.g. software engineer."
+  - name: location
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Geographic filter. Omit to search everywhere."
+    llm_description: "Geographic filter. Omit to search everywhere."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Opaque cursor: pass next_cursor from a previous response."
+    llm_description: "Opaque cursor: pass next_cursor from a previous response."
+extra:
+  python:
+    source: tools/linkedin_search_jobs.py

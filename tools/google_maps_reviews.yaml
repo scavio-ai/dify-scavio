@@ -1,0 +1,85 @@
+identity:
+  name: google_maps_reviews
+  author: scavio
+  label:
+    en_US: "Google Maps Reviews"
+description:
+  human:
+    en_US: "List reviews for a Google Maps place."
+  llm: "List Google Maps reviews for a place. Provide data_id or place_id from a google_maps_search result. There is no keyword or topic filter. 1 credit."
+parameters:
+  - name: data_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Data Id"
+    human_description:
+      en_US: "Place data id in the form 0xHEX:0xHEX. Provide this or place_id."
+    llm_description: "Place data id in the form 0xHEX:0xHEX. Provide this or place_id."
+  - name: place_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Place Id"
+    human_description:
+      en_US: "Google place id. Provide this or data_id."
+    llm_description: "Google place id. Provide this or data_id."
+  - name: num
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Number Of Reviews"
+    human_description:
+      en_US: "Reviews per page, 1 to 20."
+    llm_description: "Reviews per page, 1 to 20."
+  - name: next_page_token
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Next Page Token"
+    human_description:
+      en_US: "Continuation token from a previous response."
+    llm_description: "Continuation token from a previous response."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Sort order: relevance, newest, highest_rating, or lowest_rating."
+    llm_description: "Sort order: relevance, newest, highest_rating, or lowest_rating."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: google_domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Google Domain"
+    human_description:
+      en_US: "Regional Google domain, e.g. google.co.uk."
+    llm_description: "Regional Google domain, e.g. google.co.uk."
+extra:
+  python:
+    source: tools/google_maps_reviews.py

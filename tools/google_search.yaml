@@ -5,8 +5,8 @@ identity:
     en_US: "Google Search"
 description:
   human:
-    en_US: "Search Google for real-time web results (organic, knowledge graph, news, and more)."
-  llm: "Search Google for real-time web results (organic, knowledge graph, news, and more)."
+    en_US: "Search Google for real-time web results: organic results, ads, knowledge graph, related questions, and the AI Overview when present."
+  llm: "Search Google and get real-time web results. Returns organic_results with link and snippet, plus ads, knowledge graph, related questions and the AI Overview when present. 1 credit."
 parameters:
   - name: query
     type: string
@@ -17,42 +17,42 @@ parameters:
     human_description:
       en_US: "The search query."
     llm_description: "The search query."
-  - name: country_code
+  - name: gl
     type: string
     required: false
     form: form
     label:
-      en_US: "Country Code"
+      en_US: "Country"
     human_description:
-      en_US: "Two-letter country code, e.g. us."
-    llm_description: "Two-letter country code, e.g. us."
-  - name: language
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: hl
     type: string
     required: false
     form: form
     label:
-      en_US: "Language"
+      en_US: "Interface Language"
     human_description:
-      en_US: "Two-letter language code, e.g. en."
-    llm_description: "Two-letter language code, e.g. en."
-  - name: page
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: start
     type: number
     required: false
     form: form
     label:
-      en_US: "Page"
+      en_US: "Start"
     human_description:
-      en_US: "Result page number (1-based)."
-    llm_description: "Result page number (1-based)."
-  - name: search_type
+      en_US: "Result offset, not a page number: 0 is page 1, 10 is page 2, up to 990."
+    llm_description: "Result offset, not a page number: 0 is page 1, 10 is page 2, up to 990."
+  - name: google_domain
     type: string
     required: false
     form: form
     label:
-      en_US: "Search Type"
+      en_US: "Google Domain"
     human_description:
-      en_US: "Search vertical: search, news, or images."
-    llm_description: "Search vertical: search, news, or images."
+      en_US: "Regional Google domain, e.g. google.co.uk."
+    llm_description: "Regional Google domain, e.g. google.co.uk."
   - name: device
     type: string
     required: false
@@ -60,26 +60,98 @@ parameters:
     label:
       en_US: "Device"
     human_description:
-      en_US: "Device profile: desktop or mobile."
-    llm_description: "Device profile: desktop or mobile."
+      en_US: "Device to emulate: desktop or mobile."
+    llm_description: "Device to emulate: desktop or mobile."
+  - name: location
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Canonical location name, auto-encoded to a UULE string."
+    llm_description: "Canonical location name, auto-encoded to a UULE string."
+  - name: uule
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "UULE"
+    human_description:
+      en_US: "Pre-encoded UULE location string. Takes priority over location."
+    llm_description: "Pre-encoded UULE location string. Takes priority over location."
+  - name: lr
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Language Restrict"
+    human_description:
+      en_US: "Language restrict, e.g. lang_en."
+    llm_description: "Language restrict, e.g. lang_en."
+  - name: cr
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country Restrict"
+    human_description:
+      en_US: "Country restrict, e.g. countryUS."
+    llm_description: "Country restrict, e.g. countryUS."
+  - name: safe
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "SafeSearch"
+    human_description:
+      en_US: "Set to active to turn SafeSearch on."
+    llm_description: "Set to active to turn SafeSearch on."
   - name: nfpr
     type: boolean
     required: false
     form: form
     label:
-      en_US: "Nfpr"
+      en_US: "No Auto-Correction"
     human_description:
-      en_US: "Disable query auto-correction when true."
-    llm_description: "Disable query auto-correction when true."
-  - name: light_request
+      en_US: "Disable spelling auto-correction when true."
+    llm_description: "Disable spelling auto-correction when true."
+  - name: filter
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Filter"
+    human_description:
+      en_US: "Set to 0 to disable the omitted and similar results filter, 1 to keep it."
+    llm_description: "Set to 0 to disable the omitted and similar results filter, 1 to keep it."
+  - name: time_period
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Time Period"
+    human_description:
+      en_US: "Restrict to a recent window: last_hour, last_day, last_week, last_month, or last_year."
+    llm_description: "Restrict to a recent window: last_hour, last_day, last_week, last_month, or last_year."
+  - name: include_html
     type: boolean
     required: false
     form: form
     label:
-      en_US: "Light Request"
+      en_US: "Include HTML"
     human_description:
-      en_US: "Cheaper, lighter response (1 credit instead of 2) when true."
-    llm_description: "Cheaper, lighter response (1 credit instead of 2) when true."
+      en_US: "Include the raw Google HTML in the response when true."
+    llm_description: "Include the raw Google HTML in the response when true."
+  - name: resolve_ai_overview
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Resolve AI Overview"
+    human_description:
+      en_US: "Resolve a deferred AI Overview with a follow-up call. Defaults to true; set false to skip it."
+    llm_description: "Resolve a deferred AI Overview with a follow-up call. Defaults to true; set false to skip it."
 extra:
   python:
     source: tools/google_search.py

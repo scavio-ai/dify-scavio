@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "List replies to an Instagram post comment."
-  llm: "List replies to an Instagram post comment."
+  llm: "List replies to an Instagram comment. Requires media_id, which is not returned by instagram_post_comments - resolve it with instagram_post first. Costs 8 credits."
 parameters:
   - name: media_id
     type: string
@@ -15,8 +15,8 @@ parameters:
     label:
       en_US: "Media Id"
     human_description:
-      en_US: "Post media id."
-    llm_description: "Post media id."
+      en_US: "Post media id, from instagram_post."
+    llm_description: "Post media id, from instagram_post."
   - name: comment_id
     type: string
     required: true
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
 extra:
   python:
     source: tools/instagram_comment_replies.py

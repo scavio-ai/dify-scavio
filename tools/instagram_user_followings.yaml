@@ -6,12 +6,12 @@ identity:
 description:
   human:
     en_US: "List the accounts an Instagram user follows."
-  llm: "List the accounts an Instagram user follows."
+  llm: "List the accounts an Instagram user follows. Costs 10 credits."
 parameters:
   - name: username
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Username"
     human_description:
@@ -20,7 +20,7 @@ parameters:
   - name: user_id
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "User Id"
     human_description:
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Count"
     human_description:
-      en_US: "Number of followings to return."
-    llm_description: "Number of followings to return."
+      en_US: "Users per page, 1 to 100. Defaults to 12."
+    llm_description: "Users per page, 1 to 100. Defaults to 12."
   - name: cursor
     type: string
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
 extra:
   python:
     source: tools/instagram_user_followings.py

@@ -1,0 +1,22 @@
+identity:
+  name: tiktok_shop_resolve
+  author: scavio
+  label:
+    en_US: "TikTok Shop Resolve"
+description:
+  human:
+    en_US: "Resolve a TikTok Shop or share link to a product id or shop id."
+  llm: "Resolve a TikTok Shop URL to a product_id or shop_id. Accepts shop.tiktok.com product and store pages, tiktok.com/view/product and /view/shop links, affiliate share links, and vt.tiktok.com short links. 1 credit."
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "The TikTok Shop or share URL to resolve."
+    llm_description: "The TikTok Shop or share URL to resolve."
+extra:
+  python:
+    source: tools/tiktok_shop_resolve.py

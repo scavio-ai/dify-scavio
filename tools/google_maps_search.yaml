@@ -1,0 +1,67 @@
+identity:
+  name: google_maps_search
+  author: scavio
+  label:
+    en_US: "Google Maps Search"
+description:
+  human:
+    en_US: "Find local businesses and places on Google Maps."
+  llm: "Search Google Maps for local businesses and places. Returns local_results, each with a place_id and data_id you can pass to google_maps_place and google_maps_reviews. 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Local search query, e.g. coffee shops in Brooklyn."
+    llm_description: "Local search query, e.g. coffee shops in Brooklyn."
+  - name: start
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Start"
+    human_description:
+      en_US: "Result offset. Must be a non-negative multiple of 20."
+    llm_description: "Result offset. Must be a non-negative multiple of 20."
+  - name: ll
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Map Center"
+    human_description:
+      en_US: "Map center as @lat,lng,zoomz, e.g. @40.7128,-74.0060,13z. Maps localizes by map center, not by country."
+    llm_description: "Map center as @lat,lng,zoomz, e.g. @40.7128,-74.0060,13z. Maps localizes by map center, not by country."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Two-letter country code. Only used to pick a default map center when ll is omitted."
+    llm_description: "Two-letter country code. Only used to pick a default map center when ll is omitted."
+  - name: google_domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Google Domain"
+    human_description:
+      en_US: "Regional Google domain, e.g. google.co.uk."
+    llm_description: "Regional Google domain, e.g. google.co.uk."
+extra:
+  python:
+    source: tools/google_maps_search.py

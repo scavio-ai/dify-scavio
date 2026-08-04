@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Fetch a TikTok video by id."
-  llm: "Fetch a TikTok video by id."
+  llm: "Fetch full details for a single TikTok video. 1 credit."
 parameters:
   - name: video_id
     type: string

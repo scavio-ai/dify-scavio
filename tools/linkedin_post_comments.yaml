@@ -1,0 +1,40 @@
+identity:
+  name: linkedin_post_comments
+  author: scavio
+  label:
+    en_US: "LinkedIn Post Comments"
+description:
+  human:
+    en_US: "List the comments on a LinkedIn post."
+  llm: "List comments on a LinkedIn post, with their replies. This endpoint pages with a 1-based page number, not a cursor; page size varies, so keep paging until an empty page. Costs 10 credits."
+parameters:
+  - name: post_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Post Id"
+    human_description:
+      en_US: "Post id or activity urn. Provide this or url."
+    llm_description: "Post id or activity urn. Provide this or url."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Full LinkedIn post URL. Provide this or post_id."
+    llm_description: "Full LinkedIn post URL. Provide this or post_id."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "1-based page number, not a cursor. Defaults to 1."
+    llm_description: "1-based page number, not a cursor. Defaults to 1."
+extra:
+  python:
+    source: tools/linkedin_post_comments.py

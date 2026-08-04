@@ -1,0 +1,31 @@
+identity:
+  name: youtube_channel_shorts
+  author: scavio
+  label:
+    en_US: "YouTube Channel Shorts"
+description:
+  human:
+    en_US: "List the Shorts published by a YouTube channel."
+  llm: "List the Shorts published by a YouTube channel. View counts are deliberately omitted because the upstream value is unreliable for Shorts. 1 credit."
+parameters:
+  - name: channel_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Channel Id"
+    human_description:
+      en_US: "YouTube channel id, @handle, or channel URL."
+    llm_description: "YouTube channel id, @handle, or channel URL."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/youtube_channel_shorts.py

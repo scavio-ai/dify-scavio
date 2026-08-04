@@ -5,8 +5,8 @@ identity:
     en_US: "Reddit Search"
 description:
   human:
-    en_US: "Search Reddit posts, subreddits, or users."
-  llm: "Search Reddit posts, subreddits, or users."
+    en_US: "Search Reddit posts by keyword."
+  llm: "Search Reddit posts by keyword. Returns results with next_cursor and has_more. This endpoint takes no type and no sort filter. 1 credit."
 parameters:
   - name: query
     type: string
@@ -17,24 +17,6 @@ parameters:
     human_description:
       en_US: "The Reddit search query."
     llm_description: "The Reddit search query."
-  - name: type
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Type"
-    human_description:
-      en_US: "Search type: posts, subreddits, users."
-    llm_description: "Search type: posts, subreddits, users."
-  - name: sort
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Sort"
-    human_description:
-      en_US: "Sort order: relevance, new, top."
-    llm_description: "Sort order: relevance, new, top."
   - name: cursor
     type: string
     required: false
@@ -42,8 +24,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination cursor: pass next_cursor from a previous response."
+    llm_description: "Pagination cursor: pass next_cursor from a previous response."
 extra:
   python:
     source: tools/reddit_search.py

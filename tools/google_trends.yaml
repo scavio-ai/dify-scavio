@@ -1,0 +1,94 @@
+identity:
+  name: google_trends
+  author: scavio
+  label:
+    en_US: "Google Trends"
+description:
+  human:
+    en_US: "Fetch Google Trends interest over time and interest by region for a term."
+  llm: "Fetch Google Trends data for a term. Returns interest_over_time and interest_by_region. Region is set with geo (uppercase), not gl. 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Term, or comma-separated terms to compare."
+    llm_description: "Term, or comma-separated terms to compare."
+  - name: geo
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Geo"
+    human_description:
+      en_US: "Region code in uppercase, e.g. US, GB, US-CA. Worldwide when omitted."
+    llm_description: "Region code in uppercase, e.g. US, GB, US-CA. Worldwide when omitted."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: date
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Date Range"
+    human_description:
+      en_US: "Time range, e.g. today 12-m or 2024-01-01 2024-12-31."
+    llm_description: "Time range, e.g. today 12-m or 2024-01-01 2024-12-31."
+  - name: tz
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Timezone"
+    human_description:
+      en_US: "Timezone offset in minutes, sent as a string."
+    llm_description: "Timezone offset in minutes, sent as a string."
+  - name: data_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Data Type"
+    human_description:
+      en_US: "TIMESERIES, GEO_MAP, GEO_MAP_0, RELATED_QUERIES, or RELATED_TOPICS."
+    llm_description: "TIMESERIES, GEO_MAP, GEO_MAP_0, RELATED_QUERIES, or RELATED_TOPICS."
+  - name: cat
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Category"
+    human_description:
+      en_US: "Category id as a string, e.g. 71."
+    llm_description: "Category id as a string, e.g. 71."
+  - name: gprop
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Property"
+    human_description:
+      en_US: "images, news, youtube, or froogle. Empty means web search."
+    llm_description: "images, news, youtube, or froogle. Empty means web search."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region Breakdown"
+    human_description:
+      en_US: "COUNTRY, REGION, DMA, or CITY."
+    llm_description: "COUNTRY, REGION, DMA, or CITY."
+extra:
+  python:
+    source: tools/google_trends.py

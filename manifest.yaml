@@ -1,4 +1,4 @@
-version: 0.2.0
+version: 0.3.0
 type: plugin
 author: scavio
 name: scavio
@@ -6,10 +6,11 @@ created_at: "2026-06-29T09:07:17Z"
 label:
   en_US: Scavio
 description:
-  en_US: Real-time search across Google, YouTube, Amazon, Walmart, Reddit, TikTok, and Instagram. One API key for structured web, shopping, video, and social data.
+  en_US: Real-time search across Google, YouTube, Amazon, Walmart, Reddit, TikTok, TikTok Shop, Instagram, X, and LinkedIn. One API key for structured web, shopping, video, and social data.
 icon: icon.svg
 tags:
   - search
+  - social
 resource:
   memory: 1048576
   permission:

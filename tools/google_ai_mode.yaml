@@ -1,0 +1,94 @@
+identity:
+  name: google_ai_mode
+  author: scavio
+  label:
+    en_US: "Google AI Mode"
+description:
+  human:
+    en_US: "Ask Google AI Mode a question and get the generated answer blocks plus the sources it cites."
+  llm: "Ask Google AI Mode a question. Returns text_blocks, references (the cited sources) and shopping_results. Use this instead of google_search when you want a synthesized answer with citations. 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The question or prompt."
+    llm_description: "The question or prompt."
+  - name: device
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Device"
+    human_description:
+      en_US: "Device to emulate: desktop or mobile."
+    llm_description: "Device to emulate: desktop or mobile."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: google_domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Google Domain"
+    human_description:
+      en_US: "Regional Google domain, e.g. google.co.uk."
+    llm_description: "Regional Google domain, e.g. google.co.uk."
+  - name: location
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Canonical location name, auto-encoded to a UULE string."
+    llm_description: "Canonical location name, auto-encoded to a UULE string."
+  - name: uule
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "UULE"
+    human_description:
+      en_US: "Pre-encoded UULE location string. Takes priority over location."
+    llm_description: "Pre-encoded UULE location string. Takes priority over location."
+  - name: safe
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "SafeSearch"
+    human_description:
+      en_US: "Set to active to turn SafeSearch on."
+    llm_description: "Set to active to turn SafeSearch on."
+  - name: include_html
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Include HTML"
+    human_description:
+      en_US: "Include the raw Google HTML in the response when true."
+    llm_description: "Include the raw Google HTML in the response when true."
+extra:
+  python:
+    source: tools/google_ai_mode.py

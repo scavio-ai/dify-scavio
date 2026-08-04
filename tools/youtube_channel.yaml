@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Fetch details for a YouTube channel by id, @handle, or URL."
-  llm: "Fetch details for a YouTube channel by id, @handle, or URL."
+  llm: "Fetch a YouTube channel profile: subscriber count, video count, view count, country, and links. 1 credit."
 parameters:
   - name: channel_id
     type: string

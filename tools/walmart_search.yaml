@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Search Walmart for products matching a query."
-  llm: "Search Walmart for products matching a query."
+  llm: "Search Walmart for products matching a query. 1 credit."
 parameters:
   - name: query
     type: string
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Device"
     human_description:
-      en_US: "Device profile: desktop or mobile."
-    llm_description: "Device profile: desktop or mobile."
+      en_US: "Device to emulate: desktop, mobile, or tablet."
+    llm_description: "Device to emulate: desktop, mobile, or tablet."
   - name: sort_by
     type: string
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Sort By"
     human_description:
-      en_US: "Sort order for results."
-    llm_description: "Sort order for results."
+      en_US: "Sort order: best_match, price_low, price_high, or best_seller."
+    llm_description: "Sort order: best_match, price_low, price_high, or best_seller."
   - name: start_page
     type: number
     required: false
@@ -51,8 +51,8 @@ parameters:
     label:
       en_US: "Start Page"
     human_description:
-      en_US: "First page to return."
-    llm_description: "First page to return."
+      en_US: "First page to return, 1-based. Walmart has no page param."
+    llm_description: "First page to return, 1-based. Walmart has no page param."
   - name: min_price
     type: number
     required: false
@@ -78,8 +78,8 @@ parameters:
     label:
       en_US: "Fulfillment Speed"
     human_description:
-      en_US: "Fulfillment speed filter."
-    llm_description: "Fulfillment speed filter."
+      en_US: "Fulfillment speed filter: today, tomorrow, 2_days, or anytime."
+    llm_description: "Fulfillment speed filter: today, tomorrow, 2_days, or anytime."
   - name: fulfillment_type
     type: string
     required: false
@@ -87,8 +87,8 @@ parameters:
     label:
       en_US: "Fulfillment Type"
     human_description:
-      en_US: "Fulfillment type filter."
-    llm_description: "Fulfillment type filter."
+      en_US: "Fulfillment type filter. The only value is in_store."
+    llm_description: "Fulfillment type filter. The only value is in_store."
   - name: delivery_zip
     type: string
     required: false
@@ -96,8 +96,8 @@ parameters:
     label:
       en_US: "Delivery Zip"
     human_description:
-      en_US: "Delivery ZIP/postal code."
-    llm_description: "Delivery ZIP/postal code."
+      en_US: "Delivery ZIP code."
+    llm_description: "Delivery ZIP code."
   - name: store_id
     type: string
     required: false

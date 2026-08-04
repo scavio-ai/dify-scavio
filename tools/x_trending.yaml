@@ -1,0 +1,22 @@
+identity:
+  name: x_trending
+  author: scavio
+  label:
+    en_US: "X Trending"
+description:
+  human:
+    en_US: "List what is trending on X in a country."
+  llm: "List the trends on X for a country. country is a country NAME such as UnitedStates, not an ISO code. Defaults to UnitedStates. 1 credit."
+parameters:
+  - name: country
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country name, not an ISO code, e.g. UnitedStates. Defaults to UnitedStates."
+    llm_description: "Country name, not an ISO code, e.g. UnitedStates. Defaults to UnitedStates."
+extra:
+  python:
+    source: tools/x_trending.py

@@ -1,0 +1,22 @@
+identity:
+  name: reddit_user
+  author: scavio
+  label:
+    en_US: "Reddit User"
+description:
+  human:
+    en_US: "Fetch a Reddit user profile and karma breakdown."
+  llm: "Fetch a Reddit user profile: karma, post karma, comment karma, account type, and description. 1 credit."
+parameters:
+  - name: username
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Username"
+    human_description:
+      en_US: "Reddit username without the u/ prefix, e.g. spez."
+    llm_description: "Reddit username without the u/ prefix, e.g. spez."
+extra:
+  python:
+    source: tools/reddit_user.py

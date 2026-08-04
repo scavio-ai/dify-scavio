@@ -1,0 +1,67 @@
+identity:
+  name: google_trending
+  author: scavio
+  label:
+    en_US: "Google Trending Now"
+description:
+  human:
+    en_US: "Fetch what is trending on Google right now in a country."
+  llm: "Fetch Google Trending Now for a country. This endpoint has no query field - geo is the driver. 1 credit."
+parameters:
+  - name: geo
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Geo"
+    human_description:
+      en_US: "Country code, e.g. US."
+    llm_description: "Country code, e.g. US."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: hours
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Hours"
+    human_description:
+      en_US: "Trending window in hours: 4, 24, 48, or 168."
+    llm_description: "Trending window in hours: 4, 24, 48, or 168."
+  - name: cat
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Category"
+    human_description:
+      en_US: "Category id from 0 to 20. 0 means all categories."
+    llm_description: "Category id from 0 to 20. 0 means all categories."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "relevance, search_volume, recency, or title."
+    llm_description: "relevance, search_volume, recency, or title."
+  - name: status
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "all or active."
+    llm_description: "all or active."
+extra:
+  python:
+    source: tools/google_trending.py

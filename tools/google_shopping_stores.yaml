@@ -1,0 +1,31 @@
+identity:
+  name: google_shopping_stores
+  author: scavio
+  label:
+    en_US: "Google Shopping Product Stores"
+description:
+  human:
+    en_US: "Page through the remaining stores selling a Google Shopping product."
+  llm: "Page through the stores selling a Google Shopping product. Both values come from a previous google_shopping_product call. 1 credit."
+parameters:
+  - name: catalog_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Catalog Id"
+    human_description:
+      en_US: "The same catalog_id used on the google_shopping_product call."
+    llm_description: "The same catalog_id used on the google_shopping_product call."
+  - name: next_page_token
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Next Page Token"
+    human_description:
+      en_US: "Continuation token from a previous response."
+    llm_description: "Continuation token from a previous response."
+extra:
+  python:
+    source: tools/google_shopping_stores.py

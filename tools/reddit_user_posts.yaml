@@ -1,0 +1,40 @@
+identity:
+  name: reddit_user_posts
+  author: scavio
+  label:
+    en_US: "Reddit User Posts"
+description:
+  human:
+    en_US: "List the posts submitted by a Reddit user."
+  llm: "List the posts submitted by a Reddit user. 1 credit."
+parameters:
+  - name: username
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Username"
+    human_description:
+      en_US: "Reddit username without the u/ prefix."
+    llm_description: "Reddit username without the u/ prefix."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Sort order: HOT, NEW, TOP, BEST, or CONTROVERSIAL. Defaults to NEW."
+    llm_description: "Sort order: HOT, NEW, TOP, BEST, or CONTROVERSIAL. Defaults to NEW."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/reddit_user_posts.py

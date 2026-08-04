@@ -6,12 +6,12 @@ identity:
 description:
   human:
     en_US: "List comments on an Instagram post by shortcode or URL."
-  llm: "List comments on an Instagram post by shortcode or URL."
+  llm: "List comments on an Instagram post. Takes shortcode or url only - media_id is not accepted here. Costs 10 credits."
 parameters:
   - name: shortcode
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Shortcode"
     human_description:
@@ -20,7 +20,7 @@ parameters:
   - name: url
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Url"
     human_description:
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
   - name: sort_order
     type: string
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Sort Order"
     human_description:
-      en_US: "Comment sort order."
-    llm_description: "Comment sort order."
+      en_US: "Comment sort order: popular or newest."
+    llm_description: "Comment sort order: popular or newest."
 extra:
   python:
     source: tools/instagram_post_comments.py

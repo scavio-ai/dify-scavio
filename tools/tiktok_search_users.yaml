@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Search TikTok users by keyword."
-  llm: "Search TikTok users by keyword."
+  llm: "Search TikTok users by keyword. 1 credit."
 parameters:
   - name: keyword
     type: string
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination offset, sent as a string."
+    llm_description: "Pagination offset, sent as a string."
   - name: count
     type: number
     required: false
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Count"
     human_description:
-      en_US: "Number of users to return."
-    llm_description: "Number of users to return."
+      en_US: "Users per page, 1 to 30. Defaults to 20."
+    llm_description: "Users per page, 1 to 30. Defaults to 20."
 extra:
   python:
     source: tools/tiktok_search_users.py

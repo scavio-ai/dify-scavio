@@ -1,0 +1,40 @@
+identity:
+  name: youtube_shorts
+  author: scavio
+  label:
+    en_US: "YouTube Shorts Search"
+description:
+  human:
+    en_US: "Search YouTube Shorts."
+  llm: "Search YouTube Shorts by keyword. Costs 2 credits."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The Shorts search query."
+    llm_description: "The Shorts search query."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Sort order: relevance, date, view_count, or rating."
+    llm_description: "Sort order: relevance, date, view_count, or rating."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/youtube_shorts.py

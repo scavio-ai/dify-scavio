@@ -1,0 +1,139 @@
+identity:
+  name: google_shopping_product
+  author: scavio
+  label:
+    en_US: "Google Shopping Product"
+description:
+  human:
+    en_US: "Fetch one Google Shopping product with its seller list."
+  llm: "Fetch a single Google Shopping product and the stores selling it. Provide one of catalog_id, immersive_product_page_token, page_token, or product_id. When catalog_id is used, query is also required. 1 credit."
+parameters:
+  - name: catalog_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Catalog Id"
+    human_description:
+      en_US: "Durable catalog id. When set, query is also required."
+    llm_description: "Durable catalog id. When set, query is also required."
+  - name: query
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Product query. Required whenever catalog_id is supplied."
+    llm_description: "Product query. Required whenever catalog_id is supplied."
+  - name: product_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Product Id"
+    human_description:
+      en_US: "Google product id."
+    llm_description: "Google product id."
+  - name: immersive_product_page_token
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Immersive Product Page Token"
+    human_description:
+      en_US: "Immersive product page token from a previous response."
+    llm_description: "Immersive product page token from a previous response."
+  - name: page_token
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Page Token"
+    human_description:
+      en_US: "Alias of immersive_product_page_token."
+    llm_description: "Alias of immersive_product_page_token."
+  - name: device
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Device"
+    human_description:
+      en_US: "Device to emulate: desktop, mobile, or tablet."
+    llm_description: "Device to emulate: desktop, mobile, or tablet."
+  - name: google_domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Google Domain"
+    human_description:
+      en_US: "Regional Google domain, e.g. google.co.uk."
+    llm_description: "Regional Google domain, e.g. google.co.uk."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Seller sort: base_price, total_price, promotion, or seller_rating."
+    llm_description: "Seller sort: base_price, total_price, promotion, or seller_rating."
+  - name: load_all_stores
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Load All Stores"
+    human_description:
+      en_US: "Load the full store list when true."
+    llm_description: "Load the full store list when true."
+  - name: more_stores
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "More Stores"
+    human_description:
+      en_US: "Request additional stores when true."
+    llm_description: "Request additional stores when true."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: location
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Canonical location name, auto-encoded to a UULE string."
+    llm_description: "Canonical location name, auto-encoded to a UULE string."
+  - name: uule
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "UULE"
+    human_description:
+      en_US: "Pre-encoded UULE location string. Takes priority over location."
+    llm_description: "Pre-encoded UULE location string. Takes priority over location."
+extra:
+  python:
+    source: tools/google_shopping_product.py

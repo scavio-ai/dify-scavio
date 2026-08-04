@@ -6,12 +6,12 @@ identity:
 description:
   human:
     en_US: "Fetch an Instagram profile by username or user id."
-  llm: "Fetch an Instagram profile by username or user id."
+  llm: "Fetch an Instagram profile: follower count, following count, biography, verification, and privacy flags. Costs 10 credits."
 parameters:
   - name: username
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Username"
     human_description:
@@ -20,7 +20,7 @@ parameters:
   - name: user_id
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "User Id"
     human_description:

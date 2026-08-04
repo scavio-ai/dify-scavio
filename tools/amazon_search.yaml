@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Search Amazon for products matching a query. Results are unsorted and cannot be filtered by category, merchant or price."
-  llm: "Search Amazon for products matching a query. Results are unsorted and cannot be filtered by category, merchant or price - rank them yourself."
+  llm: "Search Amazon for products matching a query. Results are unsorted and cannot be filtered by category, merchant or price - rank them yourself. 1 credit."
 parameters:
   - name: query
     type: string
@@ -24,7 +24,7 @@ parameters:
     label:
       en_US: "Marketplace"
     human_description:
-      en_US: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), ca, de, fr, es, it, jp, in, au, br, mx, nl, pl, se, sg, ae, sa, eg, cn, be, tr."
+      en_US: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), de, fr, jp and so on. An unknown code falls back to us."
     llm_description: "Marketplace country code (ISO 3166-1 alpha-2), not a domain: us (default), gb (the UK is gb, not uk), de, fr, jp and so on. An unknown code falls back to us."
   - name: page
     type: number

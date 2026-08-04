@@ -6,12 +6,12 @@ identity:
 description:
   human:
     en_US: "Fetch an Instagram post by URL, media id, or shortcode."
-  llm: "Fetch an Instagram post by URL, media id, or shortcode."
+  llm: "Fetch a single Instagram post. The post is at data.items[0]; video URLs are in video_versions and covers in image_versions2.candidates. media_type is 1 image, 2 video, 8 carousel. Costs 8 credits."
 parameters:
   - name: url
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Url"
     human_description:
@@ -20,21 +20,21 @@ parameters:
   - name: media_id
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Media Id"
     human_description:
-      en_US: "Post media id."
-    llm_description: "Post media id."
+      en_US: "Post media id. Takes precedence over url and shortcode."
+    llm_description: "Post media id. Takes precedence over url and shortcode."
   - name: shortcode
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Shortcode"
     human_description:
-      en_US: "Post shortcode."
-    llm_description: "Post shortcode."
+      en_US: "Post shortcode, e.g. DUajw4YkorV."
+    llm_description: "Post shortcode, e.g. DUajw4YkorV."
 extra:
   python:
     source: tools/instagram_post.py

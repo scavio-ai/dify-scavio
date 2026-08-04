@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "List replies to a TikTok video comment."
-  llm: "List replies to a TikTok video comment."
+  llm: "List replies to a TikTok video comment. 1 credit."
 parameters:
   - name: video_id
     type: string
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination cursor, sent as a string."
+    llm_description: "Pagination cursor, sent as a string."
   - name: count
     type: number
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Count"
     human_description:
-      en_US: "Number of replies to return."
-    llm_description: "Number of replies to return."
+      en_US: "Replies per page, 1 to 50. Defaults to 20."
+    llm_description: "Replies per page, 1 to 50. Defaults to 20."
 extra:
   python:
     source: tools/tiktok_comment_replies.py

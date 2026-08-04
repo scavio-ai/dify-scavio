@@ -1,0 +1,40 @@
+identity:
+  name: linkedin_company_posts
+  author: scavio
+  label:
+    en_US: "LinkedIn Company Posts"
+description:
+  human:
+    en_US: "List the posts published by a LinkedIn company page."
+  llm: "List the posts published by a LinkedIn company page. 50 per page. Costs 10 credits."
+parameters:
+  - name: company
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Company universal name or slug. Provide this or url."
+    llm_description: "Company universal name or slug. Provide this or url."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Url"
+    human_description:
+      en_US: "Full LinkedIn company URL. Provide this or company."
+    llm_description: "Full LinkedIn company URL. Provide this or company."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Opaque cursor: pass next_cursor from a previous response."
+    llm_description: "Opaque cursor: pass next_cursor from a previous response."
+extra:
+  python:
+    source: tools/linkedin_company_posts.py

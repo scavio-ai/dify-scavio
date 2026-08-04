@@ -1,0 +1,40 @@
+identity:
+  name: reddit_subreddit_posts
+  author: scavio
+  label:
+    en_US: "Reddit Subreddit Posts"
+description:
+  human:
+    en_US: "List the posts in a subreddit feed."
+  llm: "List posts from a subreddit feed. This is the only Reddit endpoint that accepts the RISING sort. 1 credit."
+parameters:
+  - name: subreddit
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Subreddit"
+    human_description:
+      en_US: "Subreddit name without the r/ prefix."
+    llm_description: "Subreddit name without the r/ prefix."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Sort order: BEST, HOT, NEW, TOP, CONTROVERSIAL, or RISING. Defaults to HOT."
+    llm_description: "Sort order: BEST, HOT, NEW, TOP, CONTROVERSIAL, or RISING. Defaults to HOT."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a previous response."
+    llm_description: "Pagination cursor from a previous response."
+extra:
+  python:
+    source: tools/reddit_subreddit_posts.py

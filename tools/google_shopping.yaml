@@ -1,0 +1,139 @@
+identity:
+  name: google_shopping
+  author: scavio
+  label:
+    en_US: "Google Shopping"
+description:
+  human:
+    en_US: "Search Google Shopping for products, prices, and merchants."
+  llm: "Search Google Shopping. Returns shopping_results with prices and merchants, plus filters you can feed back as shoprs. 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "The product search query."
+    llm_description: "The product search query."
+  - name: device
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Device"
+    human_description:
+      en_US: "Device to emulate: desktop or mobile."
+    llm_description: "Device to emulate: desktop or mobile."
+  - name: start
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Start"
+    human_description:
+      en_US: "Result offset. Follow pagination.next from a previous response."
+    llm_description: "Result offset. Follow pagination.next from a previous response."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price filter."
+    llm_description: "Minimum price filter."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price filter."
+    llm_description: "Maximum price filter."
+  - name: sort_by
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "0 relevance, 1 price ascending, 2 price descending."
+    llm_description: "0 relevance, 1 price ascending, 2 price descending."
+  - name: free_shipping
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Free Shipping"
+    human_description:
+      en_US: "Only offers with free shipping when true."
+    llm_description: "Only offers with free shipping when true."
+  - name: on_sale
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "On Sale"
+    human_description:
+      en_US: "Only discounted offers when true."
+    llm_description: "Only discounted offers when true."
+  - name: shoprs
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Shoprs Token"
+    human_description:
+      en_US: "Opaque filter token lifted from filters or carousel_filters in a previous response."
+    llm_description: "Opaque filter token lifted from filters or carousel_filters in a previous response."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: google_domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Google Domain"
+    human_description:
+      en_US: "Regional Google domain, e.g. google.co.uk."
+    llm_description: "Regional Google domain, e.g. google.co.uk."
+  - name: location
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Canonical location name, auto-encoded to a UULE string."
+    llm_description: "Canonical location name, auto-encoded to a UULE string."
+  - name: uule
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "UULE"
+    human_description:
+      en_US: "Pre-encoded UULE location string. Takes priority over location."
+    llm_description: "Pre-encoded UULE location string. Takes priority over location."
+extra:
+  python:
+    source: tools/google_shopping.py

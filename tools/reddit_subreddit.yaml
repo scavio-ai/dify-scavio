@@ -1,0 +1,22 @@
+identity:
+  name: reddit_subreddit
+  author: scavio
+  label:
+    en_US: "Reddit Subreddit"
+description:
+  human:
+    en_US: "Fetch a subreddit profile: description, subscribers, and activity."
+  llm: "Fetch a subreddit profile: title, description, subscriber count, active users, and NSFW flag. 1 credit."
+parameters:
+  - name: subreddit
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Subreddit"
+    human_description:
+      en_US: "Subreddit name without the r/ prefix, e.g. AskReddit."
+    llm_description: "Subreddit name without the r/ prefix, e.g. AskReddit."
+extra:
+  python:
+    source: tools/reddit_subreddit.py

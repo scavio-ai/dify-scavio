@@ -6,21 +6,21 @@ identity:
 description:
   human:
     en_US: "Fetch a TikTok hashtag by name or id."
-  llm: "Fetch a TikTok hashtag by name or id."
+  llm: "Fetch TikTok hashtag info. Call this to get the hashtag_id that tiktok_hashtag_videos requires. 1 credit."
 parameters:
   - name: hashtag_name
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Hashtag Name"
     human_description:
-      en_US: "Hashtag name (without #). Provide this or hashtag_id."
-    llm_description: "Hashtag name (without #). Provide this or hashtag_id."
+      en_US: "Hashtag name without the #. Provide this or hashtag_id."
+    llm_description: "Hashtag name without the #. Provide this or hashtag_id."
   - name: hashtag_id
     type: string
     required: false
-    form: form
+    form: llm
     label:
       en_US: "Hashtag Id"
     human_description:

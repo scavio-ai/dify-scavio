@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "List a TikTok user's posts by secUid."
-  llm: "List a TikTok user's posts by secUid."
+  llm: "List a TikTok user posts. Identity is sec_user_id, not a username - get it from tiktok_profile first. 1 credit."
 parameters:
   - name: sec_user_id
     type: string
@@ -15,8 +15,8 @@ parameters:
     label:
       en_US: "Sec User Id"
     human_description:
-      en_US: "TikTok secUid of the user."
-    llm_description: "TikTok secUid of the user."
+      en_US: "TikTok secUid of the user, from tiktok_profile."
+    llm_description: "TikTok secUid of the user, from tiktok_profile."
   - name: cursor
     type: string
     required: false
@@ -24,8 +24,8 @@ parameters:
     label:
       en_US: "Cursor"
     human_description:
-      en_US: "Pagination cursor."
-    llm_description: "Pagination cursor."
+      en_US: "Pagination cursor, sent as a string."
+    llm_description: "Pagination cursor, sent as a string."
   - name: count
     type: number
     required: false
@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "Count"
     human_description:
-      en_US: "Number of posts to return."
-    llm_description: "Number of posts to return."
+      en_US: "Posts per page, 1 to 30. Defaults to 20."
+    llm_description: "Posts per page, 1 to 30. Defaults to 20."
   - name: sort_type
     type: string
     required: false
@@ -42,8 +42,8 @@ parameters:
     label:
       en_US: "Sort Type"
     human_description:
-      en_US: "Sort order for posts."
-    llm_description: "Sort order for posts."
+      en_US: "0 for latest, 1 for popular."
+    llm_description: "0 for latest, 1 for popular."
 extra:
   python:
     source: tools/tiktok_user_posts.py

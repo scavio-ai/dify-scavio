@@ -1,0 +1,175 @@
+identity:
+  name: google_hotels
+  author: scavio
+  label:
+    en_US: "Google Hotels"
+description:
+  human:
+    en_US: "Search Google Hotels for properties, prices, and availability."
+  llm: "Search Google Hotels. Returns properties, each carrying a detail_token you can pass to google_hotels_detail. 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Destination query, e.g. Paris hotels."
+    llm_description: "Destination query, e.g. Paris hotels."
+  - name: check_in_date
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Check-in Date"
+    human_description:
+      en_US: "Check-in date as YYYY-MM-DD."
+    llm_description: "Check-in date as YYYY-MM-DD."
+  - name: check_out_date
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Check-out Date"
+    human_description:
+      en_US: "Check-out date as YYYY-MM-DD."
+    llm_description: "Check-out date as YYYY-MM-DD."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Interface Language"
+    human_description:
+      en_US: "Interface language as an ISO 639-1 code, e.g. en."
+    llm_description: "Interface language as an ISO 639-1 code, e.g. en."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+    llm_description: "Country of the search as a two-letter ISO 3166-1 code, e.g. us."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "Three-letter currency code, e.g. USD."
+    llm_description: "Three-letter currency code, e.g. USD."
+  - name: sort_by
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "3 lowest price, 8 highest rating, 13 most reviewed."
+    llm_description: "3 lowest price, 8 highest rating, 13 most reviewed."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum nightly price."
+    llm_description: "Minimum nightly price."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum nightly price."
+    llm_description: "Maximum nightly price."
+  - name: rating
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Rating"
+    human_description:
+      en_US: "7 for 3.5 and up, 8 for 4.0 and up, 9 for 4.5 and up."
+    llm_description: "7 for 3.5 and up, 8 for 4.0 and up, 9 for 4.5 and up."
+  - name: hotel_class
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Hotel Class"
+    human_description:
+      en_US: "Comma-separated star classes from 2 to 5, e.g. 4,5."
+    llm_description: "Comma-separated star classes from 2 to 5, e.g. 4,5."
+  - name: amenities
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Amenities"
+    human_description:
+      en_US: "Comma-separated amenity ids."
+    llm_description: "Comma-separated amenity ids."
+  - name: property_types
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Property Types"
+    human_description:
+      en_US: "Comma-separated property type ids. 12 selects vacation rentals."
+    llm_description: "Comma-separated property type ids. 12 selects vacation rentals."
+  - name: free_cancellation
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Free Cancellation"
+    human_description:
+      en_US: "Only properties with free cancellation when true."
+    llm_description: "Only properties with free cancellation when true."
+  - name: eco_certified
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Eco Certified"
+    human_description:
+      en_US: "Only eco-certified properties when true."
+    llm_description: "Only eco-certified properties when true."
+  - name: special_offers
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Special Offers"
+    human_description:
+      en_US: "Only properties with special offers when true."
+    llm_description: "Only properties with special offers when true."
+  - name: next_page_token
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Next Page Token"
+    human_description:
+      en_US: "Continuation token from a previous response."
+    llm_description: "Continuation token from a previous response."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Properties per page, 1 to 20."
+    llm_description: "Properties per page, 1 to 20."
+extra:
+  python:
+    source: tools/google_hotels.py
