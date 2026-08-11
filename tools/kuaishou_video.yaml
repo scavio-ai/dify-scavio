@@ -1,0 +1,31 @@
+identity:
+  name: kuaishou_video
+  author: scavio
+  label:
+    en_US: "Kuaishou Video"
+description:
+  human:
+    en_US: "A single Kuaishou video by photo id or URL."
+  llm: "A single Kuaishou video by photo id or URL. Provide photo_id or url. Costs 2 credits."
+parameters:
+  - name: photo_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Photo ID"
+    human_description:
+      en_US: "Kuaishou photo (video) id, non-empty."
+    llm_description: "Kuaishou photo (video) id, non-empty."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full kuaishou.com video URL, as an alternative to photo_id."
+    llm_description: "Full kuaishou.com video URL, as an alternative to photo_id."
+extra:
+  python:
+    source: tools/kuaishou_video.py

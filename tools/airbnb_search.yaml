@@ -1,0 +1,202 @@
+identity:
+  name: airbnb_search
+  author: scavio
+  label:
+    en_US: "Airbnb Search"
+description:
+  human:
+    en_US: "Airbnb stays: stay-total and per-night price with the full discount ledger, rating and review count, bedrooms/beds/baths, coordinates, badges, images, dates_are_defaulted."
+  llm: "Airbnb stays: stay-total and per-night price with the full discount ledger, rating and review count, bedrooms/beds/baths, coordinates, badges, images, dates_are_defaulted. 18 listings per page; page and cursor are mutually exclusive. Costs 1 credit."
+parameters:
+  - name: location
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "City, region, ZIP, or a pasted airbnb.com/s/ URL (1-200 characters). An unresolvable location is a 404."
+    llm_description: "City, region, ZIP, or a pasted airbnb.com/s/ URL (1-200 characters). An unresolvable location is a 404."
+  - name: check_in
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Check In"
+    human_description:
+      en_US: "Check-in date, YYYY-MM-DD. Must be sent with check_out; omitting both defaults to +30 days and flags dates_are_defaulted in the response."
+    llm_description: "Check-in date, YYYY-MM-DD. Must be sent with check_out; omitting both defaults to +30 days and flags dates_are_defaulted in the response."
+  - name: check_out
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Check Out"
+    human_description:
+      en_US: "Check-out date, YYYY-MM-DD. Must be later than check_in; defaults to check_in plus 5 nights when omitted."
+    llm_description: "Check-out date, YYYY-MM-DD. Must be later than check_in; defaults to check_in plus 5 nights when omitted."
+  - name: adults
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Adults"
+    human_description:
+      en_US: "Adult guests, >= 1."
+    llm_description: "Adult guests, >= 1."
+  - name: children
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Children"
+    human_description:
+      en_US: "Children aged 2-12, >= 0."
+    llm_description: "Children aged 2-12, >= 0."
+  - name: infants
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Infants"
+    human_description:
+      en_US: "Infants under 2, >= 0."
+    llm_description: "Infants under 2, >= 0."
+  - name: pets
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Pets"
+    human_description:
+      en_US: "Pets, >= 0."
+    llm_description: "Pets, >= 0."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price for the WHOLE STAY in `currency`, not per night, >= 0. Must not exceed max_price."
+    llm_description: "Minimum price for the WHOLE STAY in `currency`, not per night, >= 0. Must not exceed max_price."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price for the WHOLE STAY in `currency`, not per night, >= 0."
+    llm_description: "Maximum price for the WHOLE STAY in `currency`, not per night, >= 0."
+  - name: room_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Room Type"
+    human_description:
+      en_US: "Room type. Validated before the scrape, because an unrecognised value returns the UNFILTERED set under a 200. One of: entire_home, private_room, shared_room, hotel_room."
+    llm_description: "Room type. Validated before the scrape, because an unrecognised value returns the UNFILTERED set under a 200. One of: entire_home, private_room, shared_room, hotel_room."
+  - name: min_bedrooms
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Bedrooms"
+    human_description:
+      en_US: "Minimum bedrooms, >= 0."
+    llm_description: "Minimum bedrooms, >= 0."
+  - name: min_beds
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Beds"
+    human_description:
+      en_US: "Minimum beds, >= 0."
+    llm_description: "Minimum beds, >= 0."
+  - name: min_bathrooms
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Bathrooms"
+    human_description:
+      en_US: "Minimum bathrooms, >= 0."
+    llm_description: "Minimum bathrooms, >= 0."
+  - name: superhost
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Superhost"
+    human_description:
+      en_US: "Superhost listings only."
+    llm_description: "Superhost listings only."
+  - name: instant_book
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Instant Book"
+    human_description:
+      en_US: "Instant Book listings only."
+    llm_description: "Instant Book listings only."
+  - name: guest_favorite
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Guest Favorite"
+    human_description:
+      en_US: "Guest Favorite listings only."
+    llm_description: "Guest Favorite listings only."
+  - name: free_cancellation
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Free Cancellation"
+    human_description:
+      en_US: "Listings with free cancellation only."
+    llm_description: "Listings with free cancellation only."
+  - name: amenities
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Amenities"
+    human_description:
+      en_US: "Comma-separated amenities (1-200 characters): wifi, air_conditioning, pool, kitchen, free_parking, washer, self_check_in, tv, or raw numeric Airbnb amenity ids. An unrecognised NAME is rejected before the scrape."
+    llm_description: "Comma-separated amenities (1-200 characters): wifi, air_conditioning, pool, kitchen, free_parking, washer, self_check_in, tv, or raw numeric Airbnb amenity ids. An unrecognised NAME is rejected before the scrape."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Airbnb prices off the proxy exit and identical requests disagree."
+    llm_description: "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Airbnb prices off the proxy exit and identical requests disagree."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based. 18 listings per page. Cannot be combined with cursor."
+    llm_description: "Results page, 1-based. 18 listings per page. Cannot be combined with cursor."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "next_cursor from a previous response (1-500 characters); wins over page, so sending both is rejected."
+    llm_description: "next_cursor from a previous response (1-500 characters); wins over page, so sending both is rejected."
+extra:
+  python:
+    source: tools/airbnb_search.py

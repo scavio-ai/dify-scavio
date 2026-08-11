@@ -1,0 +1,31 @@
+identity:
+  name: companies_house_filing_history
+  author: scavio
+  label:
+    en_US: "Companies House Filing History"
+description:
+  human:
+    en_US: "UK filings, most recent first: date, filing type code (AA, CS01, SH03), description, register annotations and child documents, and a link to the filed PDF with its page count."
+  llm: "UK filings, most recent first: date, filing type code (AA, CS01, SH03), description, register annotations and child documents, and a link to the filed PDF with its page count. A filing the register has not finished processing carries a processing_note instead of a document. Costs 1 credit."
+parameters:
+  - name: company_number
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Company Number"
+    human_description:
+      en_US: "UK company number (1-20 characters), zero-padded and upper-cased for you."
+    llm_description: "UK company number (1-20 characters), zero-padded and upper-cased for you."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based. Defaults to 1. No upper bound: past the last page the register answers an ordinary 200 with an empty list."
+    llm_description: "Results page, 1-based. Defaults to 1. No upper bound: past the last page the register answers an ordinary 200 with an empty list."
+extra:
+  python:
+    source: tools/companies_house_filing_history.py

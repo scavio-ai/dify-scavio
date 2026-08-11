@@ -1,0 +1,22 @@
+identity:
+  name: ebay_seller
+  author: scavio
+  label:
+    en_US: "eBay Seller"
+description:
+  human:
+    en_US: "EBay seller profile card: store name, feedback score and %, items sold, followers, location, categories."
+  llm: "eBay seller profile card: store name, feedback score and %, items sold, followers, location, categories. Profile only: page a catalogue with search(seller=...). Costs 1 credit."
+parameters:
+  - name: seller
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Seller"
+    human_description:
+      en_US: "eBay username as it appears in ebay.com/usr/<name> (1-64 characters), which is what seller_name on a search or product result returns."
+    llm_description: "eBay username as it appears in ebay.com/usr/<name> (1-64 characters), which is what seller_name on a search or product result returns."
+extra:
+  python:
+    source: tools/ebay_seller.py

@@ -1,0 +1,58 @@
+identity:
+  name: sec_facts
+  author: scavio
+  label:
+    en_US: "SEC EDGAR Facts"
+description:
+  human:
+    en_US: "The index of every XBRL concept a filer reports - tag, label, description, units and most recent value - across us-gaap, dei and any other taxonomy it uses."
+  llm: "The index of every XBRL concept a filer reports - tag, label, description, units and most recent value - across us-gaap, dei and any other taxonomy it uses. This is how you find what to ask concept() for. Up to 2000 rows. Provide cik or ticker. Costs 1 credit."
+parameters:
+  - name: cik
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "CIK"
+    human_description:
+      en_US: "Filer CIK, zero-padded or bare (1-20 characters). A ticker is accepted here too."
+    llm_description: "Filer CIK, zero-padded or bare (1-20 characters). A ticker is accepted here too."
+  - name: ticker
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Ticker"
+    human_description:
+      en_US: "Ticker symbol (1-20 characters), as an alternative to cik."
+    llm_description: "Ticker symbol (1-20 characters), as an alternative to cik."
+  - name: taxonomy
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Taxonomy"
+    human_description:
+      en_US: "Restrict to one taxonomy (1-40 characters), e.g. 'us-gaap' or 'dei'."
+    llm_description: "Restrict to one taxonomy (1-40 characters), e.g. 'us-gaap' or 'dei'."
+  - name: query
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Case-insensitive substring matched against the tag name and label (1-200 characters)."
+    llm_description: "Case-insensitive substring matched against the tag name and label (1-200 characters)."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return, 1-2000. Defaults to 250. Sizes the response; it is not a page param."
+    llm_description: "Rows to return, 1-2000. Defaults to 250. Sizes the response; it is not a page param."
+extra:
+  python:
+    source: tools/sec_facts.py

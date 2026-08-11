@@ -1,0 +1,49 @@
+identity:
+  name: capterra_reviews
+  author: scavio
+  label:
+    en_US: "Capterra Reviews"
+description:
+  human:
+    en_US: "A page of Capterra reviews with five per-criterion scores, pros, cons and the vendor response."
+  llm: "A page of Capterra reviews: overall score plus five per-criterion scores, title, pros, cons, advice, usage duration, incentivized flag, alternatives considered and what they switched from, reviewer job title, industry and company size, and the vendor response -- plus a competitor list richer than the profile's, each alternative with its own rating histogram and starting price. 25 reviews per page, capped at page 100. Page 1 already rides along inside product(), so use this to page past it. Provide product_id or url. Costs 2 credits."
+parameters:
+  - name: product_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Product ID"
+    human_description:
+      en_US: "Capterra product id as a string (1-50 characters)."
+    llm_description: "Capterra product id as a string (1-50 characters)."
+  - name: slug
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Slug"
+    human_description:
+      en_US: "Product slug (1-200 characters). LOAD-BEARING here: it is case-sensitive upstream and a wrong one silently serves page one under a billed 200. Pass back the slug from search() or product()."
+    llm_description: "Product slug (1-200 characters). LOAD-BEARING here: it is case-sensitive upstream and a wrong one silently serves page one under a billed 200. Pass back the slug from search() or product()."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full Capterra reviews URL, as an alternative to product_id (1-1000 characters). Passing back reviews_url from product() is the reliable way to page."
+    llm_description: "Full Capterra reviews URL, as an alternative to product_id (1-1000 characters). Passing back reviews_url from product() is the reliable way to page."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "1-based page number (1-100); 25 reviews per page. 100 is a hard cap whatever the review count says -- past it Capterra answers 200 with page one."
+    llm_description: "1-based page number (1-100); 25 reviews per page. 100 is a hard cap whatever the review count says -- past it Capterra answers 200 with page one."
+extra:
+  python:
+    source: tools/capterra_reviews.py

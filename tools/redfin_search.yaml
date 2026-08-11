@@ -1,0 +1,220 @@
+identity:
+  name: redfin_search
+  author: scavio
+  label:
+    en_US: "Redfin Search"
+description:
+  human:
+    en_US: "Redfin listings: price, price per sqft, beds, baths, living area, lot size, year built, coordinates, listing remarks and full photo galleries, for sale, sold or for rent."
+  llm: "Redfin listings: price, price per sqft, beds, baths, living area, lot size, year built, coordinates, listing remarks and full photo galleries, for sale, sold or for rent. Up to 350 per page. Provide location, or region_id together with region_type. Costs 1 credit."
+parameters:
+  - name: location
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "A redfin.com region URL (/city/, /neighborhood/, /county/, /zipcode/) or a bare 5-digit ZIP (1-500 characters). CITY NAMES ARE NOT ACCEPTED - Redfin's own name lookup is blocked to us; use region_id + region_type instead."
+    llm_description: "A redfin.com region URL (/city/, /neighborhood/, /county/, /zipcode/) or a bare 5-digit ZIP (1-500 characters). CITY NAMES ARE NOT ACCEPTED - Redfin's own name lookup is blocked to us; use region_id + region_type instead."
+  - name: region_id
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: "Region ID"
+    human_description:
+      en_US: "Redfin internal region id (>= 1), used together with region_type. NOT a ZIP code - the two are different number spaces and a ZIP here resolves to another city rather than failing."
+    llm_description: "Redfin internal region id (>= 1), used together with region_type. NOT a ZIP code - the two are different number spaces and a ZIP here resolves to another city rather than failing."
+  - name: region_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region Type"
+    human_description:
+      en_US: "Region kind that region_id belongs to: 1 neighborhood, 2 ZIP, 5 county, 6 city. Must be sent together with region_id or both are ignored in favour of location."
+    llm_description: "Region kind that region_id belongs to: 1 neighborhood, 2 ZIP, 5 county, 6 city. Must be sent together with region_id or both are ignored in favour of location."
+  - name: listing_status
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Listing Status"
+    human_description:
+      en_US: "Market to search. Defaults to 'for_sale'. One of: for_sale, sold, for_rent."
+    llm_description: "Market to search. Defaults to 'for_sale'. One of: for_sale, sold, for_rent."
+  - name: sold_within_days
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sold Within Days"
+    human_description:
+      en_US: "Sold within the last N days (>= 1). REJECTED unless listing_status='sold', where it defaults to 90."
+    llm_description: "Sold within the last N days (>= 1). REJECTED unless listing_status='sold', where it defaults to 90."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based; page size is whatever limit is set to. No upper bound."
+    llm_description: "Results page, 1-based; page size is whatever limit is set to. No upper bound."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Listings per page, 1-350. Defaults to 100."
+    llm_description: "Listings per page, 1-350. Defaults to 100."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Result sort order. Defaults to 'recommended', Redfin's own ranking. One of: recommended, price_low, price_high, newest, oldest, sqft_low, sqft_high, price_per_sqft_low, price_per_sqft_high."
+    llm_description: "Result sort order. Defaults to 'recommended', Redfin's own ranking. One of: recommended, price_low, price_high, newest, oldest, sqft_low, sqft_high, price_per_sqft_low, price_per_sqft_high."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price, inclusive (>= 0). Monthly rent when listing_status='for_rent'."
+    llm_description: "Minimum price, inclusive (>= 0). Monthly rent when listing_status='for_rent'."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price, inclusive (>= 0). Monthly rent when listing_status='for_rent'."
+    llm_description: "Maximum price, inclusive (>= 0). Monthly rent when listing_status='for_rent'."
+  - name: beds_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Beds Min"
+    human_description:
+      en_US: "Minimum bedrooms (whole number >= 0); fractional values are rejected."
+    llm_description: "Minimum bedrooms (whole number >= 0); fractional values are rejected."
+  - name: beds_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Beds Max"
+    human_description:
+      en_US: "Maximum bedrooms (whole number >= 0); fractional values are rejected."
+    llm_description: "Maximum bedrooms (whole number >= 0); fractional values are rejected."
+  - name: baths_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Baths Min"
+    human_description:
+      en_US: "Minimum bathrooms (whole number >= 0). WHOLE BATHS ONLY - 1.5 is rejected rather than silently truncated to 1. There is no baths_max."
+    llm_description: "Minimum bathrooms (whole number >= 0). WHOLE BATHS ONLY - 1.5 is rejected rather than silently truncated to 1. There is no baths_max."
+  - name: sqft_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sqft Min"
+    human_description:
+      en_US: "Minimum living area in square feet (whole number >= 0)."
+    llm_description: "Minimum living area in square feet (whole number >= 0)."
+  - name: sqft_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sqft Max"
+    human_description:
+      en_US: "Maximum living area in square feet (whole number >= 0)."
+    llm_description: "Maximum living area in square feet (whole number >= 0)."
+  - name: lot_size_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Lot Size Min"
+    human_description:
+      en_US: "Minimum lot size in square feet (whole number >= 0). There is no lot_size_max."
+    llm_description: "Minimum lot size in square feet (whole number >= 0). There is no lot_size_max."
+  - name: year_built_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Year Built Min"
+    human_description:
+      en_US: "Earliest year built (whole number >= 0)."
+    llm_description: "Earliest year built (whole number >= 0)."
+  - name: year_built_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Year Built Max"
+    human_description:
+      en_US: "Latest year built (whole number >= 0)."
+    llm_description: "Latest year built (whole number >= 0)."
+  - name: max_hoa
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max HOA"
+    human_description:
+      en_US: "Maximum monthly HOA fee in dollars (>= 0)."
+    llm_description: "Maximum monthly HOA fee in dollars (>= 0)."
+  - name: property_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Property Type"
+    human_description:
+      en_US: "Restrict to one property type. One of: house, condo, townhouse, multi_family, land, other, co_op."
+    llm_description: "Restrict to one property type. One of: house, condo, townhouse, multi_family, land, other, co_op."
+  - name: has_pool
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Has Pool"
+    human_description:
+      en_US: "Only listings with a pool."
+    llm_description: "Only listings with a pool."
+  - name: max_days_on_market
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Days On Market"
+    human_description:
+      en_US: "Listed at most N days ago (whole number >= 0). Cannot be combined with min_days_on_market - Redfin expresses both bounds through one param."
+    llm_description: "Listed at most N days ago (whole number >= 0). Cannot be combined with min_days_on_market - Redfin expresses both bounds through one param."
+  - name: min_days_on_market
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Days On Market"
+    human_description:
+      en_US: "Listed at least N days ago (whole number >= 0). Cannot be combined with max_days_on_market."
+    llm_description: "Listed at least N days ago (whole number >= 0). Cannot be combined with max_days_on_market."
+extra:
+  python:
+    source: tools/redfin_search.py

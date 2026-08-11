@@ -1,0 +1,58 @@
+identity:
+  name: home_depot_search
+  author: scavio
+  label:
+    en_US: "Home Depot Search"
+description:
+  human:
+    en_US: "Search Home Depot: price and promotions, brand and model, ratings, badges, per-store pickup/delivery."
+  llm: "Search Home Depot: price and promotions, brand and model, ratings, badges, per-store pickup/delivery. Page size is fixed at 12 and cannot be changed. Costs 2 credits."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Search keyword (1-500 characters)."
+    llm_description: "Search keyword (1-500 characters)."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based. Home Depot serves 12 products per page and offers no way to change that, so paging is the only way to read further."
+    llm_description: "Results page, 1-based. Home Depot serves 12 products per page and offers no way to change that, so paging is the only way to read further."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Result sort order. Defaults to 'best_match'. Closed enum: Home Depot answers an unknown sort with an empty page that is still billed. 'Newest' is absent - it is rejected on keyword search. One of: best_match, top_sellers, top_rated, price_low, price_high."
+    llm_description: "Result sort order. Defaults to 'best_match'. Closed enum: Home Depot answers an unknown sort with an empty page that is still billed. 'Newest' is absent - it is rejected on keyword search. One of: best_match, top_sellers, top_rated, price_low, price_high."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price, inclusive. Must be 0 or greater."
+    llm_description: "Minimum price, inclusive. Must be 0 or greater."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price, inclusive. Must be 0 or greater."
+    llm_description: "Maximum price, inclusive. Must be 0 or greater."
+extra:
+  python:
+    source: tools/home_depot_search.py

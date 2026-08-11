@@ -1,0 +1,22 @@
+identity:
+  name: walmart_offers
+  author: scavio
+  label:
+    en_US: "Walmart Offers"
+description:
+  human:
+    en_US: "The buy-box offer for a Walmart product: price, seller, condition and buy-box flag."
+  llm: "The buy-box offer for a Walmart product: price, seller, condition and buy-box flag. BUY-BOX SELLER ONLY - this is not the full offer list, and there is no way to page through the other sellers. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1."
+parameters:
+  - name: product_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Product ID"
+    human_description:
+      en_US: "Walmart item id (usItemId), e.g. '2979510112'."
+    llm_description: "Walmart item id (usItemId), e.g. '2979510112'."
+extra:
+  python:
+    source: tools/walmart_offers.py

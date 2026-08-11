@@ -1,0 +1,31 @@
+identity:
+  name: kuaishou_user_posts
+  author: scavio
+  label:
+    en_US: "Kuaishou User Posts"
+description:
+  human:
+    en_US: "A Kuaishou user's top posts, cursor-paginated via next_cursor."
+  llm: "A Kuaishou user's top posts, cursor-paginated via next_cursor. Costs 1 credit. Kuaishou credit costs are set per endpoint (1, 2, 10 or 40), not per platform."
+parameters:
+  - name: user_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "User ID"
+    human_description:
+      en_US: "Kuaishou user id (non-empty); get one from user_resolve or search_users."
+    llm_description: "Kuaishou user id (non-empty); get one from user_resolve or search_users."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Opaque next_cursor from a prior response; omit for the first page."
+    llm_description: "Opaque next_cursor from a prior response; omit for the first page."
+extra:
+  python:
+    source: tools/kuaishou_user_posts.py

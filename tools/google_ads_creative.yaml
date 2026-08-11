@@ -1,0 +1,31 @@
+identity:
+  name: google_ads_creative
+  author: scavio
+  label:
+    en_US: "Google Ads Transparency Creative"
+description:
+  human:
+    en_US: "One creative in full, and the only endpoint carrying its history."
+  llm: "One creative in full, and the only endpoint carrying its history: every size variation of the asset, the impression bucket, the per-region breakdown with first and last shown dates and a per-surface impression split inside each region, the format, Google's category label and the funder disclosure on political ads. Impressions and first_shown are EEA-only (DSA-compelled) and come back null for US creatives, and an impression bucket may carry only a lower or only an upper bound. Costs 1 credit."
+parameters:
+  - name: advertiser_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Advertiser ID"
+    human_description:
+      en_US: "Google advertiser id, e.g. 'AR16735076323512287233' (3-40 characters)."
+    llm_description: "Google advertiser id, e.g. 'AR16735076323512287233' (3-40 characters)."
+  - name: creative_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Creative ID"
+    human_description:
+      en_US: "Creative id (3-40 characters). It must belong to the advertiser_id sent with it -- the lookup is keyed by the pair and a mismatched pair is a 404."
+    llm_description: "Creative id (3-40 characters). It must belong to the advertiser_id sent with it -- the lookup is keyed by the pair and a mismatched pair is a 404."
+extra:
+  python:
+    source: tools/google_ads_creative.py

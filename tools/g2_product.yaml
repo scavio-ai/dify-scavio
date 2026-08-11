@@ -1,0 +1,31 @@
+identity:
+  name: g2_product
+  author: scavio
+  label:
+    en_US: "G2 Product"
+description:
+  human:
+    en_US: "Full G2 product profile: rating histogram, pricing editions, features, integrations, alternatives and AI-derived pros and cons."
+  llm: "Full G2 product profile: rating with per-star histogram, review count, vendor, description and seller website, pricing editions with parsed amounts, feature groups, categories and breadcrumbs, supported languages, integrations, alternatives, head-to-head comparisons, media, community discussions and G2's AI-derived pros and cons. Carries NO review text at all -- G2 loads review bodies in a separate frame, so call reviews() for those. Provide product_id or url. Costs 5 credits."
+parameters:
+  - name: product_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Product ID"
+    human_description:
+      en_US: "G2 product slug ('notion') or the numeric G2 id ('82623') as a string (1-200 characters); both resolve on the same upstream path."
+    llm_description: "G2 product slug ('notion') or the numeric G2 id ('82623') as a string (1-200 characters); both resolve on the same upstream path."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full g2.com product URL, as an alternative to product_id (1-1000 characters)."
+    llm_description: "Full g2.com product URL, as an alternative to product_id (1-1000 characters)."
+extra:
+  python:
+    source: tools/g2_product.py

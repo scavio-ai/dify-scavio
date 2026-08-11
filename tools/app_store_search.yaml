@@ -1,0 +1,58 @@
+identity:
+  name: app_store_search
+  author: scavio
+  label:
+    en_US: "App Store Search"
+description:
+  human:
+    en_US: "Search the App Store and get up to 200 fully-shaped app rows - the same 43-field row as app() - so a search doubles as a bulk metadata fetch and as a publisher lookup."
+  llm: "Search the App Store and get up to 200 fully-shaped app rows - the same 43-field row as app() - so a search doubles as a bulk metadata fetch and as a publisher lookup. NO PAGINATION: raise limit, there is no second page. Costs 1 credit."
+parameters:
+  - name: term
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Term"
+    human_description:
+      en_US: "What to search for (1-500 characters). Apple matches an app name, a keyword OR a publisher name, so searching a developer returns their catalogue."
+    llm_description: "What to search for (1-500 characters). Apple matches an app name, a keyword OR a publisher name, so searching a developer returns their catalogue."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Apps to return, 1-200 (default 25). The ONLY lever on result volume: the search API has no pagination and every offset spelling is silently ignored."
+    llm_description: "Apps to return, 1-200 (default 25). The ONLY lever on result volume: the search API has no pagination and every offset spelling is silently ignored."
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Two-letter ISO storefront code (default 'us'); decides price, currency, localised title and whether the app is sold there at all. Anything that is not exactly two letters is rejected with a free 400."
+    llm_description: "Two-letter ISO storefront code (default 'us'); decides price, currency, localised title and whether the app is sold there at all. Anything that is not exactly two letters is rejected with a free 400."
+  - name: entity
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Entity"
+    human_description:
+      en_US: "Which catalogue to search: iPhone/iPad apps ('software', the default), iPad apps, or Mac App Store apps. These are separate stores, not a filter - Mac rows carry no iPad/Apple TV screenshots, advisories, features, supported devices or Game Center flag, returning them empty rather than absent. One of: software, ipad_software, mac_software."
+    llm_description: "Which catalogue to search: iPhone/iPad apps ('software', the default), iPad apps, or Mac App Store apps. These are separate stores, not a filter - Mac rows carry no iPad/Apple TV screenshots, advisories, features, supported devices or Game Center flag, returning them empty rather than absent. One of: software, ipad_software, mac_software."
+  - name: lang
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Lang"
+    human_description:
+      en_US: "Listing text language as a five-letter code ('en_us', 'ja_jp'); any other shape is rejected. Independent of country: the storefront sets the price, this sets the words."
+    llm_description: "Listing text language as a five-letter code ('en_us', 'ja_jp'); any other shape is rejected. Independent of country: the storefront sets the price, this sets the words."
+extra:
+  python:
+    source: tools/app_store_search.py

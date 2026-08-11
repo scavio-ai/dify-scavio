@@ -1,0 +1,31 @@
+identity:
+  name: app_store_app
+  author: scavio
+  label:
+    en_US: "App Store App"
+description:
+  human:
+    en_US: "Full App Store listing: identity, pricing, ratings, version, genres, screenshots and requirements."
+  llm: "Full App Store listing: title, description, developer and seller identity, price and currency, all-time and current-version ratings, version and release notes, genres, content rating and advisories, icons at three sizes, screenshots, download size, minimum OS, languages, supported devices and the Game Center and VPP flags. Costs 1 credit."
+parameters:
+  - name: app_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "App ID"
+    human_description:
+      en_US: "App Store id - the digits after 'id' in an apps.apple.com URL - or the app's bundle id ('notion.id', 'com.burbn.instagram'); both resolve to the identical payload. 1-255 characters matching ^[A-Za-z0-9][A-Za-z0-9._-]*$, so a pasted apps.apple.com URL is rejected with a free 400. An id Apple cannot resolve is a billed 404."
+    llm_description: "App Store id - the digits after 'id' in an apps.apple.com URL - or the app's bundle id ('notion.id', 'com.burbn.instagram'); both resolve to the identical payload. 1-255 characters matching ^[A-Za-z0-9][A-Za-z0-9._-]*$, so a pasted apps.apple.com URL is rejected with a free 400. An id Apple cannot resolve is a billed 404."
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Two-letter ISO storefront code (default 'us'); decides price, currency, localised title and whether the app is sold there at all. Anything that is not exactly two letters is rejected with a free 400."
+    llm_description: "Two-letter ISO storefront code (default 'us'); decides price, currency, localised title and whether the app is sold there at all. Anything that is not exactly two letters is rejected with a free 400."
+extra:
+  python:
+    source: tools/app_store_app.py

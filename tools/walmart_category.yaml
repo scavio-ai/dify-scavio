@@ -1,0 +1,85 @@
+identity:
+  name: walmart_category
+  author: scavio
+  label:
+    en_US: "Walmart Category"
+description:
+  human:
+    en_US: "Products within a Walmart category, in the same product shape as search."
+  llm: "Products within a Walmart category, in the same product shape as search. Costs 1 credit on domain 'com' or 'ca' and 2 credits on 'com.mx'; `limit` trims the response after fetching and never reduces the cost."
+parameters:
+  - name: category_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Category ID"
+    human_description:
+      en_US: "Walmart category id: either a leaf id ('1095191') or the full underscore-joined path ('3944_133251_1095191'). Both are accepted."
+    llm_description: "Walmart category id: either a leaf id ('1095191') or the full underscore-joined path ('3944_133251_1095191'). Both are accepted."
+  - name: domain
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "Marketplace: 'com' (US, default, 1 credit), 'ca' (1 credit), 'com.mx' (2 credits). Sets the currency and product URLs of the response."
+    llm_description: "Marketplace: 'com' (US, default, 1 credit), 'ca' (1 credit), 'com.mx' (2 credits). Sets the currency and product URLs of the response."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based (integer >= 1). One page per call."
+    llm_description: "Results page, 1-based (integer >= 1). One page per call."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Trim the returned products to at most this many (integer >= 1). Applied after fetching, so it does not reduce the credit cost of the call."
+    llm_description: "Trim the returned products to at most this many (integer >= 1). Applied after fetching, so it does not reduce the credit cost of the call."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Result sort order. Defaults to 'best_match'. One of: best_match, price_low, price_high, best_seller, rating_high, new."
+    llm_description: "Result sort order. Defaults to 'best_match'. One of: best_match, price_low, price_high, best_seller, rating_high, new."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price filter in the marketplace's own currency; decimals allowed (e.g. 19.99)."
+    llm_description: "Minimum price filter in the marketplace's own currency; decimals allowed (e.g. 19.99)."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price filter in the marketplace's own currency; decimals allowed (e.g. 199.5)."
+    llm_description: "Maximum price filter in the marketplace's own currency; decimals allowed (e.g. 199.5)."
+  - name: fulfillment_speed
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Fulfillment Speed"
+    human_description:
+      en_US: "Only items deliverable today, or by tomorrow. '2_days' and 'anytime' are not accepted - for anytime, omit this parameter."
+    llm_description: "Only items deliverable today, or by tomorrow. '2_days' and 'anytime' are not accepted - for anytime, omit this parameter."
+extra:
+  python:
+    source: tools/walmart_category.py

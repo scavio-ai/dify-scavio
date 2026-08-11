@@ -1,0 +1,76 @@
+identity:
+  name: meta_ads_search
+  author: scavio
+  label:
+    en_US: "Meta Ad Library Search"
+description:
+  human:
+    en_US: "Search the Meta Ad Library by keyword."
+  llm: "Search the Meta Ad Library by keyword: 30 ads on page 1 with the full creative -- page name, ad copy, headline, CTA, images and videos, the platforms each ran on and its run dates -- then 10 ads per cursor page, walking has_next_page to the end of the query. total_results caps at 50000 with total_is_capped true, because Meta only reports '>50,000'; never present it as an exact count. Every page costs 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Keyword to search the ad library for (1-200 characters)."
+    llm_description: "Keyword to search the ad library for (1-200 characters)."
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Ad library country as an exactly 2-character ISO 3166-1 alpha-2 code (server default 'US')."
+    llm_description: "Ad library country as an exactly 2-character ISO 3166-1 alpha-2 code (server default 'US')."
+  - name: active_status
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Active Status"
+    human_description:
+      en_US: "Whether the ad is still running (server default 'all'). One of: all, active, inactive."
+    llm_description: "Whether the ad is still running (server default 'all'). One of: all, active, inactive."
+  - name: ad_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Ad Type"
+    human_description:
+      en_US: "Set 'political_and_issue_ads' to expose spend, reach, impressions and the paid-for-by disclosure; commercial ads leave all four null (server default 'all')."
+    llm_description: "Set 'political_and_issue_ads' to expose spend, reach, impressions and the paid-for-by disclosure; commercial ads leave all four null (server default 'all')."
+  - name: media_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Media Type"
+    human_description:
+      en_US: "Creative media filter. Default: no media filter. One of: all, image, video, meme, image_and_meme, none."
+    llm_description: "Creative media filter. Default: no media filter. One of: all, image, video, meme, image_and_meme, none."
+  - name: search_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Search Type"
+    human_description:
+      en_US: "How the query is matched (server default 'keyword_unordered'). One of: keyword_unordered, keyword_exact_phrase."
+    llm_description: "How the query is matched (server default 'keyword_unordered'). One of: keyword_unordered, keyword_exact_phrase."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "next_cursor from the previous response: page 1 is 30 ads, every cursor page is 10. The cursor is a self-contained blob, so ALL other filters are ignored when it is present."
+    llm_description: "next_cursor from the previous response: page 1 is 30 ads, every cursor page is 10. The cursor is a self-contained blob, so ALL other filters are ignored when it is present."
+extra:
+  python:
+    source: tools/meta_ads_search.py

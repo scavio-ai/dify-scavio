@@ -1,0 +1,31 @@
+identity:
+  name: threads_profile
+  author: scavio
+  label:
+    en_US: "Threads Profile"
+description:
+  human:
+    en_US: "Profile details for a Threads user."
+  llm: "Profile details for a Threads user. Costs 2 credits addressed by user_id and 4 by username; pass user_id whenever you have it."
+parameters:
+  - name: user_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "User ID"
+    human_description:
+      en_US: "Numeric Threads user id, e.g. '63625256886'. The cheap path: 2 credits."
+    llm_description: "Numeric Threads user id, e.g. '63625256886'. The cheap path: 2 credits."
+  - name: username
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Username"
+    human_description:
+      en_US: "Threads handle without the @ (1-60 characters). Costs 2 extra credits (4 total): the upstream handle lookup is down, so the handle is resolved through people search first. Pass user_id instead to avoid that."
+    llm_description: "Threads handle without the @ (1-60 characters). Costs 2 extra credits (4 total): the upstream handle lookup is down, so the handle is resolved through people search first. Pass user_id instead to avoid that."
+extra:
+  python:
+    source: tools/threads_profile.py

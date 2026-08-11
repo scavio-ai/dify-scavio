@@ -1,0 +1,85 @@
+identity:
+  name: yelp_search
+  author: scavio
+  label:
+    en_US: "Yelp Search"
+description:
+  human:
+    en_US: "Businesses in Yelp's ranked order with rating, review count, price band, categories, contact and hours."
+  llm: "Businesses in Yelp's ranked order: rating, review count, price band, categories, address, contact rails, hours, photos and a review snippet; every row carries both business_id and alias. Yelp fixes the page size at 10. Provide term and location, or url. Costs 2 credits."
+parameters:
+  - name: term
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Term"
+    human_description:
+      en_US: "What to look for (1-200 characters): a category ('plumbers'), a dish, or a business name. Required together with location unless url is given."
+    llm_description: "What to look for (1-200 characters): a category ('plumbers'), a dish, or a business name. Required together with location unless url is given."
+  - name: location
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Where to look (1-200 characters): city and region, a full address, or a postcode. Effectively required - Yelp geolocates a location-less search off the proxy exit, so the same request answers about a different metro run to run."
+    llm_description: "Where to look (1-200 characters): city and region, a full address, or a postcode. Effectively required - Yelp geolocates a location-less search off the proxy exit, so the same request answers about a different metro run to run."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based. Yelp fixes the page size at 10."
+    llm_description: "Results page, 1-based. Yelp fixes the page size at 10."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Result ordering (upstream default 'recommended'). Closed enum: Yelp IGNORES an unrecognised sortby and serves default ranking under a 200, billing a premium scrape for a sort that never ran. One of: recommended, rating, review_count."
+    llm_description: "Result ordering (upstream default 'recommended'). Closed enum: Yelp IGNORES an unrecognised sortby and serves default ranking under a 200, billing a premium scrape for a sort that never ran. One of: recommended, rating, review_count."
+  - name: price
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Price"
+    human_description:
+      en_US: "Price bands to include, 1 ($) to 4 ($$$$); 1-4 values, combined freely - [1, 2] means $ or $$. Pass a comma-separated list. One of: 1, 2, 3, 4."
+    llm_description: "Price bands to include, 1 ($) to 4 ($$$$); 1-4 values, combined freely - [1, 2] means $ or $$. Pass a comma-separated list. One of: 1, 2, 3, 4."
+  - name: open_now
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Open Now"
+    human_description:
+      en_US: "Only businesses open at the moment of the request."
+    llm_description: "Only businesses open at the moment of the request."
+  - name: attributes
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Attributes"
+    human_description:
+      en_US: "Raw Yelp filter aliases, max 20, each 1-100 characters ('RestaurantsDelivery', 'GoodForKids', 'WheelchairAccessible'). A deliberate PASSTHROUGH, not an enum - Yelp's vocabulary runs to ~117 values per vertical and an alias it does not know is ignored upstream, returning unfiltered results. Pass a comma-separated list."
+    llm_description: "Raw Yelp filter aliases, max 20, each 1-100 characters ('RestaurantsDelivery', 'GoodForKids', 'WheelchairAccessible'). A deliberate PASSTHROUGH, not an enum - Yelp's vocabulary runs to ~117 values per vertical and an alias it does not know is ignored upstream, returning unfiltered results. Pass a comma-separated list."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "A full yelp.com/search URL (1-1000 characters) as an alternative to term + location; the query, offset and sort are read out of it and the URL is rebuilt."
+    llm_description: "A full yelp.com/search URL (1-1000 characters) as an alternative to term + location; the query, offset and sort are read out of it and the URL is rebuilt."
+extra:
+  python:
+    source: tools/yelp_search.py

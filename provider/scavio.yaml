@@ -4,10 +4,13 @@ identity:
   label:
     en_US: Scavio
   description:
-    en_US: "Real-time search across Google, YouTube, Amazon, Walmart, Reddit, TikTok, TikTok Shop, Instagram, X, and LinkedIn."
+    en_US: "One API key for real-time search and structured data from 31 sites - Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, TikTok, Instagram, X, LinkedIn, Reddit, Threads, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Indeed, Glassdoor, Yelp, the App Store, Google Play, G2, Capterra, SEC EDGAR, Companies House and the Google and Meta ad libraries - plus extract, which reads any URL as HTML, Markdown or text."
   icon: icon.svg
   tags:
     - search
+    - business
+    - travel
+    - finance
     - social
 credentials_for_provider:
   scavio_api_key:
@@ -21,6 +24,7 @@ credentials_for_provider:
       en_US: Get your key at dashboard.scavio.dev
     url: https://dashboard.scavio.dev
 tools:
+  - tools/extract.yaml
   - tools/google_search.yaml
   - tools/google_ai_mode.yaml
   - tools/google_maps_search.yaml
@@ -55,6 +59,11 @@ tools:
   - tools/amazon_offers.yaml
   - tools/walmart_search.yaml
   - tools/walmart_product.yaml
+  - tools/walmart_reviews.yaml
+  - tools/walmart_category.yaml
+  - tools/walmart_offers.yaml
+  - tools/walmart_seller.yaml
+  - tools/walmart_seller_products.yaml
   - tools/reddit_search.yaml
   - tools/reddit_search_suggestions.yaml
   - tools/reddit_post.yaml
@@ -118,6 +127,91 @@ tools:
   - tools/linkedin_job.yaml
   - tools/linkedin_post.yaml
   - tools/linkedin_post_comments.yaml
+  - tools/threads_profile.yaml
+  - tools/threads_user_posts.yaml
+  - tools/threads_user_replies.yaml
+  - tools/threads_post.yaml
+  - tools/threads_post_comments.yaml
+  - tools/threads_search_users.yaml
+  - tools/kuaishou_profile.yaml
+  - tools/kuaishou_user_posts.yaml
+  - tools/kuaishou_user_live.yaml
+  - tools/kuaishou_user_resolve.yaml
+  - tools/kuaishou_video.yaml
+  - tools/kuaishou_video_comments.yaml
+  - tools/kuaishou_comment_replies.yaml
+  - tools/kuaishou_videos_batch.yaml
+  - tools/kuaishou_search.yaml
+  - tools/kuaishou_search_videos.yaml
+  - tools/kuaishou_search_users.yaml
+  - tools/kuaishou_search_live.yaml
+  - tools/kuaishou_tag_feed.yaml
+  - tools/kuaishou_trending.yaml
+  - tools/ebay_search.yaml
+  - tools/ebay_product.yaml
+  - tools/ebay_seller.yaml
+  - tools/target_search.yaml
+  - tools/target_category.yaml
+  - tools/target_product.yaml
+  - tools/target_reviews.yaml
+  - tools/home_depot_search.yaml
+  - tools/home_depot_product.yaml
+  - tools/home_depot_reviews.yaml
+  - tools/zillow_search.yaml
+  - tools/zillow_property.yaml
+  - tools/zillow_agent_reviews.yaml
+  - tools/redfin_search.yaml
+  - tools/redfin_property.yaml
+  - tools/redfin_market.yaml
+  - tools/booking_search.yaml
+  - tools/booking_hotel.yaml
+  - tools/booking_reviews.yaml
+  - tools/tripadvisor_locations.yaml
+  - tools/tripadvisor_search.yaml
+  - tools/tripadvisor_location.yaml
+  - tools/tripadvisor_reviews.yaml
+  - tools/airbnb_search.yaml
+  - tools/airbnb_listing.yaml
+  - tools/airbnb_reviews.yaml
+  - tools/indeed_search.yaml
+  - tools/indeed_job.yaml
+  - tools/indeed_company.yaml
+  - tools/indeed_company_reviews.yaml
+  - tools/glassdoor_companies.yaml
+  - tools/glassdoor_company.yaml
+  - tools/glassdoor_reviews.yaml
+  - tools/glassdoor_salaries.yaml
+  - tools/yelp_search.yaml
+  - tools/yelp_business.yaml
+  - tools/yelp_reviews.yaml
+  - tools/app_store_search.yaml
+  - tools/app_store_app.yaml
+  - tools/app_store_reviews.yaml
+  - tools/google_play_search.yaml
+  - tools/google_play_app.yaml
+  - tools/google_play_reviews.yaml
+  - tools/g2_search.yaml
+  - tools/g2_product.yaml
+  - tools/g2_reviews.yaml
+  - tools/capterra_search.yaml
+  - tools/capterra_product.yaml
+  - tools/capterra_reviews.yaml
+  - tools/google_ads_search.yaml
+  - tools/google_ads_advertisers.yaml
+  - tools/google_ads_creative.yaml
+  - tools/meta_ads_search.yaml
+  - tools/meta_ads_advertiser.yaml
+  - tools/meta_ads_ad.yaml
+  - tools/sec_lookup.yaml
+  - tools/sec_company.yaml
+  - tools/sec_filings.yaml
+  - tools/sec_concept.yaml
+  - tools/sec_facts.yaml
+  - tools/sec_search.yaml
+  - tools/companies_house_search.yaml
+  - tools/companies_house_company.yaml
+  - tools/companies_house_officers.yaml
+  - tools/companies_house_filing_history.yaml
 extra:
   python:
     source: provider/scavio.py

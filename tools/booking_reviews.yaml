@@ -1,0 +1,85 @@
+identity:
+  name: booking_reviews
+  author: scavio
+  label:
+    en_US: "Booking.com Reviews"
+description:
+  human:
+    en_US: "Booking.com guest reviews for a property with the score breakdown by category and Booking's own praise/complaint summary."
+  llm: "Booking.com guest reviews for a property with the score breakdown by category and Booking's own praise/complaint summary. No page param: total_count is the whole review history, count is what this response holds. Costs 1 credit."
+parameters:
+  - name: hotel
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Hotel"
+    human_description:
+      en_US: "Booking.com property URL or the bare page slug (1-500 characters); query params are discarded."
+    llm_description: "Booking.com property URL or the bare page slug (1-500 characters); query params are discarded."
+  - name: country_code
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country Code"
+    human_description:
+      en_US: "Two-letter country code for the property page (default 'us'). Only consulted for a bare slug, where a wrong one is a real, BILLED 404."
+    llm_description: "Two-letter country code for the property page (default 'us'). Only consulted for a bare slug, where a wrong one is a real, BILLED 404."
+  - name: checkin
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Checkin"
+    human_description:
+      en_US: "Check-in date, YYYY-MM-DD. Must be sent together with checkout; it prices the stay the review page is rendered for."
+    llm_description: "Check-in date, YYYY-MM-DD. Must be sent together with checkout; it prices the stay the review page is rendered for."
+  - name: checkout
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Checkout"
+    human_description:
+      en_US: "Check-out date, YYYY-MM-DD. Must be later than checkin and sent together with it."
+    llm_description: "Check-out date, YYYY-MM-DD. Must be later than checkin and sent together with it."
+  - name: adults
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Adults"
+    human_description:
+      en_US: "Adult guests, >= 1 (default 2)."
+    llm_description: "Adult guests, >= 1 (default 2)."
+  - name: children_ages
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Children Ages"
+    human_description:
+      en_US: "AGES of accompanying children, each 0-17, max 10 entries. Ages, not a count. Pass a comma-separated list."
+    llm_description: "AGES of accompanying children, each 0-17, max 10 entries. Ages, not a count. Pass a comma-separated list."
+  - name: rooms
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Rooms"
+    human_description:
+      en_US: "Rooms required, >= 1 (default 1)."
+    llm_description: "Rooms required, >= 1 (default 1)."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "ISO 4217 currency for prices, 3 letters (default 'USD')."
+    llm_description: "ISO 4217 currency for prices, 3 letters (default 'USD')."
+extra:
+  python:
+    source: tools/booking_reviews.py

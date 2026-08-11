@@ -1,0 +1,49 @@
+identity:
+  name: kuaishou_comment_replies
+  author: scavio
+  label:
+    en_US: "Kuaishou Comment Replies"
+description:
+  human:
+    en_US: "Replies under a root comment on a Kuaishou video, cursor-paginated via next_cursor; count sizes the page (1-50)."
+  llm: "Replies under a root comment on a Kuaishou video, cursor-paginated via next_cursor; count sizes the page (1-50). Costs 1 credit. Kuaishou credit costs are set per endpoint (1, 2, 10 or 40), not per platform."
+parameters:
+  - name: photo_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Photo ID"
+    human_description:
+      en_US: "Kuaishou photo (video) id, non-empty."
+    llm_description: "Kuaishou photo (video) id, non-empty."
+  - name: root_comment_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Root Comment ID"
+    human_description:
+      en_US: "Id of the top-level comment whose replies you want, from video_comments."
+    llm_description: "Id of the top-level comment whose replies you want, from video_comments."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Opaque next_cursor from a prior response; omit for the first page."
+    llm_description: "Opaque next_cursor from a prior response; omit for the first page."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Replies per page, 1-50. Omit to use the upstream default."
+    llm_description: "Replies per page, 1-50. Omit to use the upstream default."
+extra:
+  python:
+    source: tools/kuaishou_comment_replies.py

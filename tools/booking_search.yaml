@@ -1,0 +1,184 @@
+identity:
+  name: booking_search
+  author: scavio
+  label:
+    en_US: "Booking.com Search"
+description:
+  human:
+    en_US: "Booking.com properties for a destination and stay: live nightly price, review score, star rating, location, room type, deal badges."
+  llm: "Booking.com properties for a destination and stay: live nightly price, review score, star rating, location, room type, deal badges. 25 properties per page. Provide destination or dest_id. Costs 1 credit."
+parameters:
+  - name: destination
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Destination"
+    human_description:
+      en_US: "Destination to search, e.g. 'Paris' (1-200 characters). Required unless dest_id is given."
+    llm_description: "Destination to search, e.g. 'Paris' (1-200 characters). Required unless dest_id is given."
+  - name: dest_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Dest ID"
+    human_description:
+      en_US: "Numeric Booking.com destination id, as an alternative to destination."
+    llm_description: "Numeric Booking.com destination id, as an alternative to destination."
+  - name: dest_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Dest Type"
+    human_description:
+      en_US: "What dest_id refers to. Requires dest_id and is rejected without it, because Booking silently ignores a lone dest_type. One of: city, region, country, district, landmark, airport, hotel."
+    llm_description: "What dest_id refers to. Requires dest_id and is rejected without it, because Booking silently ignores a lone dest_type. One of: city, region, country, district, landmark, airport, hotel."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based. 25 properties per page, 1 credit each."
+    llm_description: "Results page, 1-based. 25 properties per page, 1 credit each."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Result sort order (default 'popularity'). One of: popularity, price_low, price_high, stars_high, stars_low, stars_and_price, distance, review_score."
+    llm_description: "Result sort order (default 'popularity'). One of: popularity, price_low, price_high, stars_high, stars_low, stars_and_price, distance, review_score."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price PER NIGHT in `currency`, >= 0. Must not exceed max_price."
+    llm_description: "Minimum price PER NIGHT in `currency`, >= 0. Must not exceed max_price."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price PER NIGHT in `currency`, >= 0."
+    llm_description: "Maximum price PER NIGHT in `currency`, >= 0."
+  - name: stars
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Stars"
+    human_description:
+      en_US: "Star ratings to include, each 1-5, 1-5 values, OR'd together (e.g. [4, 5]). Pass a comma-separated list."
+    llm_description: "Star ratings to include, each 1-5, 1-5 values, OR'd together (e.g. [4, 5]). Pass a comma-separated list."
+  - name: min_review_score
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Min Review Score"
+    human_description:
+      en_US: "Minimum guest review score. Only '6', '7', '8' and '9' exist upstream; any other threshold is silently dropped."
+    llm_description: "Minimum guest review score. Only '6', '7', '8' and '9' exist upstream; any other threshold is silently dropped."
+  - name: property_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Property Type"
+    human_description:
+      en_US: "Accommodation type by name, or a raw numeric Booking accommodation-type id (>= 1). One of: apartments, hostels, hotels, motels, resorts, bed_and_breakfasts, villas, campgrounds, vacation_homes, lodges, homestays."
+    llm_description: "Accommodation type by name, or a raw numeric Booking accommodation-type id (>= 1). One of: apartments, hostels, hotels, motels, resorts, bed_and_breakfasts, villas, campgrounds, vacation_homes, lodges, homestays."
+  - name: free_cancellation
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Free Cancellation"
+    human_description:
+      en_US: "Only properties offering free cancellation."
+    llm_description: "Only properties offering free cancellation."
+  - name: no_prepayment
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "No Prepayment"
+    human_description:
+      en_US: "Only properties that take no prepayment."
+    llm_description: "Only properties that take no prepayment."
+  - name: breakfast_included
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Breakfast Included"
+    human_description:
+      en_US: "Only rates that include breakfast."
+    llm_description: "Only rates that include breakfast."
+  - name: checkin
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Checkin"
+    human_description:
+      en_US: "Check-in date, YYYY-MM-DD. Must be sent together with checkout: a lone checkin is ignored and Booking prices a default range of its own."
+    llm_description: "Check-in date, YYYY-MM-DD. Must be sent together with checkout: a lone checkin is ignored and Booking prices a default range of its own."
+  - name: checkout
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Checkout"
+    human_description:
+      en_US: "Check-out date, YYYY-MM-DD. Must be later than checkin and sent together with it."
+    llm_description: "Check-out date, YYYY-MM-DD. Must be later than checkin and sent together with it."
+  - name: adults
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Adults"
+    human_description:
+      en_US: "Adult guests, >= 1 (default 2)."
+    llm_description: "Adult guests, >= 1 (default 2)."
+  - name: children_ages
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Children Ages"
+    human_description:
+      en_US: "AGES of accompanying children, each 0-17, max 10 entries. Ages, not a count. Pass a comma-separated list."
+    llm_description: "AGES of accompanying children, each 0-17, max 10 entries. Ages, not a count. Pass a comma-separated list."
+  - name: rooms
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Rooms"
+    human_description:
+      en_US: "Rooms required, >= 1 (default 1)."
+    llm_description: "Rooms required, >= 1 (default 1)."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Booking prices off the proxy exit and identical requests disagree."
+    llm_description: "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Booking prices off the proxy exit and identical requests disagree."
+extra:
+  python:
+    source: tools/booking_search.py

@@ -1,0 +1,40 @@
+identity:
+  name: redfin_market
+  author: scavio
+  label:
+    en_US: "Redfin Market"
+description:
+  human:
+    en_US: "Redfin housing-market stats for a region."
+  llm: "Redfin housing-market stats for a region: median list and sale price, price per sqft, sale-to-list ratio, average offers and days on market, YoY movement, 0-100 compete score, live inventory by property type and by bedroom count, and Redfin agent presence. Provide location, or region_id together with region_type. Costs 1 credit."
+parameters:
+  - name: location
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "A redfin.com region URL (/city/, /neighborhood/, /county/, /zipcode/) or a bare 5-digit ZIP (1-500 characters). City names are not accepted."
+    llm_description: "A redfin.com region URL (/city/, /neighborhood/, /county/, /zipcode/) or a bare 5-digit ZIP (1-500 characters). City names are not accepted."
+  - name: region_id
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: "Region ID"
+    human_description:
+      en_US: "Redfin internal region id (>= 1), used together with region_type. Not a ZIP code."
+    llm_description: "Redfin internal region id (>= 1), used together with region_type. Not a ZIP code."
+  - name: region_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region Type"
+    human_description:
+      en_US: "Region kind that region_id belongs to: 1 neighborhood, 2 ZIP, 5 county, 6 city. Must be sent together with region_id or both are ignored in favour of location."
+    llm_description: "Region kind that region_id belongs to: 1 neighborhood, 2 ZIP, 5 county, 6 city. Must be sent together with region_id or both are ignored in favour of location."
+extra:
+  python:
+    source: tools/redfin_market.py

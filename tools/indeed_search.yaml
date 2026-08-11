@@ -1,0 +1,85 @@
+identity:
+  name: indeed_search
+  author: scavio
+  label:
+    en_US: "Indeed Search"
+description:
+  human:
+    en_US: "Indeed job postings: title, employer, rating, location, salary range, job type, benefits, posting age, apply route."
+  llm: "Indeed job postings: title, employer, rating, location, salary range, job type, benefits, posting age, apply route. 10 postings per page. Provide query or location - a location-only search (every posting in a metro) is valid. Costs 2 credits."
+parameters:
+  - name: query
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Job title, keywords or employer (1-500 characters). Required unless location is given."
+    llm_description: "Job title, keywords or employer (1-500 characters). Required unless location is given."
+  - name: location
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "City and state, postal code, state, country, or 'Remote' (1-200 characters). Valid on its own with no query."
+    llm_description: "City and state, postal code, state, country, or 'Remote' (1-200 characters). Valid on its own with no query."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based. 10 postings per page, 1 call each."
+    llm_description: "Results page, 1-based. 10 postings per page, 1 call each."
+  - name: radius
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Radius"
+    human_description:
+      en_US: "Search radius in miles around location. Closed set: Indeed IGNORES any other value and returns the unfiltered set. Upstream default 50. One of: 0, 5, 10, 15, 25, 35, 50, 100."
+    llm_description: "Search radius in miles around location. Closed set: Indeed IGNORES any other value and returns the unfiltered set. Upstream default 50. One of: 0, 5, 10, 15, 25, 35, 50, 100."
+  - name: max_age_days
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Max Age Days"
+    human_description:
+      en_US: "Maximum posting age in days. Closed set: Indeed IGNORES any other value and returns postings of every age. One of: 1, 3, 7, 14."
+    llm_description: "Maximum posting age in days. Closed set: Indeed IGNORES any other value and returns postings of every age. One of: 1, 3, 7, 14."
+  - name: job_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Job Type"
+    human_description:
+      en_US: "Employment type filter. One of: full_time, part_time, contract, temporary, internship."
+    llm_description: "Employment type filter. One of: full_time, part_time, contract, temporary, internship."
+  - name: min_salary
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Salary"
+    human_description:
+      en_US: "Minimum annual salary, >= 0. Filters on INDEED'S OWN ESTIMATE for the role, not a posted figure, so postings publishing no salary still match."
+    llm_description: "Minimum annual salary, >= 0. Filters on INDEED'S OWN ESTIMATE for the role, not a posted figure, so postings publishing no salary still match."
+  - name: remote
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Remote"
+    human_description:
+      en_US: "Remote postings only."
+    llm_description: "Remote postings only."
+extra:
+  python:
+    source: tools/indeed_search.py

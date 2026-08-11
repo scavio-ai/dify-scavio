@@ -1,0 +1,22 @@
+identity:
+  name: ebay_product
+  author: scavio
+  label:
+    en_US: "eBay Product"
+description:
+  human:
+    en_US: "One eBay listing in full: price, condition, images, item specifics, shipping, returns, auction state, seller."
+  llm: "One eBay listing in full: price, condition, images, item specifics, shipping, returns, auction state, seller. Costs 1 credit."
+parameters:
+  - name: item_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Item ID"
+    human_description:
+      en_US: "eBay item number (e.g. '168591664725'), or a full ebay.com/itm/... listing URL; tracking parameters on a pasted URL are discarded."
+    llm_description: "eBay item number (e.g. '168591664725'), or a full ebay.com/itm/... listing URL; tracking parameters on a pasted URL are discarded."
+extra:
+  python:
+    source: tools/ebay_product.py

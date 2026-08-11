@@ -1,0 +1,22 @@
+identity:
+  name: indeed_job
+  author: scavio
+  label:
+    en_US: "Indeed Job"
+description:
+  human:
+    en_US: "One Indeed posting in full: description text and HTML, structured salary, employment types, benefits, geocoded address, employer rating, applicant count, original ATS link."
+  llm: "One Indeed posting in full: description text and HTML, structured salary, employment types, benefits, geocoded address, employer rating, applicant count, original ATS link. An unknown job key is a real 404 that is still billed. Costs 2 credits."
+parameters:
+  - name: job_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Job ID"
+    human_description:
+      en_US: "16-hex Indeed job key, or any indeed.com URL carrying jk= (/viewjob, /rc/clk, /pagead/clk)."
+    llm_description: "16-hex Indeed job key, or any indeed.com URL carrying jk= (/viewjob, /rc/clk, /pagead/clk)."
+extra:
+  python:
+    source: tools/indeed_job.py

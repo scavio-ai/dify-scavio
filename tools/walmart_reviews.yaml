@@ -1,0 +1,40 @@
+identity:
+  name: walmart_reviews
+  author: scavio
+  label:
+    en_US: "Walmart Reviews"
+description:
+  human:
+    en_US: "Customer reviews for a Walmart product with ratings, text, author, date and the rating breakdown."
+  llm: "Customer reviews for a Walmart product with ratings, text, author, date and the rating breakdown. 10 reviews per page; paginate with page. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1."
+parameters:
+  - name: product_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Product ID"
+    human_description:
+      en_US: "Walmart item id (usItemId), e.g. '13544111159'."
+    llm_description: "Walmart item id (usItemId), e.g. '13544111159'."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Reviews page, 1-based (integer >= 1). 10 reviews per page."
+    llm_description: "Reviews page, 1-based (integer >= 1). 10 reviews per page."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Review sort order. Omit for Walmart's own default ordering. One of: relevancy, submission-desc, submission-asc, rating-desc, rating-asc, helpful-desc."
+    llm_description: "Review sort order. Omit for Walmart's own default ordering. One of: relevancy, submission-desc, submission-asc, rating-desc, rating-asc, helpful-desc."
+extra:
+  python:
+    source: tools/walmart_reviews.py

@@ -1,0 +1,67 @@
+identity:
+  name: google_play_reviews
+  author: scavio
+  label:
+    en_US: "Google Play Reviews"
+description:
+  human:
+    en_US: "A page of Google Play reviews: star score, full text, author, thumbs-up count, developer reply and the APP VERSION the reviewer was running."
+  llm: "A page of Google Play reviews: star score, full text, author, thumbs-up count, developer reply and the APP VERSION the reviewer was running. Paged by cursor, up to 200 per call. app() already returns the 20 reviews Play server-renders; use this to page past them or sort differently. Costs 2 credits."
+parameters:
+  - name: app_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "App ID"
+    human_description:
+      en_US: "Android package name ('com.spotify.music') or any play.google.com URL carrying one in its id param (1-500 characters)."
+    llm_description: "Android package name ('com.spotify.music') or any play.google.com URL carrying one in its id param (1-500 characters)."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Review ordering (default 'newest'). Closed enum. The cursor encodes the sort, so keep this identical when paging. One of: relevance, newest, rating."
+    llm_description: "Review ordering (default 'newest'). Closed enum. The cursor encodes the sort, so keep this identical when paging. One of: relevance, newest, rating."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Reviews to return, 1-200 (default 50); 200 is our cap, not Play's. Play honours more, but a single page that large is megabytes for one credit - page with cursor instead."
+    llm_description: "Reviews to return, 1-200 (default 50); 200 is our cap, not Play's. Play honours more, but a single page that large is megabytes for one credit - page with cursor instead."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Continuation token from a prior response's next_cursor (1-4000 characters). Opaque and SINGLE-USE, and it encodes the sort as well as the position - send it back with the SAME sort it came from. A cursor past the last review is a 404, not an empty page."
+    llm_description: "Continuation token from a prior response's next_cursor (1-4000 characters). Opaque and SINGLE-USE, and it encodes the sort as well as the position - send it back with the SAME sort it came from. A cursor past the last review is a 404, not an empty page."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "UI language, 2-20 characters (default 'en'). Changes the STOREFRONT, not only the strings. Play silently falls back to English on a value it does not serve."
+    llm_description: "UI language, 2-20 characters (default 'en'). Changes the STOREFRONT, not only the strings. Play silently falls back to English on a value it does not serve."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country code, 2-10 characters (default 'us'), deciding which storefront's price and availability are returned. Play silently falls back to the US storefront on a country it does not serve."
+    llm_description: "Country code, 2-10 characters (default 'us'), deciding which storefront's price and availability are returned. Play silently falls back to the US storefront on a country it does not serve."
+extra:
+  python:
+    source: tools/google_play_reviews.py

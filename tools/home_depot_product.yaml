@@ -1,0 +1,22 @@
+identity:
+  name: home_depot_product
+  author: scavio
+  label:
+    en_US: "Home Depot Product"
+description:
+  human:
+    en_US: "Full Home Depot item detail: pricing, images and videos, spec table, dimensions, bullets, documents, return policy."
+  llm: "Full Home Depot item detail: pricing, images and videos, spec table, dimensions, bullets, documents, return policy. Carries a 10-review preview only. Costs 2 credits."
+parameters:
+  - name: item_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Item ID"
+    human_description:
+      en_US: "Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product URL; tracking parameters on a pasted URL are discarded."
+    llm_description: "Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product URL; tracking parameters on a pasted URL are discarded."
+extra:
+  python:
+    source: tools/home_depot_product.py

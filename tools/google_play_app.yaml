@@ -1,0 +1,40 @@
+identity:
+  name: google_play_app
+  author: scavio
+  label:
+    en_US: "Google Play App"
+description:
+  human:
+    en_US: "Full Google Play store listing, including the real install count, the permission tree and the Data safety table."
+  llm: "Full Google Play store listing: installs including the REAL count Play publishes but never renders, rating and star histogram, description, developer identity and legal contact, price and IAPs, categories and gameplay tags, screenshots and trailer, version and Android requirement, release and update dates, changelog, the full permission tree, the Data safety table, the 20 server-rendered reviews and the similar-apps and more-by-developer rails. Costs 2 credits."
+parameters:
+  - name: app_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "App ID"
+    human_description:
+      en_US: "Android package name ('com.spotify.music') or any play.google.com URL carrying one in its id param (1-500 characters)."
+    llm_description: "Android package name ('com.spotify.music') or any play.google.com URL carrying one in its id param (1-500 characters)."
+  - name: hl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "UI language, 2-20 characters (default 'en'). Changes the STOREFRONT, not only the strings: title, description, install formatting and content rating all move with it. Play silently falls back to English on a value it does not serve."
+    llm_description: "UI language, 2-20 characters (default 'en'). Changes the STOREFRONT, not only the strings: title, description, install formatting and content rating all move with it. Play silently falls back to English on a value it does not serve."
+  - name: gl
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country code, 2-10 characters (default 'us'), deciding which storefront's price and availability are returned. Play silently falls back to the US storefront on a country it does not serve."
+    llm_description: "Country code, 2-10 characters (default 'us'), deciding which storefront's price and availability are returned. Play silently falls back to the US storefront on a country it does not serve."
+extra:
+  python:
+    source: tools/google_play_app.py

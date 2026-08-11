@@ -1,0 +1,49 @@
+identity:
+  name: tripadvisor_location
+  author: scavio
+  label:
+    en_US: "Tripadvisor Location"
+description:
+  human:
+    en_US: "One TripAdvisor location in full."
+  llm: "One TripAdvisor location in full: rating, review histogram and per-aspect sub-ratings, city ranking, price band, cuisines, amenities, address, coordinates, contact, photos, and the FIRST PAGE OF REVIEWS. Provide location_id or url. Costs 2 credits."
+parameters:
+  - name: location_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Location ID"
+    human_description:
+      en_US: "TripAdvisor location id (1-500 characters): 1899234, d1899234, or a full _Review URL. Required unless url is given."
+    llm_description: "TripAdvisor location id (1-500 characters): 1899234, d1899234, or a full _Review URL. Required unless url is given."
+  - name: geo_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Geo ID"
+    human_description:
+      en_US: "Geo the location sits in; required when location_id is a bare d-id."
+    llm_description: "Geo the location sits in; required when location_id is a bare d-id."
+  - name: category
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Category"
+    human_description:
+      en_US: "Location family (default 'restaurants'); match the location's own type. One of: restaurants, hotels, attractions."
+    llm_description: "Location family (default 'restaurants'); match the location's own type. One of: restaurants, hotels, attractions."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full tripadvisor.com _Review URL (1-500 characters), as an alternative to location_id."
+    llm_description: "Full tripadvisor.com _Review URL (1-500 characters), as an alternative to location_id."
+extra:
+  python:
+    source: tools/tripadvisor_location.py

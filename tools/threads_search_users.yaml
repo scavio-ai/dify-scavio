@@ -1,0 +1,22 @@
+identity:
+  name: threads_search_users
+  author: scavio
+  label:
+    en_US: "Threads Search Users"
+description:
+  human:
+    en_US: "Search Threads profiles by name or handle."
+  llm: "Search Threads profiles by name or handle. This is the only search Threads exposes - there is no post or content search - and it returns a single unpaginated page. Costs 2 credits. Threads is body-priced by identifier, but this endpoint has no username form, so it is always 2."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Name or handle to search for (1-200 characters)."
+    llm_description: "Name or handle to search for (1-200 characters)."
+extra:
+  python:
+    source: tools/threads_search_users.py

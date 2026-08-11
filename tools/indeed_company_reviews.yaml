@@ -1,0 +1,31 @@
+identity:
+  name: indeed_company_reviews
+  author: scavio
+  label:
+    en_US: "Indeed Company Reviews"
+description:
+  human:
+    en_US: "Indeed employee reviews, 20 per page, with per-category ratings, pros/cons, reviewer job title and location, plus aggregated sentiment and topic/location/job-title breakdowns."
+  llm: "Indeed employee reviews, 20 per page, with per-category ratings, pros/cons, reviewer job title and location, plus aggregated sentiment and topic/location/job-title breakdowns. Costs 2 credits."
+parameters:
+  - name: company
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "indeed.com/cmp/<slug> slug or a full profile URL (1-200 characters)."
+    llm_description: "indeed.com/cmp/<slug> slug or a full profile URL (1-200 characters)."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Reviews page, 1-based. 20 reviews per page."
+    llm_description: "Reviews page, 1-based. 20 reviews per page."
+extra:
+  python:
+    source: tools/indeed_company_reviews.py

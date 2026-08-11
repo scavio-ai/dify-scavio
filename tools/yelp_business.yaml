@@ -1,0 +1,31 @@
+identity:
+  name: yelp_business
+  author: scavio
+  label:
+    en_US: "Yelp Business"
+description:
+  human:
+    en_US: "Full Yelp business profile: ratings, categories, contact, hours, amenities, photos and the first page of reviews."
+  llm: "One business in full: rating and per-star histogram, review count, price band, categories, address and coordinates, phone, website and menu links, hours and holidays, amenities, photos and videos, popular items, health inspections, Q&A, licences and claim status - plus the first page of reviews at no extra cost. Provide business_id or url. Costs 2 credits."
+parameters:
+  - name: business_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Business ID"
+    human_description:
+      en_US: "A Yelp business alias ('desnudo-coffee-austin-2'), its opaque encid, or any yelp.com/biz URL carrying one (1-500 characters). Search rows return both id forms."
+    llm_description: "A Yelp business alias ('desnudo-coffee-austin-2'), its opaque encid, or any yelp.com/biz URL carrying one (1-500 characters). Search rows return both id forms."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "A full yelp.com/biz URL (1-1000 characters) as an alternative to business_id."
+    llm_description: "A full yelp.com/biz URL (1-1000 characters) as an alternative to business_id."
+extra:
+  python:
+    source: tools/yelp_business.py

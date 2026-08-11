@@ -1,0 +1,22 @@
+identity:
+  name: redfin_property
+  author: scavio
+  label:
+    en_US: "Redfin Property"
+description:
+  human:
+    en_US: "One Redfin listing in full."
+  llm: "One Redfin listing in full: price, Redfin Estimate and rental estimate, complete MLS fact sheet, price and tax history, listing agents, open houses, schools, climate risk, walkability, sun exposure, monthly weather, permits, zoning, comparable sales and photos. Costs 1 credit."
+parameters:
+  - name: property_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Property ID"
+    human_description:
+      en_US: "Redfin property id, or any redfin.com listing URL carrying one (1-500 characters)."
+    llm_description: "Redfin property id, or any redfin.com listing URL carrying one (1-500 characters)."
+extra:
+  python:
+    source: tools/redfin_property.py

@@ -1,0 +1,40 @@
+identity:
+  name: target_reviews
+  author: scavio
+  label:
+    en_US: "Target Reviews"
+description:
+  human:
+    en_US: "Target reviews with the rating breakdown, per-attribute averages and guest photos."
+  llm: "Target reviews with the rating breakdown, per-attribute averages and guest photos. 8 review bodies maximum and no paging; expect around 40 seconds. Costs 1 credit."
+parameters:
+  - name: tcin
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Tcin"
+    human_description:
+      en_US: "Target catalog id (tcin, e.g. '1010453160')."
+    llm_description: "Target catalog id (tcin, e.g. '1010453160')."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Trim the returned reviews to at most this many (1 or greater). Target publishes 8 anonymously and offers no paging, so this only trims."
+    llm_description: "Trim the returned reviews to at most this many (1 or greater). Target publishes 8 anonymously and offers no paging, so this only trims."
+  - name: store_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Store ID"
+    human_description:
+      en_US: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
+    llm_description: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
+extra:
+  python:
+    source: tools/target_reviews.py

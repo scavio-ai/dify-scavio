@@ -1,0 +1,22 @@
+identity:
+  name: zillow_property
+  author: scavio
+  label:
+    en_US: "Zillow Property"
+description:
+  human:
+    en_US: "Full Zillow listing: price and price history, Zestimate, tax history, RESO facts, rooms, schools, open houses, photos."
+  llm: "Full Zillow listing: price and price history, Zestimate, tax history, RESO facts, rooms, schools, open houses, photos. Rental buildings return floor plans instead. Costs 1 credit."
+parameters:
+  - name: zpid
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Zpid"
+    human_description:
+      en_US: "Zillow property id (e.g. '29414894'), a full /homedetails/ URL, or a rental building URL (zillow.com/apartments/...). The building form is required for buildings: they have no zpid a caller can see."
+    llm_description: "Zillow property id (e.g. '29414894'), a full /homedetails/ URL, or a rental building URL (zillow.com/apartments/...). The building form is required for buildings: they have no zpid a caller can see."
+extra:
+  python:
+    source: tools/zillow_property.py

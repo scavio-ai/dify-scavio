@@ -5,8 +5,8 @@ identity:
     en_US: "Walmart Search"
 description:
   human:
-    en_US: "Search Walmart for products matching a query."
-  llm: "Search Walmart for products matching a query. 1 credit."
+    en_US: "Search Walmart and get structured product rows (products, products_count and the store the results were priced against)."
+  llm: "Search Walmart and get structured product rows (products, products_count and the store the results were priced against). Costs 1 credit on domain 'com' or 'ca' and 2 credits on 'com.mx'."
 parameters:
   - name: query
     type: string
@@ -15,8 +15,8 @@ parameters:
     label:
       en_US: "Query"
     human_description:
-      en_US: "The product search query."
-    llm_description: "The product search query."
+      en_US: "Product search query (1-500 characters)."
+    llm_description: "Product search query (1-500 characters)."
   - name: domain
     type: string
     required: false
@@ -24,26 +24,17 @@ parameters:
     label:
       en_US: "Domain"
     human_description:
-      en_US: "Walmart domain."
-    llm_description: "Walmart domain."
-  - name: device
-    type: string
+      en_US: "Marketplace: 'com' (US, default, 1 credit), 'ca' (1 credit), 'com.mx' (2 credits). Sets the currency and product URLs of the response."
+    llm_description: "Marketplace: 'com' (US, default, 1 credit), 'ca' (1 credit), 'com.mx' (2 credits). Sets the currency and product URLs of the response."
+  - name: page
+    type: number
     required: false
     form: form
     label:
-      en_US: "Device"
+      en_US: "Page"
     human_description:
-      en_US: "Device to emulate: desktop, mobile, or tablet."
-    llm_description: "Device to emulate: desktop, mobile, or tablet."
-  - name: sort_by
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Sort By"
-    human_description:
-      en_US: "Sort order: best_match, price_low, price_high, or best_seller."
-    llm_description: "Sort order: best_match, price_low, price_high, or best_seller."
+      en_US: "Results page, 1-based (integer >= 1). One page per call."
+    llm_description: "Results page, 1-based (integer >= 1). One page per call."
   - name: start_page
     type: number
     required: false
@@ -51,8 +42,17 @@ parameters:
     label:
       en_US: "Start Page"
     human_description:
-      en_US: "First page to return, 1-based. Walmart has no page param."
-    llm_description: "First page to return, 1-based. Walmart has no page param."
+      en_US: "Deprecated alias for page; send page instead."
+    llm_description: "Deprecated alias for page; send page instead."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Result sort order. Defaults to 'best_match'. One of: best_match, price_low, price_high, best_seller, rating_high, new."
+    llm_description: "Result sort order. Defaults to 'best_match'. One of: best_match, price_low, price_high, best_seller, rating_high, new."
   - name: min_price
     type: number
     required: false
@@ -60,8 +60,8 @@ parameters:
     label:
       en_US: "Min Price"
     human_description:
-      en_US: "Minimum price filter."
-    llm_description: "Minimum price filter."
+      en_US: "Minimum price filter in the marketplace's own currency; decimals allowed (e.g. 19.99)."
+    llm_description: "Minimum price filter in the marketplace's own currency; decimals allowed (e.g. 19.99)."
   - name: max_price
     type: number
     required: false
@@ -69,8 +69,8 @@ parameters:
     label:
       en_US: "Max Price"
     human_description:
-      en_US: "Maximum price filter."
-    llm_description: "Maximum price filter."
+      en_US: "Maximum price filter in the marketplace's own currency; decimals allowed (e.g. 199.5)."
+    llm_description: "Maximum price filter in the marketplace's own currency; decimals allowed (e.g. 199.5)."
   - name: fulfillment_speed
     type: string
     required: false
@@ -78,8 +78,8 @@ parameters:
     label:
       en_US: "Fulfillment Speed"
     human_description:
-      en_US: "Fulfillment speed filter: today, tomorrow, 2_days, or anytime."
-    llm_description: "Fulfillment speed filter: today, tomorrow, 2_days, or anytime."
+      en_US: "Only items deliverable today, or by tomorrow. '2_days' and 'anytime' are not accepted - for anytime, omit this parameter."
+    llm_description: "Only items deliverable today, or by tomorrow. '2_days' and 'anytime' are not accepted - for anytime, omit this parameter."
   - name: fulfillment_type
     type: string
     required: false
@@ -87,26 +87,8 @@ parameters:
     label:
       en_US: "Fulfillment Type"
     human_description:
-      en_US: "Fulfillment type filter. The only value is in_store."
-    llm_description: "Fulfillment type filter. The only value is in_store."
-  - name: delivery_zip
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Delivery Zip"
-    human_description:
-      en_US: "Delivery ZIP code."
-    llm_description: "Delivery ZIP code."
-  - name: store_id
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Store Id"
-    human_description:
-      en_US: "Restrict to a store id."
-    llm_description: "Restrict to a store id."
+      en_US: "Set to 'in_store' to return only items available for in-store pickup."
+    llm_description: "Set to 'in_store' to return only items available for in-store pickup."
 extra:
   python:
     source: tools/walmart_search.py

@@ -1,0 +1,58 @@
+identity:
+  name: tripadvisor_reviews
+  author: scavio
+  label:
+    en_US: "Tripadvisor Reviews"
+description:
+  human:
+    en_US: "A page of TripAdvisor reviews: rating, trip date and type, reviewer home town and contribution count, management response."
+  llm: "A page of TripAdvisor reviews: rating, trip date and type, reviewer home town and contribution count, management response. Page 1 already rides along in location(), so use this to page PAST it; consecutive pages can repeat one review at the boundary, so de-duplicate on review_id. Provide location_id or url. Costs 2 credits."
+parameters:
+  - name: location_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Location ID"
+    human_description:
+      en_US: "TripAdvisor location id (1-500 characters): 1899234, d1899234, or a full _Review URL. Required unless url is given."
+    llm_description: "TripAdvisor location id (1-500 characters): 1899234, d1899234, or a full _Review URL. Required unless url is given."
+  - name: geo_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Geo ID"
+    human_description:
+      en_US: "Geo the location sits in; required when location_id is a bare d-id."
+    llm_description: "Geo the location sits in; required when location_id is a bare d-id."
+  - name: category
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Category"
+    human_description:
+      en_US: "Location family (default 'restaurants'). It sets the page size, so it must match the location's own type on any page past the first. One of: restaurants, hotels, attractions."
+    llm_description: "Location family (default 'restaurants'). It sets the page size, so it must match the location's own type on any page past the first. One of: restaurants, hotels, attractions."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full tripadvisor.com _Review URL (1-500 characters), as an alternative to location_id."
+    llm_description: "Full tripadvisor.com _Review URL (1-500 characters), as an alternative to location_id."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Reviews page, 1-based. 15 per page for restaurants, 10 for hotels and attractions; past the last page is a 404."
+    llm_description: "Reviews page, 1-based. 15 per page for restaurants, 10 for hotels and attractions; past the last page is a 404."
+extra:
+  python:
+    source: tools/tripadvisor_reviews.py

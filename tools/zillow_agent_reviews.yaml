@@ -1,0 +1,22 @@
+identity:
+  name: zillow_agent_reviews
+  author: scavio
+  label:
+    en_US: "Zillow Agent Reviews"
+description:
+  human:
+    en_US: "A Zillow AGENT's profile and reviews: rating, bodies with sub-ratings, specialties, licenses, service areas, sales counts."
+  llm: "A Zillow AGENT's profile and reviews: rating, bodies with sub-ratings, specialties, licenses, service areas, sales counts. Zillow server-renders the first five. Costs 1 credit."
+parameters:
+  - name: screen_name
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Screen Name"
+    human_description:
+      en_US: "Zillow agent profile screen name as it appears in zillow.com/profile/<name>/ (1-200 characters, may contain spaces), or a full profile URL."
+    llm_description: "Zillow agent profile screen name as it appears in zillow.com/profile/<name>/ (1-200 characters, may contain spaces), or a full profile URL."
+extra:
+  python:
+    source: tools/zillow_agent_reviews.py

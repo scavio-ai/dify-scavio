@@ -1,0 +1,22 @@
+identity:
+  name: kuaishou_profile
+  author: scavio
+  label:
+    en_US: "Kuaishou Profile"
+description:
+  human:
+    en_US: "Profile details for a Kuaishou user."
+  llm: "Profile details for a Kuaishou user. Costs 10 credits, the dearest single-object call on the platform."
+parameters:
+  - name: user_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "User ID"
+    human_description:
+      en_US: "Kuaishou user id (non-empty); get one from user_resolve or search_users."
+    llm_description: "Kuaishou user id (non-empty); get one from user_resolve or search_users."
+extra:
+  python:
+    source: tools/kuaishou_profile.py

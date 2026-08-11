@@ -1,0 +1,40 @@
+identity:
+  name: capterra_product
+  author: scavio
+  label:
+    en_US: "Capterra Product"
+description:
+  human:
+    en_US: "Full Capterra product profile, plus the 25 most recent reviews at no extra cost."
+  llm: "Full Capterra profile: rating with per-star histogram and the four scored criteria, likelihood to recommend, review sentiment and topics, the complete pricing table with every plan and its features, every rated feature and integration, AI-derived pros and cons with the quoted review, FAQs, screenshots, badges and awards, competitor comparisons and alternatives, and the buyer profile by company size, industry and job function -- PLUS the 25 most recent reviews at no extra cost. vendor is always null here: Capterra does not publish it as structured data on the product page. Provide product_id or url. Costs 2 credits."
+parameters:
+  - name: product_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Product ID"
+    human_description:
+      en_US: "The number in a Capterra product path such as /p/186596/Notion/ (1-50 characters). Must be a STRING -- a JSON number is rejected."
+    llm_description: "The number in a Capterra product path such as /p/186596/Notion/ (1-50 characters). Must be a STRING -- a JSON number is rejected."
+  - name: slug
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Slug"
+    human_description:
+      en_US: "Product slug (1-200 characters). Cosmetic on this endpoint -- a wrong slug still returns the right profile -- but load-bearing on reviews()."
+    llm_description: "Product slug (1-200 characters). Cosmetic on this endpoint -- a wrong slug still returns the right profile -- but load-bearing on reviews()."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full Capterra product URL, as an alternative to product_id (1-1000 characters)."
+    llm_description: "Full Capterra product URL, as an alternative to product_id (1-1000 characters)."
+extra:
+  python:
+    source: tools/capterra_product.py

@@ -1,0 +1,40 @@
+identity:
+  name: threads_user_replies
+  author: scavio
+  label:
+    en_US: "Threads User Replies"
+description:
+  human:
+    en_US: "A user's Threads replies, cursor-paginated via next_cursor."
+  llm: "A user's Threads replies, cursor-paginated via next_cursor. Costs 2 credits addressed by user_id and 4 by username."
+parameters:
+  - name: user_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "User ID"
+    human_description:
+      en_US: "Numeric Threads user id, e.g. '63625256886'. The cheap path: 2 credits."
+    llm_description: "Numeric Threads user id, e.g. '63625256886'. The cheap path: 2 credits."
+  - name: username
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Username"
+    human_description:
+      en_US: "Threads handle without the @ (1-60 characters). Costs 2 extra credits (4 total) because the handle has to be resolved through people search first."
+    llm_description: "Threads handle without the @ (1-60 characters). Costs 2 extra credits (4 total) because the handle has to be resolved through people search first."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a prior response's next_cursor. Omit for the first page."
+    llm_description: "Pagination cursor from a prior response's next_cursor. Omit for the first page."
+extra:
+  python:
+    source: tools/threads_user_replies.py

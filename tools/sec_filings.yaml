@@ -1,0 +1,85 @@
+identity:
+  name: sec_filings
+  author: scavio
+  label:
+    en_US: "SEC EDGAR Filings"
+description:
+  human:
+    en_US: "A page of one filer's filings."
+  llm: "A page of one filer's filings: accession number, form and root form, filing and period dates, 8-K item codes, direct links to the primary document, filing index and attachment directory. Up to 500 per page. Provide cik or ticker. Costs 1 credit."
+parameters:
+  - name: cik
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "CIK"
+    human_description:
+      en_US: "Filer CIK, zero-padded or bare (1-20 characters). A ticker is accepted here too."
+    llm_description: "Filer CIK, zero-padded or bare (1-20 characters). A ticker is accepted here too."
+  - name: ticker
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Ticker"
+    human_description:
+      en_US: "Ticker symbol (1-20 characters), as an alternative to cik."
+    llm_description: "Ticker symbol (1-20 characters), as an alternative to cik."
+  - name: form
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Form"
+    human_description:
+      en_US: "Form types to keep: '10-K', ['10-K', '10-Q'] or the comma-joined '10-K,8-K'; each value 1-50 characters, at most 25 values. Matched against the form AND its root form, so 10-K also returns 10-K/A amendments; ask for '10-K/A' to get only amendments."
+    llm_description: "Form types to keep: '10-K', ['10-K', '10-Q'] or the comma-joined '10-K,8-K'; each value 1-50 characters, at most 25 values. Matched against the form AND its root form, so 10-K also returns 10-K/A amendments; ask for '10-K/A' to get only amendments."
+  - name: date_from
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Date From"
+    human_description:
+      en_US: "Earliest filing date, inclusive (YYYY-MM-DD)."
+    llm_description: "Earliest filing date, inclusive (YYYY-MM-DD)."
+  - name: date_to
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Date To"
+    human_description:
+      en_US: "Latest filing date, inclusive (YYYY-MM-DD)."
+    llm_description: "Latest filing date, inclusive (YYYY-MM-DD)."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based; page size is whatever limit is set to. No upper bound."
+    llm_description: "Results page, 1-based; page size is whatever limit is set to. No upper bound."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Filings per page, 1-500. Defaults to 50."
+    llm_description: "Filings per page, 1-500. Defaults to 50."
+  - name: include_history
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Include History"
+    human_description:
+      en_US: "Also fetch the archived filing history beyond EDGAR's 'recent' block, which is not a fixed window (a decade for a quiet filer, about a year for a prolific one). Off by default; at most 10 archived shards are fetched, history_truncated says when a filer had more, and it is still 1 credit."
+    llm_description: "Also fetch the archived filing history beyond EDGAR's 'recent' block, which is not a fixed window (a decade for a quiet filer, about a year for a prolific one). Off by default; at most 10 archived shards are fetched, history_truncated says when a filer had more, and it is still 1 credit."
+extra:
+  python:
+    source: tools/sec_filings.py

@@ -1,0 +1,94 @@
+identity:
+  name: g2_reviews
+  author: scavio
+  label:
+    en_US: "G2 Reviews"
+description:
+  human:
+    en_US: "A page of G2 reviews with exact per-star counts, themed pros and cons, and reviewer facets."
+  llm: "A page of G2 reviews: rating, title, likes and dislikes, problems solved, reviewer job title, industry and company size, validated and incentivized flags -- plus what the profile page has no form of: exact per-star counts, pros and cons with per-theme counts, and company-size, role, industry, region and category facets with counts. Fixed at 10 reviews per page and paginates well past the 10 pages G2's own widget links to. Provide product_id or url. Costs 5 credits."
+parameters:
+  - name: product_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Product ID"
+    human_description:
+      en_US: "G2 product slug or numeric G2 id as a string (1-200 characters)."
+    llm_description: "G2 product slug or numeric G2 id as a string (1-200 characters)."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full g2.com reviews URL, as an alternative to product_id (1-1000 characters)."
+    llm_description: "Full g2.com reviews URL, as an alternative to product_id (1-1000 characters)."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "1-based page number; fixed at 10 reviews per page."
+    llm_description: "1-based page number; fixed at 10 reviews per page."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Review sort order (server default 'relevance'). Closed enum: an unknown sort is silently accepted upstream and never runs. One of: relevance, newest, most_helpful, rating_high, rating_low."
+    llm_description: "Review sort order (server default 'relevance'). Closed enum: an unknown sort is silently accepted upstream and never runs. One of: relevance, newest, most_helpful, rating_high, rating_low."
+  - name: rating
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Rating"
+    human_description:
+      en_US: "Only reviews in this star bucket (1-5, sent as an integer). Buckets are half- star-inclusive: 1 returns 0, 0.5 and 1-star reviews. One of: 1, 2, 3, 4, 5."
+    llm_description: "Only reviews in this star bucket (1-5, sent as an integer). Buckets are half- star-inclusive: 1 returns 0, 0.5 and 1-star reviews. One of: 1, 2, 3, 4, 5."
+  - name: company_size
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Company Size"
+    human_description:
+      en_US: "Reviewer company size: small_business is 50 employees or fewer, mid_market 51-1000, enterprise over 1000. Closed enum -- an unknown value matches nothing and returns a billed 'Reviews (0)'."
+    llm_description: "Reviewer company size: small_business is 50 employees or fewer, mid_market 51-1000, enterprise over 1000. Closed enum -- an unknown value matches nothing and returns a billed 'Reviews (0)'."
+  - name: role
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Role"
+    human_description:
+      en_US: "Reviewer role. Closed enum -- an unknown value matches nothing rather than erroring. One of: user, administrator, executive_sponsor, internal_consultant, consultant, agency, industry_analyst."
+    llm_description: "Reviewer role. Closed enum -- an unknown value matches nothing rather than erroring. One of: user, administrator, executive_sponsor, internal_consultant, consultant, agency, industry_analyst."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region"
+    human_description:
+      en_US: "Reviewer region. Closed enum -- an unknown value matches nothing rather than erroring. One of: north_america, europe, asia, latin_america, anz, middle_east, africa."
+    llm_description: "Reviewer region. Closed enum -- an unknown value matches nothing rather than erroring. One of: north_america, europe, asia, latin_america, anz, middle_east, africa."
+  - name: query
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Full-text search within this product's reviews (1-200 characters); narrows the review list AND every facet count."
+    llm_description: "Full-text search within this product's reviews (1-200 characters); narrows the review list AND every facet count."
+extra:
+  python:
+    source: tools/g2_reviews.py

@@ -1,0 +1,22 @@
+identity:
+  name: walmart_seller_products
+  author: scavio
+  label:
+    en_US: "Walmart Seller Products"
+description:
+  human:
+    en_US: "A Walmart marketplace seller's catalog: roughly the first 40 server-rendered items, with total_count reporting the real size."
+  llm: "A marketplace seller's catalog. Roughly the first 40 items are server-rendered and returned; total_count reports the seller's real catalog size. There is no pagination - the rest of the catalog is not reachable. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1."
+parameters:
+  - name: seller_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Seller ID"
+    human_description:
+      en_US: "Numeric Walmart catalog seller id, as returned in `seller_catalog_id` on a product, search or offers response (e.g. '101480084'). The GUID `seller_id` 404s."
+    llm_description: "Numeric Walmart catalog seller id, as returned in `seller_catalog_id` on a product, search or offers response (e.g. '101480084'). The GUID `seller_id` 404s."
+extra:
+  python:
+    source: tools/walmart_seller_products.py

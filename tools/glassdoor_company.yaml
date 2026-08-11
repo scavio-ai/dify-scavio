@@ -1,0 +1,40 @@
+identity:
+  name: glassdoor_company
+  author: scavio
+  label:
+    en_US: "Glassdoor Company"
+description:
+  human:
+    en_US: "Glassdoor employer profile."
+  llm: "Glassdoor employer profile: description, mission, industry, sector, HQ, size and revenue bands, stock symbol, year founded, overall and per-category ratings, star distribution, CEO approval, awards, FAQ and the five server-rendered reviews. Also returns reviews_url and salaries_url, which reviews() and salaries() accept as url to save a fetch. Provide employer_id or url. Costs 1 credit."
+parameters:
+  - name: employer_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Employer ID"
+    human_description:
+      en_US: "Glassdoor employer id (1-50 characters) in any form Glassdoor writes it: '1699', 'E1699' or 'IE1699'. Must be a STRING - a JSON number is rejected."
+    llm_description: "Glassdoor employer id (1-50 characters) in any form Glassdoor writes it: '1699', 'E1699' or 'IE1699'. Must be a STRING - a JSON number is rejected."
+  - name: company
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Employer name as it appears in a Glassdoor slug (1-200 characters). COSMETIC: the profile resolves on employer_id alone, it is ignored entirely when url is set, and it does not satisfy the employer_id-or-url requirement."
+    llm_description: "Employer name as it appears in a Glassdoor slug (1-200 characters). COSMETIC: the profile resolves on employer_id alone, it is ignored entirely when url is set, and it does not satisfy the employer_id-or-url requirement."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Any glassdoor.com employer URL (1-500 characters): /Overview/, /Reviews/ or /Salary/. A non-glassdoor.com host is rejected."
+    llm_description: "Any glassdoor.com employer URL (1-500 characters): /Overview/, /Reviews/ or /Salary/. A non-glassdoor.com host is rejected."
+extra:
+  python:
+    source: tools/glassdoor_company.py

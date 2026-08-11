@@ -1,0 +1,22 @@
+identity:
+  name: kuaishou_trending
+  author: scavio
+  label:
+    en_US: "Kuaishou Trending"
+description:
+  human:
+    en_US: "Kuaishou hot / live / shopping / brand / music leaderboards."
+  llm: "Kuaishou hot / live / shopping / brand / music leaderboards. One board per call, not paginated. Costs 1 credit. Kuaishou credit costs are set per endpoint (1, 2, 10 or 40), not per platform."
+parameters:
+  - name: board
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Board"
+    human_description:
+      en_US: "Leaderboard to return; defaults to 'hot' when omitted. One of: hot, live, shopping, brand, music."
+    llm_description: "Leaderboard to return; defaults to 'hot' when omitted. One of: hot, live, shopping, brand, music."
+extra:
+  python:
+    source: tools/kuaishou_trending.py

@@ -1,0 +1,85 @@
+identity:
+  name: google_ads_search
+  author: scavio
+  label:
+    en_US: "Google Ads Transparency Search"
+description:
+  human:
+    en_US: "Every ad Google Ads Transparency holds for one advertiser."
+  llm: "Every ad Google Ads Transparency holds for one advertiser: the creative (archived image, rich-media bundle, Google's renderer link, dimensions), advertiser id and name, format, first and last seen dates and days actually run, plus total_ads_min and total_ads_max -- Google publishes the advertiser's ad total as a range, never an exact figure. Up to 100 ads per page (server default 40); paginate by sending next_cursor back as cursor alongside the SAME filters. Provide domain or advertiser_id. Costs 1 credit."
+parameters:
+  - name: domain
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "Advertiser website (1-253 characters): bare host, www host or full URL, reduced to the registrable host. The only way to get `domain` back on each row."
+    llm_description: "Advertiser website (1-253 characters): bare host, www host or full URL, reduced to the registrable host. The only way to get `domain` back on each row."
+  - name: advertiser_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Advertiser ID"
+    human_description:
+      en_US: "Google advertiser id, e.g. 'AR16735076323512287233' (3-40 characters). The shape is checked before any request, so a typo costs no credits. Querying by id drops `domain` from every row."
+    llm_description: "Google advertiser id, e.g. 'AR16735076323512287233' (3-40 characters). The shape is checked before any request, so a typo costs no credits. Querying by id drops `domain` from every row."
+  - name: region
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Region"
+    human_description:
+      en_US: "ISO 3166-1 alpha-2 country ('US', 'GB', 'DE') or a Google geo criteria id as a string (2-12 characters). Scopes the deep links on every row, and the same advertiser can share zero creatives between two countries. Default: worldwide."
+    llm_description: "ISO 3166-1 alpha-2 country ('US', 'GB', 'DE') or a Google geo criteria id as a string (2-12 characters). Scopes the deep links on every row, and the same advertiser can share zero creatives between two countries. Default: worldwide."
+  - name: format
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Format"
+    human_description:
+      en_US: "Creative format. The three sets are disjoint -- an advertiser's text, image and video ads share no creatives. Default: all formats."
+    llm_description: "Creative format. The three sets are disjoint -- an advertiser's text, image and video ads share no creatives. Default: all formats."
+  - name: platform
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Platform"
+    human_description:
+      en_US: "Google surface the ad ran on. Default: all surfaces. One of: play, maps, search, shopping, youtube."
+    llm_description: "Google surface the ad ran on. Default: all surfaces. One of: play, maps, search, shopping, youtube."
+  - name: topic
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Topic"
+    human_description:
+      en_US: "Ad topic (server default 'all'). One of: all, political."
+    llm_description: "Ad topic (server default 'all'). One of: all, political."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Ads per page (1-100; server default 40). 100 is a hard upstream ceiling, not our policy: Google answers a larger request with zero rows rather than an error."
+    llm_description: "Ads per page (1-100; server default 40). 100 is a hard upstream ceiling, not our policy: Google answers a larger request with zero rows rather than an error."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "next_cursor from the previous response (1-4000 characters), 100 ads per page. Re-send the same filters alongside it; next_cursor is null once exhausted."
+    llm_description: "next_cursor from the previous response (1-4000 characters), 100 ads per page. Re-send the same filters alongside it; next_cursor is null once exhausted."
+extra:
+  python:
+    source: tools/google_ads_search.py

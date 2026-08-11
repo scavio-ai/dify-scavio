@@ -1,0 +1,22 @@
+identity:
+  name: indeed_company
+  author: scavio
+  label:
+    en_US: "Indeed Company"
+description:
+  human:
+    en_US: "Indeed employer profile: description, industry, HQ, size, revenue, CEO approval, overall and per-category ratings, reported salaries, open roles, locations."
+  llm: "Indeed employer profile: description, industry, HQ, size, revenue, CEO approval, overall and per-category ratings, reported salaries, open roles, locations. An unknown slug is a real 404 that is still billed. Costs 2 credits."
+parameters:
+  - name: company
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "indeed.com/cmp/<slug> slug or a full profile URL (1-200 characters); slugs are untidy, e.g. 'Tata-Consultancy-Services-(tcs)'."
+    llm_description: "indeed.com/cmp/<slug> slug or a full profile URL (1-200 characters); slugs are untidy, e.g. 'Tata-Consultancy-Services-(tcs)'."
+extra:
+  python:
+    source: tools/indeed_company.py

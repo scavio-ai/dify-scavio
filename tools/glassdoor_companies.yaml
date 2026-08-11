@@ -1,0 +1,22 @@
+identity:
+  name: glassdoor_companies
+  author: scavio
+  label:
+    en_US: "Glassdoor Companies"
+description:
+  human:
+    en_US: "Resolve a company NAME to the employer_id every other Glassdoor method is keyed by, ranked by Glassdoor and de-duplicated."
+  llm: "START HERE. Resolve a company NAME to the employer_id every other Glassdoor method is keyed by, ranked by Glassdoor and de-duplicated. Costs 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Company name to resolve (1-120 characters)."
+    llm_description: "Company name to resolve (1-120 characters)."
+extra:
+  python:
+    source: tools/glassdoor_companies.py

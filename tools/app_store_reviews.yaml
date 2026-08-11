@@ -1,0 +1,49 @@
+identity:
+  name: app_store_reviews
+  author: scavio
+  label:
+    en_US: "App Store Reviews"
+description:
+  human:
+    en_US: "A page of App Store reviews: star rating, title, full text, author and the APP VERSION the review was written against."
+  llm: "A page of App Store reviews: star rating, title, full text, author and the APP VERSION the review was written against. 50 per page, hard-stopped at page 10 - 500 reviews per storefront is Apple's anonymous ceiling. This endpoint cannot 404: an unknown id and a real app with no reviews return the same empty feed. Costs 1 credit."
+parameters:
+  - name: app_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "App ID"
+    human_description:
+      en_US: "App Store id, NUMERIC ONLY - unlike app(), the reviews feed has no bundle-id form."
+    llm_description: "App Store id, NUMERIC ONLY - unlike app(), the reviews feed has no bundle-id form."
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Two-letter ISO storefront code (default 'us'). Anything that is not exactly two letters is rejected with a free 400. Ask a different country to reach past the 500-review ceiling."
+    llm_description: "Two-letter ISO storefront code (default 'us'). Anything that is not exactly two letters is rejected with a free 400. Ask a different country to reach past the 500-review ceiling."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Reviews page, 1-10, 50 reviews each (default 1). Apple hard-stops at page 10."
+    llm_description: "Reviews page, 1-10, 50 reviews each (default 1). Apple hard-stops at page 10."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Review ordering (default 'most_recent'). The choice decides whether the vote fields mean anything: under most_recent almost every review is too new to have been voted on and returns zeroes, while most_helpful returns them densely populated."
+    llm_description: "Review ordering (default 'most_recent'). The choice decides whether the vote fields mean anything: under most_recent almost every review is too new to have been voted on and returns zeroes, while most_helpful returns them densely populated."
+extra:
+  python:
+    source: tools/app_store_reviews.py

@@ -1,0 +1,67 @@
+identity:
+  name: g2_search
+  author: scavio
+  label:
+    en_US: "G2 Search"
+description:
+  human:
+    en_US: "Search G2, the B2B software review site, for products: star rating, review count, vendor, categories, seller description and logo, with product_id and slug on every row."
+  llm: "Search G2, the B2B software review site, for products: star rating, review count, vendor, categories, seller description and logo, with product_id and slug on every row. Up to 100 results per page (server default 20) and page-paginated; total_results is G2's Products-tab headline and caps at 10000, while total_by_type splits the query across products, sellers, categories and discussions. Provide query or url. Costs 5 credits."
+parameters:
+  - name: query
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Search term (1-200 characters). Provide this or url."
+    llm_description: "Search term (1-200 characters). Provide this or url."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "1-based page number; page size follows limit (server default 20). G2 keeps paginating well past its own widget's page links."
+    llm_description: "1-based page number; page size follows limit (server default 20). G2 keeps paginating well past its own widget's page links."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Results per page (1-100; server default 20). The 100 ceiling is ours, to keep a single request inside the 60s deadline; G2 itself paginates at any size."
+    llm_description: "Results per page (1-100; server default 20). The 100 ceiling is ours, to keep a single request inside the 60s deadline; G2 itself paginates at any size."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Result sort order (server default 'relevance'). Closed enum: G2 silently accepts an unknown sort and answers 200 with an unstated ordering. One of: relevance, popular, alphabetical, rating."
+    llm_description: "Result sort order (server default 'relevance'). Closed enum: G2 silently accepts an unknown sort and answers 200 with an unstated ordering. One of: relevance, popular, alphabetical, rating."
+  - name: rating
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Rating"
+    human_description:
+      en_US: "Only products at or above this star rating (1-5, sent as an integer). Omit for no rating floor. One of: 1, 2, 3, 4, 5."
+    llm_description: "Only products at or above this star rating (1-5, sent as an integer). Omit for no rating floor. One of: 1, 2, 3, 4, 5."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full g2.com/search URL, as an alternative to query (1-1000 characters; the host is checked by the transport)."
+    llm_description: "Full g2.com/search URL, as an alternative to query (1-1000 characters; the host is checked by the transport)."
+extra:
+  python:
+    source: tools/g2_search.py

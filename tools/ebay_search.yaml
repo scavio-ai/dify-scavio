@@ -1,0 +1,121 @@
+identity:
+  name: ebay_search
+  author: scavio
+  label:
+    en_US: "eBay Search"
+description:
+  human:
+    en_US: "Search live or SOLD eBay listings: price, condition, bids, shipping, seller, feedback."
+  llm: "Search live or SOLD eBay listings: price, condition, bids, shipping, seller, feedback. Provide query or seller; per_page accepts only 60, 120 or 240. Costs 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Keyword to search (1-500 characters). Optional: a seller-only search pages that seller's whole catalogue."
+    llm_description: "Keyword to search (1-500 characters). Optional: a seller-only search pages that seller's whole catalogue."
+  - name: seller
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Seller"
+    human_description:
+      en_US: "Restrict results to one seller's listings (1-64 characters), as in ebay.com/usr/<name>. Can be sent with no query."
+    llm_description: "Restrict results to one seller's listings (1-64 characters), as in ebay.com/usr/<name>. Can be sent with no query."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based."
+    llm_description: "Results page, 1-based."
+  - name: sort_by
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort By"
+    human_description:
+      en_US: "Result sort order. Defaults to 'best_match'. eBay's 'Distance: nearest first' is deliberately unsupported (it ranks against our proxy exit, not the caller). One of: best_match, ending_soonest, newly_listed, price_low, price_high."
+    llm_description: "Result sort order. Defaults to 'best_match'. eBay's 'Distance: nearest first' is deliberately unsupported (it ranks against our proxy exit, not the caller). One of: best_match, ending_soonest, newly_listed, price_low, price_high."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price, inclusive. Must be 0 or greater."
+    llm_description: "Minimum price, inclusive. Must be 0 or greater."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price, inclusive. Must be 0 or greater."
+    llm_description: "Maximum price, inclusive. Must be 0 or greater."
+  - name: condition
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Condition"
+    human_description:
+      en_US: "Item condition filter. 'refurbished' is eBay's parent condition, not one of its three graded tiers. One of: new, open_box, refurbished, used, for_parts."
+    llm_description: "Item condition filter. 'refurbished' is eBay's parent condition, not one of its three graded tiers. One of: new, open_box, refurbished, used, for_parts."
+  - name: buying_format
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Buying Format"
+    human_description:
+      en_US: "Listing format: auction, fixed price (buy_it_now), or fixed price accepting offers (best_offer)."
+    llm_description: "Listing format: auction, fixed price (buy_it_now), or fixed price accepting offers (best_offer)."
+  - name: free_shipping
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Free Shipping"
+    human_description:
+      en_US: "Only listings with free shipping."
+    llm_description: "Only listings with free shipping."
+  - name: sold
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Sold"
+    human_description:
+      en_US: "Search completed listings that actually SOLD, for price research. eBay publishes no headline count on this view, so total_results is null."
+    llm_description: "Search completed listings that actually SOLD, for price research. eBay publishes no headline count on this view, so total_results is null."
+  - name: category_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Category ID"
+    human_description:
+      en_US: "eBay category id; must be numeric (e.g. '112529'). An unrecognised id returns the UNFILTERED set under a 200."
+    llm_description: "eBay category id; must be numeric (e.g. '112529'). An unrecognised id returns the UNFILTERED set under a 200."
+  - name: per_page
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Per Page"
+    human_description:
+      en_US: "Listings per page: 60, 120 or 240 only. Defaults to 60; eBay silently falls back to 60 for anything else."
+    llm_description: "Listings per page: 60, 120 or 240 only. Defaults to 60; eBay silently falls back to 60 for anything else."
+extra:
+  python:
+    source: tools/ebay_search.py

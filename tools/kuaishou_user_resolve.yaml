@@ -1,0 +1,22 @@
+identity:
+  name: kuaishou_user_resolve
+  author: scavio
+  label:
+    en_US: "Kuaishou User Resolve"
+description:
+  human:
+    en_US: "Turns a Kuaishou share link into a user id."
+  llm: "Turns a Kuaishou share link into a user id. Only kuaishou.com and v.kuaishou.com links are accepted; Kwai international (kwai.com) is not served upstream. Costs 1 credit. Kuaishou credit costs are set per endpoint (1, 2, 10 or 40), not per platform."
+parameters:
+  - name: share_link
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Share Link"
+    human_description:
+      en_US: "A kuaishou.com or v.kuaishou.com URL; kwai.com links are rejected."
+    llm_description: "A kuaishou.com or v.kuaishou.com URL; kwai.com links are rejected."
+extra:
+  python:
+    source: tools/kuaishou_user_resolve.py

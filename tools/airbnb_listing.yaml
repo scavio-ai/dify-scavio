@@ -1,0 +1,85 @@
+identity:
+  name: airbnb_listing
+  author: scavio
+  label:
+    en_US: "Airbnb Listing"
+description:
+  human:
+    en_US: "One Airbnb listing in full."
+  llm: "One Airbnb listing in full: description, property/room type, capacity and room counts, the complete grouped amenity list (including what the place does NOT have), host profile and stats, house rules, cancellation policy, sleeping arrangements, photo tour and the RATING BREAKDOWN. Carries NO nightly price - prices are search-only. Costs 1 credit."
+parameters:
+  - name: listing_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Listing ID"
+    human_description:
+      en_US: "Airbnb listing id or a full /rooms/ URL (1-500 characters); query params are discarded, since they carry someone else's dates."
+    llm_description: "Airbnb listing id or a full /rooms/ URL (1-500 characters); query params are discarded, since they carry someone else's dates."
+  - name: check_in
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Check In"
+    human_description:
+      en_US: "Check-in date, YYYY-MM-DD. Must be sent with check_out. Does not produce a price: the room page has no nightly rate."
+    llm_description: "Check-in date, YYYY-MM-DD. Must be sent with check_out. Does not produce a price: the room page has no nightly rate."
+  - name: check_out
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Check Out"
+    human_description:
+      en_US: "Check-out date, YYYY-MM-DD. Must be later than check_in and sent together with it."
+    llm_description: "Check-out date, YYYY-MM-DD. Must be later than check_in and sent together with it."
+  - name: adults
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Adults"
+    human_description:
+      en_US: "Adult guests, >= 1."
+    llm_description: "Adult guests, >= 1."
+  - name: children
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Children"
+    human_description:
+      en_US: "Children aged 2-12, >= 0."
+    llm_description: "Children aged 2-12, >= 0."
+  - name: infants
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Infants"
+    human_description:
+      en_US: "Infants under 2, >= 0."
+    llm_description: "Infants under 2, >= 0."
+  - name: pets
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Pets"
+    human_description:
+      en_US: "Pets, >= 0."
+    llm_description: "Pets, >= 0."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "ISO 4217 currency, 3 letters (default 'USD')."
+    llm_description: "ISO 4217 currency, 3 letters (default 'USD')."
+extra:
+  python:
+    source: tools/airbnb_listing.py

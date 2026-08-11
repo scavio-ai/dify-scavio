@@ -1,0 +1,58 @@
+identity:
+  name: target_search
+  author: scavio
+  label:
+    en_US: "Target Search"
+description:
+  human:
+    en_US: "Search Target.com, the US retailer: prices, ratings, badges and promotions."
+  llm: "Search Target.com, the US retailer: prices, ratings, badges and promotions. Up to 28 results per page; rendered upstream, so expect around 9 seconds. Costs 1 credit."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+    human_description:
+      en_US: "Search keyword (1-500 characters)."
+    llm_description: "Search keyword (1-500 characters)."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based."
+    llm_description: "Results page, 1-based."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Results per page, 1-28. Defaults to 24; Target rejects anything above 28 outright."
+    llm_description: "Results per page, 1-28. Defaults to 24; Target rejects anything above 28 outright."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Result sort order. Defaults to 'relevance'. One of: relevance, featured, price_low, price_high, rating_high, best_seller, newest."
+    llm_description: "Result sort order. Defaults to 'relevance'. One of: relevance, featured, price_low, price_high, rating_high, best_seller, newest."
+  - name: store_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Store ID"
+    human_description:
+      en_US: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991', the store target.com uses with no store context."
+    llm_description: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991', the store target.com uses with no store context."
+extra:
+  python:
+    source: tools/target_search.py

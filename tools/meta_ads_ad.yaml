@@ -1,0 +1,22 @@
+identity:
+  name: meta_ads_ad
+  author: scavio
+  label:
+    en_US: "Meta Ad Library Ad"
+description:
+  human:
+    en_US: "One Meta ad in full by archive id: creative, advertiser, run dates, the platforms it ran on, and the political disclosure when the ad carries one."
+  llm: "One Meta ad in full by archive id: creative, advertiser, run dates, the platforms it ran on, and the political disclosure when the ad carries one. Commercial ads leave spend, reach and impressions null. Costs 1 credit."
+parameters:
+  - name: ad_archive_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Ad Archive ID"
+    human_description:
+      en_US: "Meta ad archive id (3-25 digits, as a string)."
+    llm_description: "Meta ad archive id (3-25 digits, as a string)."
+extra:
+  python:
+    source: tools/meta_ads_ad.py

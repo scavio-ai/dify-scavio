@@ -1,0 +1,31 @@
+identity:
+  name: threads_post
+  author: scavio
+  label:
+    en_US: "Threads Post"
+description:
+  human:
+    en_US: "A single Threads post, addressed by post_id or by its threads.net URL."
+  llm: "A single Threads post, addressed by post_id or by its threads.net URL. Costs 2 credits. Threads is body-priced by identifier, but this endpoint has no username form, so it is always 2."
+parameters:
+  - name: post_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Post ID"
+    human_description:
+      en_US: "Threads post id, e.g. '3349029093483693129'."
+    llm_description: "Threads post id, e.g. '3349029093483693129'."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full threads.net post URL (e.g. 'https://www.threads.net/@natgeo/post/C8xY'), as an alternative to post_id."
+    llm_description: "Full threads.net post URL (e.g. 'https://www.threads.net/@natgeo/post/C8xY'), as an alternative to post_id."
+extra:
+  python:
+    source: tools/threads_post.py

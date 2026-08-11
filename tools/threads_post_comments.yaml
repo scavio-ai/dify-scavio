@@ -1,0 +1,31 @@
+identity:
+  name: threads_post_comments
+  author: scavio
+  label:
+    en_US: "Threads Post Comments"
+description:
+  human:
+    en_US: "Replies to a Threads post, cursor-paginated via next_cursor."
+  llm: "Replies to a Threads post, cursor-paginated via next_cursor. Post-keyed only: there is no username form, so this endpoint always costs 2 credits."
+parameters:
+  - name: post_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Post ID"
+    human_description:
+      en_US: "Threads post id, e.g. '3349029093483693129'."
+    llm_description: "Threads post id, e.g. '3349029093483693129'."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "Pagination cursor from a prior response's next_cursor. Omit for the first page."
+    llm_description: "Pagination cursor from a prior response's next_cursor. Omit for the first page."
+extra:
+  python:
+    source: tools/threads_post_comments.py

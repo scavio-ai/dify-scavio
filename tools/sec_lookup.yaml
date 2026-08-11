@@ -1,0 +1,40 @@
+identity:
+  name: sec_lookup
+  author: scavio
+  label:
+    en_US: "SEC EDGAR Lookup"
+description:
+  human:
+    en_US: "Resolve a company name or ticker (AAPL) to the CIK (0000320193) every other SEC EDGAR endpoint is keyed by."
+  llm: "START HERE. Resolve a company name or ticker (AAPL) to the CIK (0000320193) every other SEC EDGAR endpoint is keyed by. Up to 100 rows, tiered by match quality. Costs 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Ticker ('AAPL', 'BRK.B'), company name, or a fragment of one (1-200 characters); each row carries its match tier as 'match'."
+    llm_description: "Ticker ('AAPL', 'BRK.B'), company name, or a fragment of one (1-200 characters); each row carries its match tier as 'match'."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return, 1-100. Defaults to 10. Sizes the response; it is not a page param."
+    llm_description: "Rows to return, 1-100. Defaults to 10. Sizes the response; it is not a page param."
+  - name: exchange
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Exchange"
+    human_description:
+      en_US: "Restrict to one listing venue; matched case-insensitively, so 'Nasdaq' also works. Filers the SEC lists with no exchange at all are excluded by any value. One of: NASDAQ, NYSE, OTC, CBOE."
+    llm_description: "Restrict to one listing venue; matched case-insensitively, so 'Nasdaq' also works. Filers the SEC lists with no exchange at all are excluded by any value. One of: NASDAQ, NYSE, OTC, CBOE."
+extra:
+  python:
+    source: tools/sec_lookup.py

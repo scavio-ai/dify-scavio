@@ -1,0 +1,31 @@
+identity:
+  name: companies_house_search
+  author: scavio
+  label:
+    en_US: "Companies House Search"
+description:
+  human:
+    en_US: "Search the UK register by name and get the company_number every other Companies House endpoint is keyed by."
+  llm: "START HERE. Search the UK register by name and get the company_number every other Companies House endpoint is keyed by, plus status, incorporation or dissolution date, registered office and matched former names. 20 per page, last page is 50. Costs 1 credit."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Company name or fragment (1-200 characters, non-blank). Matches CURRENT AND FORMER names."
+    llm_description: "Company name or fragment (1-200 characters, non-blank). Matches CURRENT AND FORMER names."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based, 1-50, 20 results per page. Defaults to 1. The register serves only a 1000-result window per term whatever hit count it prints, and answers page 51 with HTTP 416."
+    llm_description: "Results page, 1-based, 1-50, 20 results per page. Defaults to 1. The register serves only a 1000-result window per term whatever hit count it prints, and answers page 51 with HTTP 416."
+extra:
+  python:
+    source: tools/companies_house_search.py

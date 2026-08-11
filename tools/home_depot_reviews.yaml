@@ -1,0 +1,31 @@
+identity:
+  name: home_depot_reviews
+  author: scavio
+  label:
+    en_US: "Home Depot Reviews"
+description:
+  human:
+    en_US: "One page of full Home Depot review bodies, the rating distribution, per-attribute ratings, photos and seller responses."
+  llm: "One page of full Home Depot review bodies, the rating distribution, per-attribute ratings, photos and seller responses. 30 reviews per page. Costs 2 credits."
+parameters:
+  - name: item_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Item ID"
+    human_description:
+      en_US: "Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product URL; tracking parameters on a pasted URL are discarded."
+    llm_description: "Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product URL; tracking parameters on a pasted URL are discarded."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Reviews page, 1-based. 30 reviews per page; 'total_pages' in the response is the last one that exists, and asking past it is a 404."
+    llm_description: "Reviews page, 1-based. 30 reviews per page; 'total_pages' in the response is the last one that exists, and asking past it is a 404."
+extra:
+  python:
+    source: tools/home_depot_reviews.py

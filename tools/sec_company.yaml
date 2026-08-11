@@ -1,0 +1,31 @@
+identity:
+  name: sec_company
+  author: scavio
+  label:
+    en_US: "SEC EDGAR Company"
+description:
+  human:
+    en_US: "SEC filer profile: names, SIC industry, EIN, addresses, tickers and a preview of the 10 most recent filings."
+  llm: "SEC filer profile: legal and former names, SIC industry, filer category, EIN, LEI, state of incorporation, fiscal year end, addresses, every ticker with its exchange, and a preview of its 10 most recent filings. Provide cik or ticker. Costs 1 credit."
+parameters:
+  - name: cik
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "CIK"
+    human_description:
+      en_US: "Filer CIK in any spelling (1-20 characters): 320193, 0000320193 or CIK0000320193. A ticker is accepted here too."
+    llm_description: "Filer CIK in any spelling (1-20 characters): 320193, 0000320193 or CIK0000320193. A ticker is accepted here too."
+  - name: ticker
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Ticker"
+    human_description:
+      en_US: "Ticker symbol (1-20 characters), dotted or dashed (BRK.B / BRK-B). Wins over cik when both are given."
+    llm_description: "Ticker symbol (1-20 characters), dotted or dashed (BRK.B / BRK-B). Wins over cik when both are given."
+extra:
+  python:
+    source: tools/sec_company.py

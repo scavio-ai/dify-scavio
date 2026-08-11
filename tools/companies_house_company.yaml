@@ -1,0 +1,22 @@
+identity:
+  name: companies_house_company
+  author: scavio
+  label:
+    en_US: "Companies House Company"
+description:
+  human:
+    en_US: "Full UK Companies House register entry for a company."
+  llm: "Full UK register entry: status, type, incorporation and dissolution dates, registered office, SIC codes, previous names, accounts and confirmation-statement due dates with overdue flags, and whether it has charges, insolvency history, officers or UK establishments. Costs 1 credit."
+parameters:
+  - name: company_number
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Company Number"
+    human_description:
+      en_US: "UK company number (1-20 characters), zero-padded and upper-cased for you, so '445790' and 'sc090312' both work. Registry prefixes supported: SC, NI, OC, SO, NC, FC, BR, CE."
+    llm_description: "UK company number (1-20 characters), zero-padded and upper-cased for you, so '445790' and 'sc090312' both work. Registry prefixes supported: SC, NI, OC, SO, NC, FC, BR, CE."
+extra:
+  python:
+    source: tools/companies_house_company.py

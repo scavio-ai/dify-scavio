@@ -1,0 +1,49 @@
+identity:
+  name: tripadvisor_search
+  author: scavio
+  label:
+    en_US: "Tripadvisor Search"
+description:
+  human:
+    en_US: "Restaurants, hotels or attractions in a TripAdvisor geo, TripAdvisor-ranked."
+  llm: "Restaurants, hotels or attractions in a TripAdvisor geo, TripAdvisor-ranked: rating, review count, price band, address, coordinates, phone, hours, Travelers' Choice badge; each row carries the location_id + geo_id pair. 30 locations per page. Provide geo_id or url. Costs 2 credits."
+parameters:
+  - name: geo_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Geo ID"
+    human_description:
+      en_US: "TripAdvisor geo id (1-500 characters): 30196, g30196, or a URL carrying one. Required unless url is given."
+    llm_description: "TripAdvisor geo id (1-500 characters): 30196, g30196, or a URL carrying one. Required unless url is given."
+  - name: category
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Category"
+    human_description:
+      en_US: "Listing family to search (default 'restaurants'). One of: restaurants, hotels, attractions."
+    llm_description: "Listing family to search (default 'restaurants'). One of: restaurants, hotels, attractions."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based. 30 locations per page; a page beyond the last is a 404, not an empty result."
+    llm_description: "Results page, 1-based. 30 locations per page; a page beyond the last is a 404, not an empty result."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Full tripadvisor.com listing URL (1-500 characters), as an alternative to geo_id; country sites are accepted."
+    llm_description: "Full tripadvisor.com listing URL (1-500 characters), as an alternative to geo_id; country sites are accepted."
+extra:
+  python:
+    source: tools/tripadvisor_search.py

@@ -1,0 +1,58 @@
+identity:
+  name: yelp_reviews
+  author: scavio
+  label:
+    en_US: "Yelp Reviews"
+description:
+  human:
+    en_US: "A page of Yelp reviews: rating, full text, author profile, photos, reactions and owner response."
+  llm: "A page of reviews: rating, full text, language, author profile and expertise counts, attached photos, reaction counts and owner response. 10 per page. PAGE 1 IS REDUNDANT - it re-fetches the document business() already returned - so start at page 2. Provide business_id or url. Costs 2 credits."
+parameters:
+  - name: business_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Business ID"
+    human_description:
+      en_US: "A Yelp business alias ('desnudo-coffee-austin-2'), its opaque encid, or any yelp.com/biz URL carrying one (1-500 characters)."
+    llm_description: "A Yelp business alias ('desnudo-coffee-austin-2'), its opaque encid, or any yelp.com/biz URL carrying one (1-500 characters)."
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "A full yelp.com/biz URL (1-1000 characters) as an alternative to business_id."
+    llm_description: "A full yelp.com/biz URL (1-1000 characters) as an alternative to business_id."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Reviews page, 1-based, 10 per page. Page 1 duplicates the reviews business() already returned and costs another 2 credits - start at 2. A page past the last review is a 404, not an empty result."
+    llm_description: "Reviews page, 1-based, 10 per page. Page 1 duplicates the reviews business() already returned and costs another 2 credits - start at 2. A page past the last review is a 404, not an empty result."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Review ordering (upstream default 'relevance'). Closed enum: Yelp IGNORES an unrecognised value and serves default ranking under a billed 200. One of: relevance, newest, oldest, rating_high, rating_low, elites."
+    llm_description: "Review ordering (upstream default 'relevance'). Closed enum: Yelp IGNORES an unrecognised value and serves default ranking under a billed 200. One of: relevance, newest, oldest, rating_high, rating_low, elites."
+  - name: rating
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Rating"
+    human_description:
+      en_US: "Only reviews at this star rating, 1-5. Changes filtered_review_count on the response, not review_count. One of: 1, 2, 3, 4, 5."
+    llm_description: "Only reviews at this star rating, 1-5. Changes filtered_review_count on the response, not review_count. One of: 1, 2, 3, 4, 5."
+extra:
+  python:
+    source: tools/yelp_reviews.py

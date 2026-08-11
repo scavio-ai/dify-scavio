@@ -1,0 +1,274 @@
+identity:
+  name: zillow_search
+  author: scavio
+  label:
+    en_US: "Zillow Search"
+description:
+  human:
+    en_US: "Zillow listings in a region: price, beds, baths, living area, Zestimate, coordinates, images, days on market."
+  llm: "Zillow listings in a region: price, beds, baths, living area, Zestimate, coordinates, images, days on market. A bare ZIP works alone but cannot be combined with a filter or a sort. Costs 1 credit."
+parameters:
+  - name: location
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Region to search (1-200 characters): a Zillow slug ('austin-tx'), a human form ('Austin, TX'), a ZIP, or a pasted zillow.com search URL. A ZIP works alone but cannot be combined with a filter or sort; an unresolvable region is a 404."
+    llm_description: "Region to search (1-200 characters): a Zillow slug ('austin-tx'), a human form ('Austin, TX'), a ZIP, or a pasted zillow.com search URL. A ZIP works alone but cannot be combined with a filter or sort; an unresolvable region is a 404."
+  - name: listing_status
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Listing Status"
+    human_description:
+      en_US: "Which listings to return. Defaults to 'for_sale'. One of: for_sale, for_rent, sold."
+    llm_description: "Which listings to return. Defaults to 'for_sale'. One of: for_sale, for_rent, sold."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based."
+    llm_description: "Results page, 1-based."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Result sort order. Sorts that rank against a signed-in profile (saved/featured/personalised) are unsupported - we are never signed in. One of: relevance, recommended, newest, price_low, price_high, payment_low, payment_high, beds, baths, sqft, lot_size, zestimate_low, zestimate_high, recent_change."
+    llm_description: "Result sort order. Sorts that rank against a signed-in profile (saved/featured/personalised) are unsupported - we are never signed in. One of: relevance, recommended, newest, price_low, price_high, payment_low, payment_high, beds, baths, sqft, lot_size, zestimate_low, zestimate_high, recent_change."
+  - name: min_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Min Price"
+    human_description:
+      en_US: "Minimum price, inclusive (0 or greater). On listing_status='for_rent' this is MONTHLY RENT - Zillow files rent under its payment filter."
+    llm_description: "Minimum price, inclusive (0 or greater). On listing_status='for_rent' this is MONTHLY RENT - Zillow files rent under its payment filter."
+  - name: max_price
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max Price"
+    human_description:
+      en_US: "Maximum price, inclusive (0 or greater). On listing_status='for_rent' this is MONTHLY RENT."
+    llm_description: "Maximum price, inclusive (0 or greater). On listing_status='for_rent' this is MONTHLY RENT."
+  - name: beds_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Beds Min"
+    human_description:
+      en_US: "Minimum bedrooms; whole number, 0 or greater."
+    llm_description: "Minimum bedrooms; whole number, 0 or greater."
+  - name: beds_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Beds Max"
+    human_description:
+      en_US: "Maximum bedrooms; whole number, 0 or greater."
+    llm_description: "Maximum bedrooms; whole number, 0 or greater."
+  - name: baths_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Baths Min"
+    human_description:
+      en_US: "Minimum bathrooms, 0 or greater. Half-baths are allowed (1.5)."
+    llm_description: "Minimum bathrooms, 0 or greater. Half-baths are allowed (1.5)."
+  - name: baths_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Baths Max"
+    human_description:
+      en_US: "Maximum bathrooms, 0 or greater. Half-baths are allowed (1.5)."
+    llm_description: "Maximum bathrooms, 0 or greater. Half-baths are allowed (1.5)."
+  - name: sqft_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sqft Min"
+    human_description:
+      en_US: "Minimum living area in square feet; whole number, 0 or greater."
+    llm_description: "Minimum living area in square feet; whole number, 0 or greater."
+  - name: sqft_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Sqft Max"
+    human_description:
+      en_US: "Maximum living area in square feet; whole number, 0 or greater."
+    llm_description: "Maximum living area in square feet; whole number, 0 or greater."
+  - name: lot_size_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Lot Size Min"
+    human_description:
+      en_US: "Minimum lot size in square feet; whole number, 0 or greater."
+    llm_description: "Minimum lot size in square feet; whole number, 0 or greater."
+  - name: lot_size_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Lot Size Max"
+    human_description:
+      en_US: "Maximum lot size in square feet; whole number, 0 or greater."
+    llm_description: "Maximum lot size in square feet; whole number, 0 or greater."
+  - name: year_built_min
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Year Built Min"
+    human_description:
+      en_US: "Earliest year built; whole number, 0 or greater."
+    llm_description: "Earliest year built; whole number, 0 or greater."
+  - name: year_built_max
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Year Built Max"
+    human_description:
+      en_US: "Latest year built; whole number, 0 or greater."
+    llm_description: "Latest year built; whole number, 0 or greater."
+  - name: max_hoa
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Max HOA"
+    human_description:
+      en_US: "Maximum monthly HOA fee in dollars, 0 or greater."
+    llm_description: "Maximum monthly HOA fee in dollars, 0 or greater."
+  - name: home_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Home Type"
+    human_description:
+      en_US: "Property type filter. One of: houses, townhomes, multi_family, condos, apartments, manufactured, lots_land."
+    llm_description: "Property type filter. One of: houses, townhomes, multi_family, condos, apartments, manufactured, lots_land."
+  - name: days_on_zillow
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Days On Zillow"
+    human_description:
+      en_US: "Listed - or, with listing_status='sold', sold - within the last N days. Closed enum: an unrecognised value returns the UNFILTERED set under a 200. One of: 1, 7, 14, 30, 90, 6m, 12m, 24m, 36m."
+    llm_description: "Listed - or, with listing_status='sold', sold - within the last N days. Closed enum: an unrecognised value returns the UNFILTERED set under a 200. One of: 1, 7, 14, 30, 90, 6m, 12m, 24m, 36m."
+  - name: keywords
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Keywords"
+    human_description:
+      en_US: "Free-text match against the listing description (1-200 characters)."
+    llm_description: "Free-text match against the listing description (1-200 characters)."
+  - name: has_pool
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Has Pool"
+    human_description:
+      en_US: "Only listings with a pool."
+    llm_description: "Only listings with a pool."
+  - name: has_garage
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Has Garage"
+    human_description:
+      en_US: "Only listings with a garage."
+    llm_description: "Only listings with a garage."
+  - name: has_air_conditioning
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Has Air Conditioning"
+    human_description:
+      en_US: "Only listings with air conditioning."
+    llm_description: "Only listings with air conditioning."
+  - name: is_waterfront
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Is Waterfront"
+    human_description:
+      en_US: "Only waterfront listings."
+    llm_description: "Only waterfront listings."
+  - name: has_basement
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Has Basement"
+    human_description:
+      en_US: "Only listings with a basement."
+    llm_description: "Only listings with a basement."
+  - name: is_new_construction
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Is New Construction"
+    human_description:
+      en_US: "Only new-construction listings."
+    llm_description: "Only new-construction listings."
+  - name: has_open_house
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Has Open House"
+    human_description:
+      en_US: "Only listings with an upcoming open house."
+    llm_description: "Only listings with an upcoming open house."
+  - name: price_reduced
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Price Reduced"
+    human_description:
+      en_US: "Only listings whose price was reduced."
+    llm_description: "Only listings whose price was reduced."
+  - name: is_3d_tour
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: "Is 3d Tour"
+    human_description:
+      en_US: "Only listings with a 3D tour."
+    llm_description: "Only listings with a 3D tour."
+extra:
+  python:
+    source: tools/zillow_search.py

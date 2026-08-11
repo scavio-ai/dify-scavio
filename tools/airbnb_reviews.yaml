@@ -1,0 +1,49 @@
+identity:
+  name: airbnb_reviews
+  author: scavio
+  label:
+    en_US: "Airbnb Reviews"
+description:
+  human:
+    en_US: "Airbnb review bodies with per-review rating, date and reviewer profile, limit/offset paged at up to 50 per call."
+  llm: "Airbnb review BODIES with per-review rating, date and reviewer name/photo/location, limit/offset paged at up to 50 per call. `count` is the listing's TOTAL review count, `returned` is how many this page holds. The rating breakdown lives on listing(), not here. Costs 1 credit."
+parameters:
+  - name: listing_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Listing ID"
+    human_description:
+      en_US: "Airbnb listing id or a full /rooms/ URL (1-500 characters)."
+    llm_description: "Airbnb listing id or a full /rooms/ URL (1-500 characters)."
+  - name: currency
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "ISO 4217 currency, 3 letters (default 'USD')."
+    llm_description: "ISO 4217 currency, 3 letters (default 'USD')."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Reviews to return, 1-50 (default 30). Upstream returns a fixed 7 when no explicit limit is sent."
+    llm_description: "Reviews to return, 1-50 (default 30). Upstream returns a fixed 7 when no explicit limit is sent."
+  - name: offset
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Reviews to skip before this page, >= 0 (default 0)."
+    llm_description: "Reviews to skip before this page, >= 0 (default 0)."
+extra:
+  python:
+    source: tools/airbnb_reviews.py

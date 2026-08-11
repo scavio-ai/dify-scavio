@@ -5,54 +5,18 @@ identity:
     en_US: "Walmart Product"
 description:
   human:
-    en_US: "Fetch full Walmart product details by product id."
-  llm: "Fetch full Walmart product details. Walmart takes product_id, never a query or an ASIN. 1 credit."
+    en_US: "Full detail for a single Walmart product: price, rating, images, specifications, availability and seller."
+  llm: "Full detail for a single Walmart product: price, rating, images, specifications, availability and seller. US marketplace only - walmart.ca product pages could not be fetched at all, so this endpoint takes no domain. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1."
 parameters:
   - name: product_id
     type: string
     required: true
     form: llm
     label:
-      en_US: "Product Id"
+      en_US: "Product ID"
     human_description:
-      en_US: "Walmart product id."
-    llm_description: "Walmart product id."
-  - name: domain
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Domain"
-    human_description:
-      en_US: "Walmart domain."
-    llm_description: "Walmart domain."
-  - name: device
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Device"
-    human_description:
-      en_US: "Device to emulate: desktop, mobile, or tablet."
-    llm_description: "Device to emulate: desktop, mobile, or tablet."
-  - name: delivery_zip
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Delivery Zip"
-    human_description:
-      en_US: "Delivery ZIP code."
-    llm_description: "Delivery ZIP code."
-  - name: store_id
-    type: string
-    required: false
-    form: form
-    label:
-      en_US: "Store Id"
-    human_description:
-      en_US: "Restrict to a store id."
-    llm_description: "Restrict to a store id."
+      en_US: "Walmart item id (usItemId), e.g. '13544111159'."
+    llm_description: "Walmart item id (usItemId), e.g. '13544111159'."
 extra:
   python:
     source: tools/walmart_product.py

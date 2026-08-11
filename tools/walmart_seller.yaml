@@ -1,0 +1,22 @@
+identity:
+  name: walmart_seller
+  author: scavio
+  label:
+    en_US: "Walmart Seller"
+description:
+  human:
+    en_US: "Marketplace seller storefront: name, rating, review count, Pro Seller badge and business details."
+  llm: "Marketplace seller storefront: name, rating, review count, Pro Seller badge and business details. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1."
+parameters:
+  - name: seller_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Seller ID"
+    human_description:
+      en_US: "Numeric Walmart catalog seller id, as returned in `seller_catalog_id` on a product, search or offers response (e.g. '101480084'). The GUID `seller_id` is not accepted here - it 404s."
+    llm_description: "Numeric Walmart catalog seller id, as returned in `seller_catalog_id` on a product, search or offers response (e.g. '101480084'). The GUID `seller_id` is not accepted here - it 404s."
+extra:
+  python:
+    source: tools/walmart_seller.py

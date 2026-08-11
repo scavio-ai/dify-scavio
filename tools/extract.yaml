@@ -1,0 +1,40 @@
+identity:
+  name: extract
+  author: scavio
+  label:
+    en_US: "Extract (Any URL)"
+description:
+  human:
+    en_US: "Read any URL and get the page back as raw HTML, readability Markdown or plain text."
+  llm: "Read any URL and get the page back as raw HTML, readability Markdown or plain text: { url, format, mode, content, content_length }. Tier-priced by mode -- normal and advanced cost 1 credit, ultra costs 2 -- and only a successful extraction is billed, so a dead link, bot wall or timeout costs nothing."
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "URL"
+    human_description:
+      en_US: "Page to read (1-2048 characters). http(s) only; a bare host is upgraded to https, and loopback, private, link-local and metadata hosts are rejected with a 400."
+    llm_description: "Page to read (1-2048 characters). http(s) only; a bare host is upgraded to https, and loopback, private, link-local and metadata hosts are rejected with a 400."
+  - name: format
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Format"
+    human_description:
+      en_US: "Output format: 'html' is the raw page, 'markdown' a readability extraction, 'text' that markdown flattened to plain text (server default 'markdown')."
+    llm_description: "Output format: 'html' is the raw page, 'markdown' a readability extraction, 'text' that markdown flattened to plain text (server default 'markdown')."
+  - name: mode
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Mode"
+    human_description:
+      en_US: "Fetch tier, and the price-bearing parameter: 'normal' plain datacenter fetch (1 credit), 'advanced' full browser render (1 credit), 'ultra' the hardest-target tier (2 credits). Server default 'normal'."
+    llm_description: "Fetch tier, and the price-bearing parameter: 'normal' plain datacenter fetch (1 credit), 'advanced' full browser render (1 credit), 'ultra' the hardest-target tier (2 credits). Server default 'normal'."
+extra:
+  python:
+    source: tools/extract.py

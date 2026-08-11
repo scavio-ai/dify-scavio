@@ -1,0 +1,31 @@
+identity:
+  name: target_product
+  author: scavio
+  label:
+    en_US: "Target Product"
+description:
+  human:
+    en_US: "Target product details by TCIN: price, rating, images, specifications, variants, return policy, fulfillment. seller_id/seller_name are null for stock sold by Target."
+  llm: "Target product details by TCIN: price, rating, images, specifications, variants, return policy, fulfillment. seller_id/seller_name are null for stock sold by Target. Costs 1 credit."
+parameters:
+  - name: tcin
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Tcin"
+    human_description:
+      en_US: "Target catalog id (tcin, e.g. '1010453160'). A colour/size child tcin is answered by its variation parent, with the child present in 'variants'."
+    llm_description: "Target catalog id (tcin, e.g. '1010453160'). A colour/size child tcin is answered by its variation parent, with the child present in 'variants'."
+  - name: store_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Store ID"
+    human_description:
+      en_US: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
+    llm_description: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
+extra:
+  python:
+    source: tools/target_product.py

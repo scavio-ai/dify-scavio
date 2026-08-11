@@ -1,0 +1,58 @@
+identity:
+  name: target_category
+  author: scavio
+  label:
+    en_US: "Target Category"
+description:
+  human:
+    en_US: "Products in a Target category, same shape as search plus the category breadcrumb."
+  llm: "Products in a Target category, same shape as search plus the category breadcrumb. Up to 28 per page; the slowest Target endpoint at around 37 seconds. Costs 1 credit."
+parameters:
+  - name: category_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Category ID"
+    human_description:
+      en_US: "Target category id: the segment after 'N-' in a target.com /c/ URL (target.com/c/apple/-/N-5xtg6 -> '5xtg6')."
+    llm_description: "Target category id: the segment after 'N-' in a target.com /c/ URL (target.com/c/apple/-/N-5xtg6 -> '5xtg6')."
+  - name: page
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Results page, 1-based."
+    llm_description: "Results page, 1-based."
+  - name: count
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Count"
+    human_description:
+      en_US: "Results per page, 1-28. Defaults to 24; Target rejects anything above 28 outright."
+    llm_description: "Results per page, 1-28. Defaults to 24; Target rejects anything above 28 outright."
+  - name: sort
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "Result sort order. Defaults to 'relevance'. One of: relevance, featured, price_low, price_high, rating_high, best_seller, newest."
+    llm_description: "Result sort order. Defaults to 'relevance'. One of: relevance, featured, price_low, price_high, rating_high, best_seller, newest."
+  - name: store_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Store ID"
+    human_description:
+      en_US: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
+    llm_description: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
+extra:
+  python:
+    source: tools/target_category.py

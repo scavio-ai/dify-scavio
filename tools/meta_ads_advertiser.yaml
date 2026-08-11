@@ -1,0 +1,67 @@
+identity:
+  name: meta_ads_advertiser
+  author: scavio
+  label:
+    en_US: "Meta Ad Library Advertiser"
+description:
+  human:
+    en_US: "Every ad a Facebook Page is running, by numeric page id."
+  llm: "Every ad a Facebook Page is running, by numeric page id: 30 ads on page 1 with the same creative detail as search(), then 10 ads per cursor page, walking has_next_page to the end of the advertiser. Every page costs 1 credit."
+parameters:
+  - name: page_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Page ID"
+    human_description:
+      en_US: "The advertiser's numeric Facebook Page id (3-25 digits, as a string)."
+    llm_description: "The advertiser's numeric Facebook Page id (3-25 digits, as a string)."
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Ad library country as an exactly 2-character ISO 3166-1 alpha-2 code (server default 'US')."
+    llm_description: "Ad library country as an exactly 2-character ISO 3166-1 alpha-2 code (server default 'US')."
+  - name: active_status
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Active Status"
+    human_description:
+      en_US: "Whether the ad is still running (server default 'all'). One of: all, active, inactive."
+    llm_description: "Whether the ad is still running (server default 'all'). One of: all, active, inactive."
+  - name: ad_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Ad Type"
+    human_description:
+      en_US: "Set 'political_and_issue_ads' to expose spend, reach, impressions and the paid-for-by disclosure; commercial ads leave all four null (server default 'all')."
+    llm_description: "Set 'political_and_issue_ads' to expose spend, reach, impressions and the paid-for-by disclosure; commercial ads leave all four null (server default 'all')."
+  - name: media_type
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Media Type"
+    human_description:
+      en_US: "Creative media filter. Default: no media filter. One of: all, image, video, meme, image_and_meme, none."
+    llm_description: "Creative media filter. Default: no media filter. One of: all, image, video, meme, image_and_meme, none."
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "next_cursor from the previous response: page 1 is 30 ads, every cursor page is 10. ALL other filters are ignored when it is present."
+    llm_description: "next_cursor from the previous response: page 1 is 30 ads, every cursor page is 10. ALL other filters are ignored when it is present."
+extra:
+  python:
+    source: tools/meta_ads_advertiser.py
