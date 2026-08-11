@@ -15,8 +15,8 @@ def _as_list(value: Any, cast: Any) -> Any:
 
 class BookingSearchTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
-        api_key = self.runtime.credentials.get("scavio_api_key")
-        if not api_key:
+        credential = self.runtime.credentials.get("scavio_api_key")
+        if not credential:
             yield self.create_text_message("Scavio API key is missing.")
             return
         params = {k: v for k, v in tool_parameters.items() if v is not None and v != ""}
@@ -33,7 +33,7 @@ class BookingSearchTool(Tool):
         if isinstance(params.get("property_type"), str) and params["property_type"].isdigit():
             params["property_type"] = int(params["property_type"])
         try:
-            data = ScavioClient(api_key=api_key).booking.search(**params)
+            data = ScavioClient(credential).booking.search(**params)
         except Exception as exc:  # surface errors to the agent instead of crashing
             yield self.create_text_message(f"Scavio request failed: {exc}")
             return

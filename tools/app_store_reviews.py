@@ -8,13 +8,13 @@ from scavio import ScavioClient
 
 class AppStoreReviewsTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
-        api_key = self.runtime.credentials.get("scavio_api_key")
-        if not api_key:
+        credential = self.runtime.credentials.get("scavio_api_key")
+        if not credential:
             yield self.create_text_message("Scavio API key is missing.")
             return
         params = {k: v for k, v in tool_parameters.items() if v is not None and v != ""}
         try:
-            data = ScavioClient(api_key=api_key).app_store.reviews(**params)
+            data = ScavioClient(credential).app_store.reviews(**params)
         except Exception as exc:  # surface errors to the agent instead of crashing
             yield self.create_text_message(f"Scavio request failed: {exc}")
             return

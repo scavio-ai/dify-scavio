@@ -8,6 +8,8 @@ label:
 description:
   en_US: One API key for real-time search and structured data from 31 sites - Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, TikTok, Instagram, X, LinkedIn, Reddit, Threads, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Indeed, Glassdoor, Yelp, the App Store, Google Play, G2, Capterra, SEC EDGAR, Companies House and the Google and Meta ad libraries - plus extract, which reads any URL as HTML, Markdown or text.
 icon: icon.svg
+repo: https://github.com/scavio-ai/dify-scavio
+contact: support@scavio.dev
 tags:
   - search
   - business
@@ -24,6 +26,7 @@ plugins:
     - provider/scavio.yaml
 meta:
   version: 0.0.1
+  minimum_dify_version: "1.4.0"
   arch:
     - amd64
     - arm64
