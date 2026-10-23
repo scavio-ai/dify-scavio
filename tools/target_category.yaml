@@ -51,8 +51,8 @@ parameters:
     label:
       en_US: "Store ID"
     human_description:
-      en_US: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
-    llm_description: "Numeric Target store id whose prices and availability the response reflects. Defaults to '3991'."
+      en_US: "Numeric Target store id whose prices the response reflects. Defaults to '3991'."
+    llm_description: "Numeric Target store id whose prices the response reflects. Defaults to '3991'."
 extra:
   python:
     source: tools/target_category.py
