@@ -98,6 +98,10 @@ Four providers are priced from the request body rather than by a flat per-route 
 
 See [scavio.dev/docs](https://scavio.dev/docs).
 
+## What's new in 0.4.1
+
+- Glassdoor tools now cost 2 credits per call.
+
 ## What's new in 0.4.0
 
 **22 new providers, 91 new tools.** eBay, Target, Home Depot, Threads, Kuaishou, Zillow,

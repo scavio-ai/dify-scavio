@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Resolve a company NAME to the employer_id every other Glassdoor method is keyed by, ranked by Glassdoor and de-duplicated."
-  llm: "START HERE. Resolve a company NAME to the employer_id every other Glassdoor method is keyed by, ranked by Glassdoor and de-duplicated. Costs 1 credit."
+  llm: "START HERE. Resolve a company NAME to the employer_id every other Glassdoor method is keyed by, ranked by Glassdoor and de-duplicated. Costs 2 credits."
 parameters:
   - name: query
     type: string
