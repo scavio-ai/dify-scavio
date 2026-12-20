@@ -1,0 +1,31 @@
+identity:
+  name: search_tools
+  author: scavio
+  label:
+    en_US: "Search Tools (Every Endpoint)"
+description:
+  human:
+    en_US: "Find the Scavio tool for a job among 2,400+ endpoints on 337 platforms. Free, makes no request."
+  llm: "Find the Scavio tool for a job among 2,400+ endpoints on 337 platforms (retailers, marketplaces, social, real estate, jobs, search engines). Free and makes no request. Returns { tools: [{ name, title, credits, description }] }. Then read the inputs with get_tool_details and run it with call_tool."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "What you need, with the site name if known, e.g. costco gas prices or etsy ceramic mugs."
+    llm_description: "What you need, with the site name if known, e.g. costco gas prices or etsy ceramic mugs."
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Tools to return, 1-20. Default 8."
+    llm_description: "Tools to return, 1-20. Default 8."
+extra:
+  python:
+    source: tools/search_tools.py

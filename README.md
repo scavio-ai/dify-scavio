@@ -5,8 +5,9 @@ Real-time search and structured web data for your Dify apps and agents.
 app stores, job boards, property portals, travel sites, software-review sites, company
 registries and ad libraries — plus `extract`, which reads any URL as HTML, Markdown or text.
 
-This plugin exposes **188 tools, one per Scavio endpoint**, ready to drop into Chatflow,
-Workflow, or Agent nodes.
+This plugin exposes **191 tools**, ready to drop into Chatflow, Workflow, or Agent nodes:
+188 with one node per endpoint of those 31 sites, plus three that reach all 2,400+ Scavio
+endpoints on 337 platforms (Costco, Etsy, Zara, IKEA, GitHub, Twitch and the rest).
 
 ## Setup
 
@@ -19,6 +20,7 @@ Workflow, or Agent nodes.
 
 | Provider | Tools | What you get |
 |----------|------:|--------------|
+| Every endpoint | 3 | `search_tools` finds the tool for a job, `get_tool_details` reads its inputs and cost (both free, no request), `call_tool` runs it with its inputs as a JSON object |
 | Extract | 1 | Read any URL as raw HTML, readability Markdown or plain text |
 | Google | 14 | Search, AI Mode, Maps (search, place, reviews), Shopping (search, product, product stores), Flights, Hotels, Hotels Detail, News, Trends, Trending Now |
 | YouTube | 15 | Search, Shorts Search, Suggestions, Video, Comments, Comment Replies, Transcript, Related, Channel Search, Channel, Channel Videos, Channel Shorts, Channel Community, Channel Resolve, Streams |
@@ -98,6 +100,13 @@ Four providers are priced from the request body rather than by a flat per-route 
 
 See [scavio.dev/docs](https://scavio.dev/docs).
 
+## What's new in 0.5.0
+
+- `search_tools`, `get_tool_details` and `call_tool` reach every Scavio endpoint, 2,400+ on
+  337 platforms, from one Agent node. An input the API refuses comes back with the tool's
+  schema, uncharged.
+- Requires `scavio>=0.134.0`.
+
 ## What's new in 0.4.1
 
 - Glassdoor tools now cost 2 credits per call.
@@ -123,7 +132,7 @@ Reviews, Category, Offers, Seller and Seller Products are new.
 **Every enum is spelled out.** Parameters with a closed set of values now list that set in
 the description, so both the operator and the model can see what is accepted.
 
-Requires `scavio>=0.15.0`.
+Requires `scavio>=0.134.0`.
 
 ## Privacy
 
@@ -137,4 +146,4 @@ The plugin stores nothing. See [PRIVACY.md](./PRIVACY.md).
 - Dashboard: https://dashboard.scavio.dev
 - Hosted MCP server (same endpoints, for MCP clients): https://mcp.scavio.dev/mcp
 - Source: https://github.com/scavio-ai/dify-scavio
-- Contact: support@scavio.dev
+- Contact: hello@scavio.dev

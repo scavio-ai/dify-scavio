@@ -1,4 +1,4 @@
-version: 0.4.1
+version: 0.5.0
 type: plugin
 author: scavio
 name: scavio
@@ -6,10 +6,10 @@ created_at: "2026-06-29T09:07:17Z"
 label:
   en_US: Scavio
 description:
-  en_US: One API key for real-time search and structured data from 31 sites - Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, TikTok, Instagram, X, LinkedIn, Reddit, Threads, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Indeed, Glassdoor, Yelp, the App Store, Google Play, G2, Capterra, SEC EDGAR, Companies House and the Google and Meta ad libraries - plus extract, which reads any URL as HTML, Markdown or text.
+  en_US: One API key for real-time search and structured data from 31 sites - Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, TikTok, Instagram, X, LinkedIn, Reddit, Threads, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Indeed, Glassdoor, Yelp, the App Store, Google Play, G2, Capterra, SEC EDGAR, Companies House and the Google and Meta ad libraries - plus extract, which reads any URL as HTML, Markdown or text, and three tools that reach all 2,400+ Scavio endpoints on 337 platforms.
 icon: icon.svg
 repo: https://github.com/scavio-ai/dify-scavio
-contact: support@scavio.dev
+contact: hello@scavio.dev
 tags:
   - search
   - business

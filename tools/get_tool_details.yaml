@@ -1,0 +1,22 @@
+identity:
+  name: get_tool_details
+  author: scavio
+  label:
+    en_US: "Get Tool Details"
+description:
+  human:
+    en_US: "Read one Scavio tool's inputs and credit cost before calling it. Free, makes no request."
+  llm: "Read one Scavio tool's path, credit cost and input JSON Schema before calling it. Free and makes no request."
+parameters:
+  - name: name
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Tool name"
+    human_description:
+      en_US: "Tool name from search_tools, e.g. walmart_reviews."
+    llm_description: "Tool name from search_tools, e.g. walmart_reviews."
+extra:
+  python:
+    source: tools/get_tool_details.py

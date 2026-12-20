@@ -4,7 +4,7 @@ identity:
   label:
     en_US: Scavio
   description:
-    en_US: "One API key for real-time search and structured data from 31 sites - Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, TikTok, Instagram, X, LinkedIn, Reddit, Threads, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Indeed, Glassdoor, Yelp, the App Store, Google Play, G2, Capterra, SEC EDGAR, Companies House and the Google and Meta ad libraries - plus extract, which reads any URL as HTML, Markdown or text."
+    en_US: "One API key for real-time search and structured data from 31 sites - Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, TikTok, Instagram, X, LinkedIn, Reddit, Threads, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Indeed, Glassdoor, Yelp, the App Store, Google Play, G2, Capterra, SEC EDGAR, Companies House and the Google and Meta ad libraries - plus extract, which reads any URL as HTML, Markdown or text, and three tools that reach all 2,400+ Scavio endpoints on 337 platforms."
   icon: icon.svg
   tags:
     - search
@@ -24,6 +24,9 @@ credentials_for_provider:
       en_US: Get your key at dashboard.scavio.dev
     url: https://dashboard.scavio.dev
 tools:
+  - tools/search_tools.yaml
+  - tools/get_tool_details.yaml
+  - tools/call_tool.yaml
   - tools/extract.yaml
   - tools/google_search.yaml
   - tools/google_ai_mode.yaml

@@ -1,0 +1,31 @@
+identity:
+  name: call_tool
+  author: scavio
+  label:
+    en_US: "Call Tool (Every Endpoint)"
+description:
+  human:
+    en_US: "Run any Scavio tool by name with its inputs as a JSON object. Bills that endpoint's credits."
+  llm: "Run any Scavio tool by name. Bills that endpoint's credits, stated in get_tool_details. An input the API refuses comes back with the tool's schema and is not charged."
+parameters:
+  - name: name
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Tool name"
+    human_description:
+      en_US: "Tool name from search_tools."
+    llm_description: "Tool name from search_tools."
+  - name: arguments
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Arguments"
+    human_description:
+      en_US: "The tool's inputs as a JSON object, as get_tool_details lists them, e.g. {\"zip\": \"98052\"}."
+    llm_description: "The tool's inputs as a JSON object, as get_tool_details lists them, e.g. {\"zip\": \"98052\"}."
+extra:
+  python:
+    source: tools/call_tool.py
